@@ -25,5 +25,10 @@ Choices made where the spec was ambiguous or silent. Newest at the bottom.
 - **Rotated pages**: highlight boxes assume unrotated pages; rotated pages may highlight
   in the wrong place. Rare in annual reports.
 - **Duplicate uploads** (same SHA-256) return the existing document instead of re-ingesting.
+- **Page limit raised to 400** (`MAX_PAGES`): the first benchmark report, the Infosys Integrated
+  Annual Report 2025-26, has 384 pages. Keeping the whole real report beats trimming it.
+- **Models (Dec 2026 probe)**: `gemini-2.5-flash` is retired for new keys; `gemini-3.5-flash-lite`,
+  Groq `openai/gpt-oss-120b` and `qwen/qwen3.8-27b` answered. `gemini-3.8-flash` and
+  `gemini-3.5-flash` were overloaded at probe time; re-probe them with `scripts/probe_models.py`.
 - **Prices** in `pricing.yaml` are the providers' paid list prices, used only to report a
   hypothetical cost; actual spend is zero. Fill them from the pricing pages before Phase 3.
