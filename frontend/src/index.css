@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+@keyframes doclens-flash {
+  0% { background-color: rgb(251 191 36 / 0.55); }
+  100% { background-color: rgb(251 191 36 / 0.25); }
+}
+
+.highlight-box {
+  animation: doclens-flash 900ms ease-out;
+}

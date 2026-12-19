@@ -1,0 +1,24 @@
+# secrets
+.env
+backend/.env
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# runtime data (demo set is added explicitly at deployment)
+backend/data/
+
+# frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env.local
+
+# editors / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
