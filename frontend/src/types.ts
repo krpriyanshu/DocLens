@@ -10,11 +10,21 @@ export interface DocumentSummary {
   is_demo: boolean;
 }
 
+export interface EvidenceCounts {
+  text: number;
+  table: number;
+  chart: number;
+  charts_pending: number;
+  charts_skipped: number;
+  charts_failed: number;
+}
+
 export interface DocumentStatus {
   id: string;
   status: DocStatus;
   progress: number;
   error: string | null;
+  evidence: EvidenceCounts;
 }
 
 export type Pipeline = "A" | "B" | "C" | "agent";

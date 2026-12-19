@@ -60,6 +60,29 @@ class EvidenceBlock(SQLModel, table=True):
     crop_path: str | None = None
 
 
+class VisualStatus:
+    PENDING = "pending"  # waiting for a vision call (quota or budget ran out)
+    DESCRIBED = "described"  # has an evidence block of type chart
+    SKIPPED = "skipped"  # the vision model judged it not informative (photo, logo, ...)
+    FAILED = "failed"
+
+
+class Visual(SQLModel, table=True):
+    """A chart candidate and the state of its vision description."""
+
+    id: str = Field(primary_key=True)  # same id as its chart evidence block
+    document_id: str = Field(index=True)
+    page_no: int
+    source: str  # image / drawing
+    bbox: list[float] = Field(default_factory=list, sa_column=Column(JSON))
+    context: str = ""
+    crop_path: str
+    status: str = VisualStatus.PENDING
+    kind: str | None = None
+    description: dict[str, Any] = Field(default_factory=dict, sa_column=Column(JSON))
+    error: str | None = None
+
+
 class QueryLog(SQLModel, table=True):
     id: int | None = Field(default=None, primary_key=True)
     document_id: str = Field(index=True)

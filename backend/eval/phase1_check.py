@@ -46,10 +46,12 @@ def main() -> None:
     parser.add_argument("--doc")
     parser.add_argument("--pipeline", default="A")
     parser.add_argument("--api", default="http://localhost:8000")
+    parser.add_argument("--questions", type=Path, default=QUESTIONS)
+    parser.add_argument("--out", type=Path, default=RESULTS)
     args = parser.parse_args()
 
     questions = [
-        json.loads(line) for line in QUESTIONS.read_text(encoding="utf-8").splitlines() if line.strip()
+        json.loads(line) for line in args.questions.read_text(encoding="utf-8").splitlines() if line.strip()
     ]
     rows = []
     with Session(get_engine()) as session:
@@ -89,6 +91,7 @@ def main() -> None:
                     "answer": body["answer"],
                     "gold_answer": q["gold_answer"],
                     "cited_pages": [c["page"] for c in body["citations"]],
+                    "cited_types": [c["type"] for c in body["citations"]],
                     "gold_pages": q["gold_pages"],
                     "retrieved_pages": retrieved_pages,
                     "answer_ok": answer_ok,
@@ -103,20 +106,20 @@ def main() -> None:
             print(
                 f"{q['id']}  {mark}  answer={'ok' if answer_ok else 'NO'} page={'ok' if page_ok else 'NO'} "
                 f"block={'ok' if block_ok else 'NO'} retrieved={'ok' if recall_ok else 'NO'}  "
-                f"cited p.{[c['page'] for c in body['citations']]}  {body['usage']['model']}"
+                f"cited p.{[c['page'] for c in body['citations']]} {[c['type'] for c in body['citations']]}  {body['usage']['model']}"
                 f"{' (cached)' if body['usage']['cached'] else ''}"
             )
 
     passed = sum(1 for r in rows if r.get("passed"))
     print(f"\nPassed {passed}/{len(rows)}")
-    RESULTS.parent.mkdir(exist_ok=True)
-    RESULTS.write_text(
+    args.out.parent.mkdir(exist_ok=True)
+    args.out.write_text(
         json.dumps(
             {"document_id": doc_id, "pipeline": args.pipeline, "rows": rows}, indent=1, ensure_ascii=False
         ),
         encoding="utf-8",
     )
-    print(f"Details: {RESULTS}")
+    print(f"Details: {args.out}")
 
 
 if __name__ == "__main__":

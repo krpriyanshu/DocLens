@@ -6,7 +6,7 @@ from fastapi.testclient import TestClient
 
 from app.llm.client import LLMClient, get_llm
 from app.main import app
-from tests.conftest import FakeProvider, ok_json
+from tests.conftest import CHART_FIGURE, FakeProvider, ok_json
 
 
 def _client_with_fake_llm(settings, answer: dict) -> tuple[TestClient, FakeProvider]:
@@ -100,6 +100,42 @@ def test_rejects_scanned_and_non_pdf(isolated, scanned_pdf: Path, tmp_path: Path
 
     resp = client.post("/api/documents", files={"file": ("x.pdf", b"GIF89a....", "application/pdf")})
     assert resp.status_code == 400 and "not a PDF" in resp.json()["detail"]
+
+
+def test_pipeline_b_cites_a_chart_and_a_does_not_see_it(isolated, multimodal_pdf: Path, monkeypatch) -> None:
+    from app.ingest import pipeline
+
+    vision = FakeProvider(default=ok_json({"figures": [CHART_FIGURE]}))
+    monkeypatch.setattr(pipeline, "get_llm", lambda: LLMClient(isolated, providers={"fake": vision}))
+    answer = {
+        "answer": "Financial services is largest at 150 crore [1].",
+        "citations": [1],
+        "numbers_used": ["150"],
+        "not_found": False,
+    }
+    client, provider = _client_with_fake_llm(isolated, answer)
+    try:
+        doc_id = _upload(client, multimodal_pdf)
+        status = client.get(f"/api/documents/{doc_id}").json()
+        assert status["status"] == "ready", status
+        assert status["evidence"]["table"] == 1 and status["evidence"]["chart"] == 1
+        assert status["evidence"]["charts_pending"] == 0
+        assert len(vision.calls) == 1  # one chart region on one page; the photo and quote were filtered out
+
+        question = "Which segment has the largest revenue in the bar chart by segment?"
+        body = client.post(
+            "/api/query", json={"document_id": doc_id, "question": question, "pipeline": "B"}
+        ).json()
+        types = {i.split("-p1-")[1][0] for i in body["retrieved_ids"] if "-p1-" in i}
+        assert {"b", "t", "c"} <= types  # text, table and chart blocks are all searchable in B
+        chart_prompt = provider.calls[-1]["prompt"]
+        assert 'type="chart"' in chart_prompt and "Revenue by segment" in chart_prompt
+
+        client.post("/api/query", json={"document_id": doc_id, "question": question, "pipeline": "A"})
+        assert 'type="chart"' not in provider.calls[-1]["prompt"]
+        assert 'type="table"' not in provider.calls[-1]["prompt"]
+    finally:
+        app.dependency_overrides.clear()
 
 
 def test_health(isolated) -> None:

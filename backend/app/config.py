@@ -5,6 +5,7 @@ from __future__ import annotations
 from functools import lru_cache
 from pathlib import Path
 
+from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_DIR = Path(__file__).resolve().parents[1]
@@ -44,8 +45,9 @@ class Settings(BaseSettings):
     )
 
     # Providers (secrets: never logged, never sent to the frontend)
-    gemini_api_key: str = ""
-    groq_api_key: str = ""
+    # SecretStr prints as '**********' in reprs, logs and tracebacks.
+    gemini_api_key: SecretStr = SecretStr("")
+    groq_api_key: SecretStr = SecretStr("")
     groq_base_url: str = "https://api.groq.com/openai/v1"
 
     # Models and quota
@@ -60,6 +62,7 @@ class Settings(BaseSettings):
     llm_timeout_s: float = 90.0
     llm_max_retries: int = 3
     llm_backoff_s: float = 2.0
+    llm_max_rate_wait_s: float = 65.0  # wait out per-minute limits up to this long
 
     # Embeddings and retrieval
     embed_model: str = "BAAI/bge-small-en-v1.5"
@@ -75,6 +78,14 @@ class Settings(BaseSettings):
     min_text_page_ratio: float = 0.2
     chunk_min_tokens: int = 250
     chunk_max_tokens: int = 400
+
+    # Multimodal ingestion (pipeline B)
+    vision_dpi: int = 150
+    vision_max_calls_per_run: int = 20  # live vision calls per ingestion / describe run
+    vision_regions_per_call: int = 3  # crops per call; Groq's Qwen accepts at most 3 images
+    chart_max_colors: int = 2000
+    chart_max_text_coverage: float = 0.35
+    chart_max_image_coverage: float = 0.5
 
     # Public deployment
     public_mode: bool = False
@@ -97,6 +108,10 @@ class Settings(BaseSettings):
     @property
     def chroma_dir(self) -> Path:
         return self.data_path / "chroma"
+
+    @property
+    def crop_dir(self) -> Path:
+        return self.data_path / "crops"
 
     @property
     def model_dir(self) -> Path:
@@ -138,7 +153,7 @@ class Settings(BaseSettings):
         return _split(self.allowed_origins)
 
     def ensure_dirs(self) -> None:
-        for path in (self.data_path, self.pdf_dir, self.chroma_dir, self.cache_dir):
+        for path in (self.data_path, self.pdf_dir, self.chroma_dir, self.cache_dir, self.crop_dir):
             path.mkdir(parents=True, exist_ok=True)
 
 

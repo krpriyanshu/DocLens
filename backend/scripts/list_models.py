@@ -31,19 +31,19 @@ def groq_models(key: str, base_url: str) -> list[str]:
 
 def main() -> None:
     s = get_settings()
-    if s.gemini_api_key:
+    if s.gemini_api_key.get_secret_value():
         try:
             print("Gemini models (use as gemini:<name>):")
-            for name in gemini_models(s.gemini_api_key):
+            for name in gemini_models(s.gemini_api_key.get_secret_value()):
                 print("  ", name)
         except Exception as exc:  # show the reason, not the key
             print("   Gemini error:", type(exc).__name__, str(exc)[:200])
     else:
         print("GEMINI_API_KEY is empty in backend/.env")
-    if s.groq_api_key:
+    if s.groq_api_key.get_secret_value():
         try:
             print("Groq models (use as groq:<name>):")
-            for name in groq_models(s.groq_api_key, s.groq_base_url):
+            for name in groq_models(s.groq_api_key.get_secret_value(), s.groq_base_url):
                 print("  ", name)
         except Exception as exc:
             print("   Groq error:", type(exc).__name__, str(exc)[:200])

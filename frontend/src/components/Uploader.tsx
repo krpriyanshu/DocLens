@@ -1,23 +1,28 @@
-import { useRef, useState } from "react";
-import { api } from "../api/client";
+import { useEffect, useRef, useState } from "react";
+import { api, type Health } from "../api/client";
 
 interface Props {
   onUploaded: (id: string) => void;
 }
-
-const MAX_MB = 40;
 
 export default function Uploader({ onUploaded }: Props) {
   const input = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [dragging, setDragging] = useState(false);
+  const [limits, setLimits] = useState<Health["limits"] | null>(null);
+
+  useEffect(() => {
+    api.health().then((h) => setLimits(h.limits)).catch(() => setLimits(null));
+  }, []);
 
   async function upload(file: File | undefined) {
     if (!file) return;
     setError(null);
     if (!file.name.toLowerCase().endsWith(".pdf")) return setError("Please choose a PDF file.");
-    if (file.size > MAX_MB * 1_000_000) return setError(`The file is larger than ${MAX_MB} MB.`);
+    // The server checks size and page count too; this only saves a pointless upload.
+    if (limits && file.size > limits.max_upload_mb * 1_000_000)
+      return setError(`The file is larger than ${limits.max_upload_mb} MB.`);
     setBusy(true);
     try {
       const { id } = await api.uploadDocument(file);
@@ -51,7 +56,9 @@ export default function Uploader({ onUploaded }: Props) {
         } ${busy ? "opacity-60" : ""}`}
       >
         {busy ? "Uploading…" : "Drop a PDF here or click to upload"}
-        <span className="mt-1 block text-xs text-slate-400">Digital PDFs · up to {MAX_MB} MB, 300 pages</span>
+        <span className="mt-1 block text-xs text-slate-400">
+          Digital PDFs{limits ? ` · up to ${limits.max_upload_mb} MB, ${limits.max_pages} pages` : ""}
+        </span>
       </button>
       <input ref={input} type="file" accept="application/pdf,.pdf" hidden onChange={(e) => void upload(e.target.files?.[0])} />
       {error && <p className="mt-2 rounded bg-red-50 px-2 py-1 text-xs text-red-700">{error}</p>}

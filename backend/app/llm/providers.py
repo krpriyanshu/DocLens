@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import base64
+import re
 from dataclasses import dataclass
 from typing import Literal, Protocol
 
@@ -21,14 +22,54 @@ class RawResult:
 
 
 class ProviderError(Exception):
-    def __init__(self, message: str, status: int | None = None, retryable: bool = False):
+    def __init__(
+        self,
+        message: str,
+        status: int | None = None,
+        retryable: bool = False,
+        retry_after: float | None = None,
+        daily: bool = False,
+    ):
         super().__init__(message)
         self.status = status
         self.retryable = retryable
+        self.retry_after = retry_after  # seconds the provider asked us to wait, if it said
+        self.daily = daily  # a 429 caused by a per-day quota (not a per-minute rate limit)
 
 
 def _retryable(status: int | None) -> bool:
     return status is None or status == 429 or status >= 500
+
+
+_RETRY_IN = re.compile(r"(?:try again in|retry in|retryDelay\W+)\s*([0-9]+(?:\.[0-9]+)?)\s*(ms|s)?", re.I)
+_DAILY = re.compile(r"per ?day|requests per day|\bRPD\b|daily", re.I)
+_MINUTE = re.compile(r"per ?minute|\b(?:O?TPM|RPM)\b", re.I)
+
+
+def rate_limit_info(text: str, retry_after_header: str | None = None) -> tuple[float | None, bool]:
+    """Read (retry_after_seconds, is_daily_quota) from a 429 response."""
+    retry_after: float | None = None
+    if retry_after_header:
+        try:
+            retry_after = float(retry_after_header)
+        except ValueError:
+            retry_after = None
+    if retry_after is None and (m := _RETRY_IN.search(text)):
+        retry_after = float(m.group(1)) / (1000 if (m.group(2) or "").lower() == "ms" else 1)
+    daily = bool(_DAILY.search(text))
+    if retry_after is None and not daily and _MINUTE.search(text):
+        retry_after = 60.0  # e.g. Groq's output-tokens-per-minute limit names no wait time
+    return retry_after, daily
+
+
+def http_error(
+    provider: str, status: int | None, text: str, retry_after_header: str | None = None
+) -> ProviderError:
+    if status == 429 and "request too large" in text.lower():
+        # Bigger than the per-minute allowance itself: waiting cannot help, and it is not a quota.
+        return ProviderError(f"{provider} request too large: {text[:300]}", 413, False)
+    retry_after, daily = rate_limit_info(text, retry_after_header) if status == 429 else (None, False)
+    return ProviderError(f"{provider} {status}: {text[:300]}", status, _retryable(status), retry_after, daily)
 
 
 class Provider(Protocol):
@@ -84,7 +125,8 @@ class GeminiProvider:
             resp = self._get_client().models.generate_content(model=model, contents=contents, config=config)
         except errors.APIError as exc:
             status = getattr(exc, "code", None)
-            raise ProviderError(f"gemini {status}: {exc.message}", status, _retryable(status)) from exc
+            details = f"{exc.message} {getattr(exc, 'details', '')}"
+            raise http_error("gemini", status, details) from exc
         except (httpx.TransportError, TimeoutError) as exc:
             raise ProviderError(f"gemini network error: {exc}", None, True) from exc
 
@@ -146,11 +188,7 @@ class GroqProvider:
         except httpx.TransportError as exc:
             raise ProviderError(f"groq network error: {type(exc).__name__}", None, True) from exc
         if resp.status_code != 200:
-            raise ProviderError(
-                f"groq {resp.status_code}: {resp.text[:300]}",
-                resp.status_code,
-                _retryable(resp.status_code),
-            )
+            raise http_error("groq", resp.status_code, resp.text, resp.headers.get("retry-after"))
         data = resp.json()
         choice = data["choices"][0]
         reason = choice.get("finish_reason") or ""

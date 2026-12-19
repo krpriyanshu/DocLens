@@ -23,6 +23,8 @@ export default function Workspace() {
       const docs = await api.listDocuments();
       setDocuments(docs);
       setServerError(null);
+      const statuses = await Promise.all(docs.map((d) => api.documentStatus(d.id).catch(() => null)));
+      setProgress(Object.fromEntries(statuses.filter((s) => s !== null).map((s) => [s.id, s])));
       setSelectedId((current) => current ?? docs[0]?.id ?? null);
     } catch (e) {
       setServerError((e as Error).message);

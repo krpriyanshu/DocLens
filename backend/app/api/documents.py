@@ -9,10 +9,10 @@ from pathlib import Path
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, UploadFile
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
-from sqlmodel import Session, select
+from sqlmodel import Session, func, select
 
 from app.config import Settings, get_settings
-from app.db import DocStatus, Document, get_session
+from app.db import DocStatus, Document, EvidenceBlock, Visual, VisualStatus, get_session
 from app.ingest.parse import PdfValidationError, check_signature, validate_pdf
 from app.ingest.pipeline import ingest_document
 
@@ -33,11 +33,21 @@ class DocumentSummary(BaseModel):
     is_demo: bool
 
 
+class EvidenceCounts(BaseModel):
+    text: int = 0
+    table: int = 0
+    chart: int = 0
+    charts_pending: int = 0
+    charts_skipped: int = 0
+    charts_failed: int = 0
+
+
 class DocumentStatus(BaseModel):
     id: str
     status: str
     progress: float
     error: str | None
+    evidence: EvidenceCounts = EvidenceCounts()
 
 
 def _title_from(filename: str) -> str:
@@ -129,7 +139,45 @@ def _get(session: Session, document_id: str) -> Document:
 @router.get("/{document_id}", response_model=DocumentStatus)
 def document_status(document_id: str, session: Session = Depends(get_session)) -> DocumentStatus:
     doc = _get(session, document_id)
-    return DocumentStatus(id=doc.id, status=doc.status, progress=doc.progress, error=doc.error)
+    counts = EvidenceCounts()
+    if doc.status == DocStatus.READY:
+        by_type = session.exec(
+            select(EvidenceBlock.type, func.count())
+            .where(EvidenceBlock.document_id == doc.id)
+            .group_by(EvidenceBlock.type)
+        ).all()
+        by_status = session.exec(
+            select(Visual.status, func.count()).where(Visual.document_id == doc.id).group_by(Visual.status)
+        ).all()
+        for kind, n in by_type:
+            setattr(counts, kind, n)
+        status_counts = dict(by_status)
+        counts.charts_pending = status_counts.get(VisualStatus.PENDING, 0)
+        counts.charts_skipped = status_counts.get(VisualStatus.SKIPPED, 0)
+        counts.charts_failed = status_counts.get(VisualStatus.FAILED, 0)
+    return DocumentStatus(
+        id=doc.id, status=doc.status, progress=doc.progress, error=doc.error, evidence=counts
+    )
+
+
+@router.post("/{document_id}/reingest", response_model=DocumentCreated, status_code=202)
+def reingest_document(
+    document_id: str,
+    background: BackgroundTasks,
+    session: Session = Depends(get_session),
+    settings: Settings = Depends(get_settings),
+) -> DocumentCreated:
+    """Re-run ingestion (e.g. after a pipeline change). Cached vision calls replay for free."""
+    if settings.public_mode:
+        raise HTTPException(403, "Re-ingestion is disabled on the public demo.")
+    doc = _get(session, document_id)
+    if doc.status not in (DocStatus.READY, DocStatus.FAILED):
+        raise HTTPException(409, f"The document is busy (status: {doc.status}).")
+    doc.status, doc.progress, doc.error = DocStatus.QUEUED, 0.0, None
+    session.add(doc)
+    session.commit()
+    background.add_task(ingest_document, doc.id)
+    return DocumentCreated(id=doc.id, status=doc.status)
 
 
 @router.get("/{document_id}/file")

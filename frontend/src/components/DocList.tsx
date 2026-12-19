@@ -52,6 +52,17 @@ export default function DocList({ documents, progress, selectedId, onSelect }: P
                 </span>
               )}
               {status === "failed" && p?.error && <span className="mt-1 block text-xs text-red-600">{p.error}</span>}
+              {ready && p?.evidence && (
+                <span className="mt-1 flex flex-wrap gap-x-2 text-[11px] text-slate-500">
+                  <span>{p.evidence.table} tables</span>
+                  <span>{p.evidence.chart} charts</span>
+                  {p.evidence.charts_pending > 0 && (
+                    <span className="text-amber-600" title="Run scripts/describe_pending.py when quota is available">
+                      {p.evidence.charts_pending} charts pending
+                    </span>
+                  )}
+                </span>
+              )}
             </button>
           </li>
         );

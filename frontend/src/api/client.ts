@@ -11,6 +11,12 @@ export class ApiError extends Error {
   }
 }
 
+export interface Health {
+  ok: boolean;
+  version: string;
+  limits: { max_upload_mb: number; max_pages: number; uploads: boolean };
+}
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let resp: Response;
   try {
@@ -33,7 +39,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export const api = {
-  health: () => request<{ ok: boolean; version: string }>("/api/health"),
+  health: () => request<Health>("/api/health"),
 
   listDocuments: () => request<DocumentSummary[]>("/api/documents"),
 

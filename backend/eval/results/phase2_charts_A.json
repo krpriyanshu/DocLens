@@ -1,0 +1,384 @@
+{
+ "document_id": "d75fc5fe0",
+ "pipeline": "A",
+ "rows": [
+  {
+   "id": "p2-01",
+   "question": "In the revenue distribution by geographical segments chart, what share of revenue came from Europe in fiscal 2026?",
+   "answer": "29.8%",
+   "gold_answer": "32.1% (up from 29.8% in fiscal 2025).",
+   "cited_pages": [
+    36
+   ],
+   "cited_types": [
+    "text"
+   ],
+   "gold_pages": [
+    11,
+    36,
+    81
+   ],
+   "retrieved_pages": [
+    36,
+    335,
+    106,
+    79,
+    78,
+    335,
+    79,
+    356
+   ],
+   "answer_ok": false,
+   "page_ok": true,
+   "block_ok": true,
+   "retrieval_hit": true,
+   "passed": false,
+   "usage": {
+    "latency_ms": 569,
+    "input_tokens": 2911,
+    "output_tokens": 364,
+    "cost_usd": 0.0,
+    "model": "groq:openai/gpt-oss-120b",
+    "cached": true
+   }
+  },
+  {
+   "id": "p2-02",
+   "question": "Which business segment had the largest share of revenue in fiscal 2026, and what was its share?",
+   "answer": "Not found in this document.",
+   "gold_answer": "Financial Services (FS), 27.9% of revenue.",
+   "cited_pages": [],
+   "cited_types": [],
+   "gold_pages": [
+    36
+   ],
+   "retrieved_pages": [
+    17,
+    78,
+    356,
+    366,
+    79,
+    19,
+    357,
+    82
+   ],
+   "answer_ok": false,
+   "page_ok": false,
+   "block_ok": false,
+   "retrieval_hit": false,
+   "passed": false,
+   "usage": {
+    "latency_ms": 89,
+    "input_tokens": 3349,
+    "output_tokens": 852,
+    "cost_usd": 0.0,
+    "model": "groq:openai/gpt-oss-120b",
+    "cached": true
+   }
+  },
+  {
+   "id": "p2-03",
+   "question": "What percentage of revenue did the Retail segment contribute in fiscal 2026?",
+   "answer": "Not found in this document.",
+   "gold_answer": "12.9% (13.5% in fiscal 2025).",
+   "cited_pages": [],
+   "cited_types": [],
+   "gold_pages": [
+    36
+   ],
+   "retrieved_pages": [
+    79,
+    79,
+    356,
+    78,
+    356,
+    357,
+    118,
+    155
+   ],
+   "answer_ok": false,
+   "page_ok": false,
+   "block_ok": false,
+   "retrieval_hit": false,
+   "passed": false,
+   "usage": {
+    "latency_ms": 67,
+    "input_tokens": 3153,
+    "output_tokens": 1190,
+    "cost_usd": 0.0,
+    "model": "groq:openai/gpt-oss-120b",
+    "cached": true
+   }
+  },
+  {
+   "id": "p2-04",
+   "question": "On a consolidated basis, how much capital expenditure on computer equipment did Infosys incur in fiscal 2026?",
+   "answer": "`1,330 crore`",
+   "gold_answer": "₹1,524 crore, 52.0% of total consolidated capex of ₹2,931 crore.",
+   "cited_pages": [
+    38
+   ],
+   "cited_types": [
+    "text"
+   ],
+   "gold_pages": [
+    38,
+    302
+   ],
+   "retrieved_pages": [
+    346,
+    38,
+    68,
+    37,
+    106,
+    37,
+    78,
+    79
+   ],
+   "answer_ok": false,
+   "page_ok": true,
+   "block_ok": true,
+   "retrieval_hit": true,
+   "passed": false,
+   "usage": {
+    "latency_ms": 82,
+    "input_tokens": 2926,
+    "output_tokens": 2005,
+    "cost_usd": 0.0,
+    "model": "groq:openai/gpt-oss-120b",
+    "cached": true
+   }
+  },
+  {
+   "id": "p2-05",
+   "question": "What was the standalone capital expenditure on infrastructure in fiscal 2025?",
+   "answer": "`1,317 crore`",
+   "gold_answer": "₹336 crore (24.9% of total standalone capex of ₹1,351 crore).",
+   "cited_pages": [
+    38
+   ],
+   "cited_types": [
+    "text"
+   ],
+   "gold_pages": [
+    38
+   ],
+   "retrieved_pages": [
+    38,
+    37,
+    79,
+    81,
+    79,
+    73,
+    37,
+    209
+   ],
+   "answer_ok": false,
+   "page_ok": true,
+   "block_ok": true,
+   "retrieval_hit": true,
+   "passed": false,
+   "usage": {
+    "latency_ms": 89,
+    "input_tokens": 3243,
+    "output_tokens": 1622,
+    "cost_usd": 0.0,
+    "model": "groq:openai/gpt-oss-120b",
+    "cached": true
+   }
+  },
+  {
+   "id": "p2-06",
+   "question": "On a consolidated basis, what were the lease additions for buildings in fiscal 2026?",
+   "answer": "The lease additions for buildings were `318 crore`.",
+   "gold_answer": "₹585 crore (23.0% of total consolidated leases of ₹2,537 crore).",
+   "cited_pages": [
+    224
+   ],
+   "cited_types": [
+    "text"
+   ],
+   "gold_pages": [
+    38
+   ],
+   "retrieved_pages": [
+    225,
+    222,
+    338,
+    225,
+    224,
+    339,
+    338,
+    332
+   ],
+   "answer_ok": false,
+   "page_ok": false,
+   "block_ok": false,
+   "retrieval_hit": false,
+   "passed": false,
+   "usage": {
+    "latency_ms": 63,
+    "input_tokens": 2995,
+    "output_tokens": 1297,
+    "cost_usd": 0.0,
+    "model": "groq:openai/gpt-oss-120b",
+    "cached": true
+   }
+  },
+  {
+   "id": "p2-07",
+   "question": "What was the average tenure of the independent directors as on March 31, 2026?",
+   "answer": "5.1 years",
+   "gold_answer": "5.1 years (4.5 years as on April 23, 2026).",
+   "cited_pages": [
+    93
+   ],
+   "cited_types": [
+    "text"
+   ],
+   "gold_pages": [
+    93
+   ],
+   "retrieved_pages": [
+    14,
+    42,
+    116,
+    93,
+    58,
+    13,
+    98,
+    93
+   ],
+   "answer_ok": true,
+   "page_ok": true,
+   "block_ok": true,
+   "retrieval_hit": true,
+   "passed": true,
+   "usage": {
+    "latency_ms": 77,
+    "input_tokens": 2841,
+    "output_tokens": 421,
+    "cost_usd": 0.0,
+    "model": "groq:openai/gpt-oss-120b",
+    "cached": true
+   }
+  },
+  {
+   "id": "p2-08",
+   "question": "According to the bonus issues and stock split chart, how many shares would one share held prior to 1986 have become after the 2015 bonus issue?",
+   "answer": "16,384 shares",
+   "gold_answer": "4,096 shares.",
+   "cited_pages": [
+    120
+   ],
+   "cited_types": [
+    "text"
+   ],
+   "gold_pages": [
+    120
+   ],
+   "retrieved_pages": [
+    120,
+    41,
+    324,
+    242,
+    322,
+    262,
+    243,
+    366
+   ],
+   "answer_ok": false,
+   "page_ok": true,
+   "block_ok": true,
+   "retrieval_hit": true,
+   "passed": false,
+   "usage": {
+    "latency_ms": 90,
+    "input_tokens": 2832,
+    "output_tokens": 252,
+    "cost_usd": 0.0,
+    "model": "groq:openai/gpt-oss-120b",
+    "cached": true
+   }
+  },
+  {
+   "id": "p2-09",
+   "question": "What percentage of Infosys shares was held by mutual funds as on March 31, 2026?",
+   "answer": "21.73%",
+   "gold_answer": "21.73% (88,13,30,104 shares).",
+   "cited_pages": [
+    123
+   ],
+   "cited_types": [
+    "text"
+   ],
+   "gold_pages": [
+    123
+   ],
+   "retrieved_pages": [
+    324,
+    244,
+    228,
+    124,
+    37,
+    123,
+    269,
+    324
+   ],
+   "answer_ok": true,
+   "page_ok": true,
+   "block_ok": true,
+   "retrieval_hit": true,
+   "passed": true,
+   "usage": {
+    "latency_ms": 87,
+    "input_tokens": 3538,
+    "output_tokens": 135,
+    "cost_usd": 0.0,
+    "model": "groq:openai/gpt-oss-120b",
+    "cached": true
+   }
+  },
+  {
+   "id": "p2-10",
+   "question": "What was Infosys's basic earnings per share in fiscal 2024?",
+   "answer": "63.39",
+   "gold_answer": "₹63.39.",
+   "cited_pages": [
+    17,
+    27
+   ],
+   "cited_types": [
+    "text",
+    "text"
+   ],
+   "gold_pages": [
+    17,
+    27
+   ],
+   "retrieved_pages": [
+    289,
+    17,
+    17,
+    345,
+    37,
+    262,
+    79,
+    27
+   ],
+   "answer_ok": true,
+   "page_ok": true,
+   "block_ok": true,
+   "retrieval_hit": true,
+   "passed": true,
+   "usage": {
+    "latency_ms": 80,
+    "input_tokens": 2756,
+    "output_tokens": 310,
+    "cost_usd": 0.0,
+    "model": "groq:openai/gpt-oss-120b",
+    "cached": true
+   }
+  }
+ ]
+}

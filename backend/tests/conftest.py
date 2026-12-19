@@ -108,6 +108,82 @@ def make_scanned_pdf(path: Path) -> Path:
     return path
 
 
+# Multimodal fixture: positions in PDF points (top-left origin).
+MM_PARAGRAPH_RECT = (72, 72, 520, 140)
+MM_TABLE_RECT = (72, 180, 472, 300)  # 4 rows x 3 columns, drawn with grid lines
+MM_TABLE_ROWS = [
+    ["Segment", "FY2025", "FY2026"],
+    ["Financial services", "100", "120"],
+    ["Retail", "80", "95"],
+    ["Energy", "60", "70"],
+]
+MM_CHART_BARS = [
+    ((100, 450, 150, 600), "FS"),
+    ((200, 490, 250, 600), "Retail"),
+    ((300, 520, 350, 600), "Energy"),
+]
+MM_PHOTO_RECT = (72, 72, 372, 297)  # page 2: a noisy raster image (photo-like)
+MM_QUOTE_RECT = (72, 400, 520, 520)  # page 2: a bordered text box (a quote)
+
+
+def make_multimodal_pdf(path: Path) -> Path:
+    doc = pymupdf.open()
+    page = doc.new_page(width=595, height=842)
+    page.insert_textbox(pymupdf.Rect(*MM_PARAGRAPH_RECT), PARA_1, fontsize=11)
+
+    x0, y0, x1, y1 = MM_TABLE_RECT
+    row_h = (y1 - y0) / len(MM_TABLE_ROWS)
+    col_w = (x1 - x0) / 3
+    for r in range(len(MM_TABLE_ROWS) + 1):
+        page.draw_line((x0, y0 + r * row_h), (x1, y0 + r * row_h))
+    for c in range(4):
+        page.draw_line((x0 + c * col_w, y0), (x0 + c * col_w, y1))
+    for r, row in enumerate(MM_TABLE_ROWS):
+        for c, text in enumerate(row):
+            page.insert_text((x0 + c * col_w + 4, y0 + r * row_h + 19), text, fontsize=10)
+
+    page.draw_line((90, 600), (370, 600))  # x axis
+    page.draw_line((90, 430), (90, 600))  # y axis
+    for (bx0, by0, bx1, by1), label in MM_CHART_BARS:
+        page.draw_rect(pymupdf.Rect(bx0, by0, bx1, by1), color=None, fill=(0.2, 0.4, 0.8))
+        page.insert_text((bx0, 614), label, fontsize=8)
+
+    page2 = doc.new_page(width=595, height=842)
+    rng = np.random.default_rng(0)
+    noise = rng.integers(0, 255, size=(150, 200, 3), dtype=np.uint8)
+    pix = pymupdf.Pixmap(pymupdf.csRGB, 200, 150, noise.tobytes(), False)
+    page2.insert_image(pymupdf.Rect(*MM_PHOTO_RECT), pixmap=pix)
+    page2.draw_rect(pymupdf.Rect(*MM_QUOTE_RECT), color=(0.6, 0.5, 0.2), width=1.5)
+    quote = (
+        "Infosys has been a great partner in bringing AI solutions to our customer support teams. "
+        "The impact we are seeing is tremendous and we are well positioned to scale adoption. "
+    ) * 2
+    page2.insert_textbox(pymupdf.Rect(*MM_QUOTE_RECT) + (10, 10, -10, -10), quote, fontsize=11)
+    page2.insert_textbox(pymupdf.Rect(72, 600, 520, 700), PARA_4, fontsize=11)
+    doc.save(path)
+    doc.close()
+    return path
+
+
+@pytest.fixture
+def multimodal_pdf(tmp_path: Path) -> Path:
+    return make_multimodal_pdf(tmp_path / "multimodal.pdf")
+
+
+CHART_FIGURE = {
+    "index": 1,
+    "kind": "bar_chart",
+    "informative": True,
+    "title": "Revenue by segment",
+    "summary": "Bar chart of revenue by segment; Financial services is largest.",
+    "values": [
+        {"label": "FS", "value": "150", "unit": "crore"},
+        {"label": "Retail", "value": "110", "unit": "crore"},
+        {"label": "Energy", "value": "80", "unit": "crore"},
+    ],
+}
+
+
 @pytest.fixture
 def text_pdf(tmp_path: Path) -> Path:
     return make_text_pdf(tmp_path / "report.pdf")
@@ -116,6 +192,16 @@ def text_pdf(tmp_path: Path) -> Path:
 @pytest.fixture
 def scanned_pdf(tmp_path: Path) -> Path:
     return make_scanned_pdf(tmp_path / "scanned.pdf")
+
+
+@pytest.fixture(autouse=True)
+def no_real_keys(monkeypatch: pytest.MonkeyPatch):
+    """Tests never see the developer's real API keys (env vars win over backend/.env)."""
+    monkeypatch.setenv("GEMINI_API_KEY", "")
+    monkeypatch.setenv("GROQ_API_KEY", "")
+    get_settings.cache_clear()
+    yield
+    get_settings.cache_clear()
 
 
 @pytest.fixture

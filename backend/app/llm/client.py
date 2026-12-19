@@ -84,8 +84,10 @@ class LLMClient:
     ) -> None:
         self.settings = settings
         self.providers: dict[str, Provider] = providers or {
-            "gemini": GeminiProvider(settings.gemini_api_key, settings.llm_timeout_s),
-            "groq": GroqProvider(settings.groq_api_key, settings.groq_base_url, settings.llm_timeout_s),
+            "gemini": GeminiProvider(settings.gemini_api_key.get_secret_value(), settings.llm_timeout_s),
+            "groq": GroqProvider(
+                settings.groq_api_key.get_secret_value(), settings.groq_base_url, settings.llm_timeout_s
+            ),
         }
         self.counter = counter or QuotaCounter(get_engine(), settings.quota_timezone)
         self.cache = cache or DiskCache(settings.cache_dir)
@@ -93,11 +95,15 @@ class LLMClient:
         self._sleep = sleep
 
     # ---- public API ----
-    def answer(self, system: str, prompt: str, json_mode: bool = True) -> LLMResponse:
-        return self.generate(self.settings.answer_model_list, system, prompt, [], json_mode)
+    def answer(self, system: str, prompt: str, json_mode: bool = True, offline: bool = False) -> LLMResponse:
+        return self.generate(self.settings.answer_model_list, system, prompt, [], json_mode, offline=offline)
 
-    def vision(self, system: str, prompt: str, images: list[bytes], json_mode: bool = True) -> LLMResponse:
-        return self.generate(self.settings.vision_model_list, system, prompt, images, json_mode)
+    def vision(
+        self, system: str, prompt: str, images: list[bytes], json_mode: bool = True, offline: bool = False
+    ) -> LLMResponse:
+        return self.generate(
+            self.settings.vision_model_list, system, prompt, images, json_mode, offline=offline
+        )
 
     def generate(
         self,
@@ -107,7 +113,9 @@ class LLMClient:
         images: list[bytes],
         json_mode: bool = True,
         max_tokens: int | None = None,
+        offline: bool = False,
     ) -> LLMResponse:
+        """`offline=True` (or LLM_OFFLINE=1) allows cache hits only, for this call."""
         if not models:
             raise LLMError("No models are configured. Set ANSWER_MODELS / VISION_MODELS in backend/.env.")
         config = {
@@ -122,26 +130,31 @@ class LLMClient:
             if hit is not None:
                 return LLMResponse(**{**hit, "cached": True})
 
-        if self.settings.llm_offline:
-            raise OfflineCacheMissError("LLM_OFFLINE=1 and this request is not in the cache.")
+        if self.settings.llm_offline or offline:
+            raise OfflineCacheMissError("Live LLM calls are off and this request is not in the cache.")
 
-        failures: list[str] = []
+        # (message, reason) per model; reason is "no_key", "quota" or "error"
+        failures: list[tuple[str, str]] = []
         for ref in models:
             provider = self.providers.get(ref.provider)
             if provider is None or not provider.available():
-                failures.append(f"{ref.key}: provider not configured")
+                failures.append((f"{ref.key}: provider not configured", "no_key"))
                 continue
             limit = self.settings.limit_for(ref)
             if self.counter.used(ref.key) >= limit:
-                failures.append(f"{ref.key}: daily limit {limit} reached")
+                failures.append((f"{ref.key}: daily limit {limit} reached", "quota"))
                 continue
             started = time.perf_counter()
             try:
                 raw = self._call_with_retries(provider, ref, limit, system, prompt, images, config)
             except ProviderError as exc:
-                if exc.status == 429:
+                # Only a per-day quota blocks the model until tomorrow; a per-minute limit does not.
+                # A 429 that names a short wait and no daily quota is a per-minute limit.
+                daily = exc.daily or exc.retry_after is None
+                if exc.status == 429 and daily:
                     self.counter.exhaust(ref.key, limit)
-                failures.append(f"{ref.key}: {exc}")
+                reason = ("quota" if daily else "rate") if exc.status == 429 else "error"
+                failures.append((f"{ref.key}: {exc}", reason))
                 log.warning("llm %s failed, trying next model: %s", ref.key, exc)
                 continue
             latency_ms = int((time.perf_counter() - started) * 1000)
@@ -149,16 +162,21 @@ class LLMClient:
             self.cache.put(keys[ref], {k: v for k, v in asdict(response).items() if k != "cached"})
             return response
 
-        if all("provider not configured" in f for f in failures):
+        reasons = {reason for _, reason in failures}
+        if reasons == {"no_key"}:
             raise LLMError(
                 "No API key is set for the configured models. "
                 "Add GEMINI_API_KEY / GROQ_API_KEY to backend/.env and restart the server."
             )
-        if all("daily limit" in f or "429" in f for f in failures):
+        if reasons <= {"quota", "rate", "no_key"} and reasons & {"quota", "rate"}:
+            if "rate" in reasons:
+                raise QuotaExhaustedError(
+                    "The free models are rate-limited right now; try again in a minute."
+                )
             raise QuotaExhaustedError(
                 "All free models have reached today's limit; only cached answers are available."
             )
-        raise ProviderFailedError("Every configured model failed: " + "; ".join(failures))
+        raise ProviderFailedError("Every configured model failed: " + "; ".join(m for m, _ in failures))
 
     # ---- internals ----
     def _call_with_retries(
@@ -174,7 +192,7 @@ class LLMClient:
         attempts = self.settings.llm_max_retries + 1
         for attempt in range(attempts):
             if self.counter.used(ref.key) >= limit:
-                raise ProviderError("local daily limit reached", 429, False)
+                raise ProviderError("local daily limit reached", 429, False, daily=True)
             self.counter.increment(ref.key)  # every live attempt spends quota
             try:
                 return provider.call(
@@ -187,9 +205,13 @@ class LLMClient:
                     config["temperature"],
                 )
             except ProviderError as exc:
-                if not exc.retryable or attempt == attempts - 1:
+                if exc.daily or not exc.retryable or attempt == attempts - 1:
                     raise
                 delay = self.settings.llm_backoff_s * (2**attempt)
+                if exc.retry_after is not None:
+                    if exc.retry_after > self.settings.llm_max_rate_wait_s:
+                        raise  # asked to wait too long: try the next model instead
+                    delay = max(delay, exc.retry_after + 0.5)
                 log.info(
                     "llm %s attempt %d failed (%s); retrying in %.1fs",
                     ref.key,
