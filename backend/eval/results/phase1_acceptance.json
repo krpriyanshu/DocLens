@@ -1,0 +1,393 @@
+{
+ "document_id": "d75fc5fe0",
+ "pipeline": "A",
+ "rows": [
+  {
+   "id": "p1-01",
+   "question": "What total dividend per share did Infosys announce for fiscal 2026?",
+   "answer": "For fiscal 2026, Infosys announced a total dividend of ₹48.00 per share, comprising an interim dividend of ₹23.00 per equity share and a final dividend of ₹25.00 per share.",
+   "gold_answer": "A total dividend of ₹48 per share.",
+   "cited_pages": [
+    37,
+    17,
+    120,
+    39
+   ],
+   "gold_pages": [
+    17,
+    19,
+    27,
+    39
+   ],
+   "retrieved_pages": [
+    37,
+    17,
+    27,
+    120,
+    39,
+    244,
+    79,
+    323
+   ],
+   "answer_ok": true,
+   "page_ok": true,
+   "block_ok": true,
+   "retrieval_hit": true,
+   "passed": true,
+   "usage": {
+    "latency_ms": 65,
+    "input_tokens": 3211,
+    "output_tokens": 131,
+    "cost_usd": 0.0,
+    "model": "gemini:gemini-3.5-flash-lite",
+    "cached": true
+   }
+  },
+  {
+   "id": "p1-02",
+   "question": "How did consolidated net profit change from fiscal 2025 to fiscal 2026?",
+   "answer": "On a consolidated basis, net profit (or net profit increased) changed from ₹26,713 crore to ₹29,440 crore from fiscal 2025 to fiscal 2026.",
+   "gold_answer": "It increased from ₹26,713 crore to ₹29,440 crore.",
+   "cited_pages": [
+    82
+   ],
+   "gold_pages": [
+    17,
+    34,
+    35,
+    82,
+    289,
+    345
+   ],
+   "retrieved_pages": [
+    82,
+    78,
+    58,
+    252,
+    330,
+    81,
+    288,
+    332
+   ],
+   "answer_ok": true,
+   "page_ok": true,
+   "block_ok": true,
+   "retrieval_hit": true,
+   "passed": true,
+   "usage": {
+    "latency_ms": 83,
+    "input_tokens": 3257,
+    "output_tokens": 125,
+    "cost_usd": 0.0,
+    "model": "gemini:gemini-3.5-flash-lite",
+    "cached": true
+   }
+  },
+  {
+   "id": "p1-03",
+   "question": "How many times did the Board of Directors meet during the financial year?",
+   "answer": "The Board of Directors met eight times during the financial year.",
+   "gold_answer": "Eight times.",
+   "cited_pages": [
+    42
+   ],
+   "gold_pages": [
+    42
+   ],
+   "retrieved_pages": [
+    94,
+    99,
+    42,
+    94,
+    115,
+    116,
+    194,
+    101
+   ],
+   "answer_ok": true,
+   "page_ok": true,
+   "block_ok": true,
+   "retrieval_hit": true,
+   "passed": true,
+   "usage": {
+    "latency_ms": 80,
+    "input_tokens": 2969,
+    "output_tokens": 59,
+    "cost_usd": 0.0,
+    "model": "gemini:gemini-3.5-flash-lite",
+    "cached": true
+   }
+  },
+  {
+   "id": "p1-04",
+   "question": "Which firm is proposed as the company's new statutory auditor, and why is the auditor changing?",
+   "answer": "BSR & Co. LLP is proposed as the company's new statutory auditor. The auditor is changing pursuant to the mandatory auditor rotation requirements under Section 139 of the Companies Act, 2013.",
+   "gold_answer": "BSR & Co. LLP, because of the mandatory auditor rotation requirements under Section 139 of the Companies Act, 2013.",
+   "cited_pages": [
+    44,
+    102
+   ],
+   "gold_pages": [
+    44,
+    102
+   ],
+   "retrieved_pages": [
+    44,
+    44,
+    44,
+    201,
+    282,
+    102,
+    201,
+    83
+   ],
+   "answer_ok": true,
+   "page_ok": true,
+   "block_ok": true,
+   "retrieval_hit": true,
+   "passed": true,
+   "usage": {
+    "latency_ms": 74,
+    "input_tokens": 2592,
+    "output_tokens": 75,
+    "cost_usd": 0.0,
+    "model": "gemini:gemini-3.5-flash-lite",
+    "cached": true
+   }
+  },
+  {
+   "id": "p1-05",
+   "question": "When is the AGM to be held, and what is the record date for the final dividend?",
+   "answer": "The AGM is to be held on Tuesday, June 23, 2026, and the record date for the final dividend is June 10, 2026.",
+   "gold_answer": "The AGM is on June 23, 2026; the record date for the final dividend is June 10, 2026 (payment on June 25, 2026).",
+   "cited_pages": [
+    362,
+    359
+   ],
+   "gold_pages": [
+    39,
+    120,
+    121,
+    244,
+    324,
+    358,
+    359,
+    362,
+    382
+   ],
+   "retrieved_pages": [
+    362,
+    324,
+    359,
+    37,
+    362,
+    1,
+    323,
+    364
+   ],
+   "answer_ok": true,
+   "page_ok": true,
+   "block_ok": true,
+   "retrieval_hit": true,
+   "passed": true,
+   "usage": {
+    "latency_ms": 84,
+    "input_tokens": 3305,
+    "output_tokens": 83,
+    "cost_usd": 0.0,
+    "model": "gemini:gemini-3.5-flash-lite",
+    "cached": true
+   }
+  },
+  {
+   "id": "p1-06",
+   "question": "What was Infosys's constant currency revenue growth in fiscal 2026?",
+   "answer": "Infosys's consolidated revenues for fiscal 2026 in constant currency grew by 3.1%.",
+   "gold_answer": "3.1%.",
+   "cited_pages": [
+    78
+   ],
+   "gold_pages": [
+    17,
+    26,
+    78
+   ],
+   "retrieved_pages": [
+    78,
+    17,
+    106,
+    26,
+    325,
+    82,
+    47,
+    76
+   ],
+   "answer_ok": true,
+   "page_ok": true,
+   "block_ok": true,
+   "retrieval_hit": true,
+   "passed": true,
+   "usage": {
+    "latency_ms": 82,
+    "input_tokens": 2593,
+    "output_tokens": 58,
+    "cost_usd": 0.0,
+    "model": "gemini:gemini-3.5-flash-lite",
+    "cached": true
+   }
+  },
+  {
+   "id": "p1-07",
+   "question": "Since when has Infosys been carbon neutral, and how does that compare with the Paris Agreement timeline?",
+   "answer": "Infosys has been carbon neutral since 2020, which is 30 years ahead of the timeline set by the Paris Agreement.",
+   "gold_answer": "Since 2020, which was 30 years ahead of the timeline set by the Paris Agreement; it has stayed carbon neutral for seven years in a row.",
+   "cited_pages": [
+    150,
+    10
+   ],
+   "gold_pages": [
+    10,
+    70,
+    150,
+    176
+   ],
+   "retrieved_pages": [
+    70,
+    176,
+    150,
+    71,
+    90,
+    30,
+    10,
+    17
+   ],
+   "answer_ok": true,
+   "page_ok": true,
+   "block_ok": true,
+   "retrieval_hit": true,
+   "passed": true,
+   "usage": {
+    "latency_ms": 77,
+    "input_tokens": 3046,
+    "output_tokens": 87,
+    "cost_usd": 0.0,
+    "model": "gemini:gemini-3.5-flash-lite",
+    "cached": true
+   }
+  },
+  {
+   "id": "p1-08",
+   "question": "How many active clients does Infosys have?",
+   "answer": "Infosys has 1,965 active clients.",
+   "gold_answer": "1,965 active clients.",
+   "cited_pages": [
+    11
+   ],
+   "gold_pages": [
+    11,
+    26,
+    89
+   ],
+   "retrieved_pages": [
+    11,
+    88,
+    3,
+    346,
+    182,
+    343,
+    18,
+    362
+   ],
+   "answer_ok": true,
+   "page_ok": true,
+   "block_ok": true,
+   "retrieval_hit": true,
+   "passed": true,
+   "usage": {
+    "latency_ms": 61,
+    "input_tokens": 2217,
+    "output_tokens": 63,
+    "cost_usd": 0.0,
+    "model": "gemini:gemini-3.5-flash-lite",
+    "cached": true
+   }
+  },
+  {
+   "id": "p1-09",
+   "question": "What share of its top 200 clients is Infosys working with on their AI journeys?",
+   "answer": "Infosys is collaborating with 90 percent of its top 200 clients on their AI journeys [4].",
+   "gold_answer": "90 percent of its top 200 clients.",
+   "cited_pages": [
+    24
+   ],
+   "gold_pages": [
+    3,
+    24
+   ],
+   "retrieved_pages": [
+    19,
+    76,
+    88,
+    24,
+    19,
+    23,
+    26,
+    22
+   ],
+   "answer_ok": true,
+   "page_ok": true,
+   "block_ok": true,
+   "retrieval_hit": true,
+   "passed": true,
+   "usage": {
+    "latency_ms": 72,
+    "input_tokens": 2789,
+    "output_tokens": 80,
+    "cost_usd": 0.0,
+    "model": "gemini:gemini-3.5-flash-lite",
+    "cached": true
+   }
+  },
+  {
+   "id": "p1-10",
+   "question": "What is Infosys's capital allocation policy?",
+   "answer": "Infosys's capital allocation policy aims to safeguard its ability to continue as a going concern, maintain an optimal capital structure, and maximize shareholder value [2]. Effective from financial year 2025, the Company expects to return approximately 85% of the free cash flow cumulatively over a 5-year period through a combination of semi-annual dividends and/or share buybacks or special dividends, subject to applicable laws and requisite approvals [3][4]. Under this policy, the Company also expects to progressively increase its annual dividend per share, excluding any special dividends [3].",
+   "gold_answer": "To pay approximately 85% of free cash flow cumulatively over a five-year period through semi-annual dividends and/or share buybacks and/or special dividends.",
+   "cited_pages": [
+    322,
+    27,
+    27
+   ],
+   "gold_pages": [
+    27,
+    37,
+    39,
+    243,
+    322
+   ],
+   "retrieved_pages": [
+    37,
+    322,
+    27,
+    27,
+    74,
+    344,
+    74,
+    324
+   ],
+   "answer_ok": true,
+   "page_ok": true,
+   "block_ok": true,
+   "retrieval_hit": true,
+   "passed": true,
+   "usage": {
+    "latency_ms": 63,
+    "input_tokens": 2521,
+    "output_tokens": 183,
+    "cost_usd": 0.0,
+    "model": "gemini:gemini-3.5-flash-lite",
+    "cached": true
+   }
+  }
+ ]
+}
