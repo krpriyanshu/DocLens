@@ -46,7 +46,10 @@ def run_single_shot(
     document_id: str,
     question: str,
     pipeline: str,
+    offline: bool = False,
+    log: bool = True,
 ) -> QueryResponse:
+    """Answer in one LLM call. `offline` allows cache hits only; `log` writes a QueryLog row."""
     if pipeline not in PIPELINE_TYPES:
         raise PipelineNotAvailable(f"Pipeline {pipeline} is not built yet.")
     started = time.perf_counter()
@@ -65,7 +68,7 @@ def run_single_shot(
     )
 
     evidence = [EvidenceItem(i + 1, b.page_no, b.type, b.text) for i, b in enumerate(blocks)]
-    response = llm.answer(ANSWER_SYSTEM, build_answer_prompt(question, evidence))
+    response = llm.answer(ANSWER_SYSTEM, build_answer_prompt(question, evidence), offline=offline)
     trace.append(
         TraceStep(
             step="answer", ms=response.latency_ms, detail={"model": response.model, "cached": response.cached}
@@ -122,6 +125,8 @@ def run_single_shot(
         ),
         retrieved_ids=result.ids,
     )
+    if not log:
+        return out
     session.add(
         QueryLog(
             document_id=document_id,

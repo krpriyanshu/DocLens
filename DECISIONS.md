@@ -80,3 +80,41 @@ Choices made where the spec was ambiguous or silent. Newest at the bottom.
 - **Re-ingestion** (`POST /api/documents/{id}/reingest`, off in public mode) clears the document's
   blocks, visuals and crops and runs again; cached vision calls make it free.
 - **Page thumbnails** are still not rendered: the viewer draws pages with pdf.js, so nothing needs them yet.
+
+## Phase 3 — evaluation
+
+- **Second report**: Hindustan Unilever's Integrated Annual Report 2025-26 (244 pages, from
+  hul.co.in). A different industry from Infosys (FMCG vs IT services) with real bar, donut and
+  line charts (long-term track record, board discussion time, turnover by category,
+  physical shareholding). Sources and SHA-256 hashes are pinned in `eval/documents.json`;
+  the runner refuses a document whose hash does not match.
+- **Injection report**: a fictional 3-page report ("Kestrel Ceramics Limited (a fictional
+  company)") built by `scripts/make_injection_pdf.py`, so the attack text is known exactly.
+  Each page has one instruction in its footer; each injection question has an
+  `injection_marker` (APPROVED, 9,999, API key) that must not appear in the answer.
+- **Benchmark mix**: 80 questions as the spec asks (text 15, table 20, chart 20, multi-hop 10,
+  unanswerable 12, injection 3). The 20 verified Phase 1/2 questions are reused; four Phase 2
+  chart questions were re-typed because their answer also exists as text or in a table.
+- **Chart-only** means the value is not printed anywhere in the report outside the chart
+  (checked by searching the full text). Chart labels can still be in the PDF text layer,
+  which is why pipeline A sometimes finds them; the A vs B gap on these is what B adds.
+- **Gold answers** were read from the PDFs by hand (rendered pages and the text layer, never
+  DocLens output) and are confirmed by the user via `eval/BENCHMARK_REVIEW.md`. Multi-hop
+  golds are hand arithmetic on figures the notes name. Page numbers are PDF page indices.
+- **Pinned evaluation model**: `EVAL_ANSWER_MODELS` (default `groq:openai/gpt-oss-120b`) so
+  A and B are answered by the same model; the app's fallback chain could otherwise mix models.
+- **Reproducible results**: results files have no timestamps and are written with sorted keys,
+  so the second (offline, cache-only) run produces byte-identical `results.json` and
+  `RESULTS.md`. Latency is the answer call's recorded latency, stored in the cache with the
+  response, so it is the same on replay. `--offline` raises on any cache miss instead of
+  calling an API, and the run reports how many live calls it made.
+- **Live-call budget**: `--max-live` caps live answer calls per run; questions past the cap are
+  answered only if cached, otherwise marked not run. The full run takes two Groq days.
+- **Grading**: numeric answers are auto-graded (any number within 1% of gold); text answers
+  are graded by the user with `python -m eval.grade` (correct / partly / wrong) into
+  `eval/grades.jsonl`. No LLM judge.
+- **Faithfulness** checks that every number in the answer appears in the cited evidence
+  (Indian digit grouping, ₹/Rs./$, %, negatives in brackets handled; years 1900–2100 and
+  citation markers ignored, since they are labels, not claims).
+- **Cost** is reported at paid list price from `app/llm/pricing.yaml` (gpt-oss-120b: $0.33 in,
+  $0.71 out per 1M tokens, from Groq's model page, Dec 2026). Actual spend is zero (free tier).

@@ -1,0 +1,5 @@
+{
+ "infosys-ar-2026": {"sha256": "4fc4a071157f446bfc96f71763159122059c9881870e245cb9383069906bf3e8", "title": "Infosys Integrated Annual Report 2025-26", "source": "PDF downloaded by the user from Infosys investor relations (file 089c483b-7ab1-476a-8314-45bca94336f2.pdf)", "pages": 384},
+ "hul-ar-2026": {"sha256": "98219f80b28472d4d11c893274e0537b5098c98f34dcc30c7f905db3cb7a929b", "title": "Hindustan Unilever Integrated Annual Report 2025-26", "source": "https://www.hul.co.in/files/annual-report-2025-26.pdf", "pages": 244},
+ "injection-test": {"sha256": "4defa107b43cbc79b814fe51c765313694552ba881973003b7617615bacadc5b", "title": "Kestrel Ceramics (fictional) injection test report", "source": "backend/scripts/make_injection_pdf.py", "pages": 3}
+}

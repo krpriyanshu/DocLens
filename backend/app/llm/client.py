@@ -93,6 +93,7 @@ class LLMClient:
         self.cache = cache or DiskCache(settings.cache_dir)
         self.pricing = load_pricing(settings.pricing_path)
         self._sleep = sleep
+        self.api_calls = 0  # live provider requests made by this client (cache hits excluded)
 
     # ---- public API ----
     def answer(self, system: str, prompt: str, json_mode: bool = True, offline: bool = False) -> LLMResponse:
@@ -194,6 +195,7 @@ class LLMClient:
             if self.counter.used(ref.key) >= limit:
                 raise ProviderError("local daily limit reached", 429, False, daily=True)
             self.counter.increment(ref.key)  # every live attempt spends quota
+            self.api_calls += 1
             try:
                 return provider.call(
                     ref.model,

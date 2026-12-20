@@ -3,8 +3,9 @@
 Multimodal, agentic RAG over long PDF reports. Every answer cites its evidence, and
 clicking a citation highlights the exact block on the PDF page.
 
-> Status: **Phase 1** (text RAG with highlighted citations). Multimodal ingestion,
-> evaluation, the agent and deployment follow in Phases 2–5.
+> Status: **Phase 3** (evaluation) in progress. Phases 1 (text RAG with highlighted
+> citations) and 2 (tables and chart descriptions) are done; the agent and deployment
+> follow in Phases 4–5.
 
 ## How it works
 
@@ -44,6 +45,21 @@ Query
 cd backend; .\.venv\Scripts\python.exe -m pytest -q
 cd frontend; npm run typecheck
 ```
+
+## Evaluation
+
+80 hand-checked questions over two annual reports (Infosys 2025-26, Hindustan Unilever
+2025-26) and a small fictional report with prompt-injection text: `backend/eval/benchmark.jsonl`.
+Documents and their SHA-256 hashes are pinned in `backend/eval/documents.json`.
+
+```powershell
+cd backend
+.\.venv\Scripts\python.exe -m eval.run --all --max-live 80   # live calls, cached to disk
+.\.venv\Scripts\python.exe -m eval.grade                     # hand-grade text answers
+.\.venv\Scripts\python.exe -m eval.run --all --offline        # cache only: zero API calls
+```
+
+Results go to `backend/eval/results/results.json` and `RESULTS.md` (byte-identical on rerun).
 
 ## Project layout
 

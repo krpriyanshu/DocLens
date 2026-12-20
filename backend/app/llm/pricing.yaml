@@ -1,10 +1,8 @@
 # Paid list prices in USD per 1 million tokens, used ONLY to report what a query
 # would cost on a paid plan. Actual spend is zero (free tiers, no billing).
-# Fill these from each provider's pricing page before Phase 3; models not listed cost 0.
+# Models not listed are reported at 0. Update from the provider's page when prices change.
 models:
-  "gemini:gemini-2.5-flash":
-    input_per_mtok: 0.0
-    output_per_mtok: 0.0
-  "groq:llama-3.3-70b-versatile":
-    input_per_mtok: 0.0
-    output_per_mtok: 0.0
+  # Source: https://console.groq.com/docs/model/openai/gpt-oss-120b (checked 2026-12-20)
+  "groq:openai/gpt-oss-120b":
+    input_per_mtok: 0.33
+    output_per_mtok: 0.71

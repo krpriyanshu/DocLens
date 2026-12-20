@@ -140,3 +140,13 @@ def test_pipeline_b_cites_a_chart_and_a_does_not_see_it(isolated, multimodal_pdf
 
 def test_health(isolated) -> None:
     assert TestClient(app).get("/api/health").json()["ok"] is True
+
+
+def test_eval_results_endpoint(isolated, tmp_path: Path, monkeypatch) -> None:
+    from app.api import eval as eval_api
+
+    monkeypatch.setattr(eval_api, "RESULTS_PATH", tmp_path / "results.json")
+    client = TestClient(app)
+    assert client.get("/api/eval/results").status_code == 404
+    (tmp_path / "results.json").write_text('{"pipelines": {"A": {}}}', encoding="utf-8")
+    assert client.get("/api/eval/results").json() == {"pipelines": {"A": {}}}

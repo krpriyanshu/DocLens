@@ -52,6 +52,8 @@ class Settings(BaseSettings):
 
     # Models and quota
     answer_models: str = ""
+    # The benchmark pins one answer model so A and B differ only in their evidence.
+    eval_answer_models: str = "groq:openai/gpt-oss-120b"
     vision_models: str = ""
     daily_call_limits: str = ""
     default_daily_limit: int = 15
