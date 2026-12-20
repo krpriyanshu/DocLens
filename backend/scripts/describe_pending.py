@@ -12,7 +12,7 @@ import pymupdf
 from sqlmodel import Session, select
 
 from app.config import get_settings
-from app.db import Visual, VisualStatus, get_engine
+from app.db import EvidenceBlock, Visual, VisualStatus, get_engine
 from app.ingest.describe import describe_pending
 from app.ingest.index import index_blocks
 from app.ingest.visuals import page_heading
@@ -51,7 +51,12 @@ def main() -> None:
             args.max_calls if args.max_calls is not None else settings.vision_max_calls_per_run,
             settings.vision_regions_per_call,
         )
-        index_blocks(args.doc, report.new_blocks)
+        # Index every chart block of the document (an upsert), not only this run's: a run that
+        # stopped after committing blocks but before indexing them is repaired by the next run.
+        charts = session.exec(
+            select(EvidenceBlock).where(EvidenceBlock.document_id == args.doc, EvidenceBlock.type == "chart")
+        ).all()
+        index_blocks(args.doc, list(charts))
     print(
         f"live calls {report.live_calls}, cached {report.cached_calls}; described {report.described}, "
         f"skipped {report.skipped}, failed {report.failed}, still pending {report.pending}"

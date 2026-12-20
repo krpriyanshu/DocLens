@@ -1,4 +1,5 @@
 import json
+import sqlite3
 from pathlib import Path
 
 from sqlmodel import Session, select
@@ -108,3 +109,32 @@ def test_vision_prompt_marks_region_text_as_data(isolated, tmp_path: Path) -> No
         describe_pending(session, _llm(isolated, provider), "dX", {}, 10, 6)
     assert "Image 1 context from the page text" in provider.calls[0]["prompt"]
     assert json.loads(ok_json({"figures": []}).text) == {"figures": []}
+
+
+class _LockCheckingProvider(FakeProvider):
+    """Describes one batch, fails the next, then checks no write transaction is open during the third call."""
+
+    def __init__(self, db_path: Path) -> None:
+        super().__init__(
+            script=[ok_json({"figures": [CHART_FIGURE]}), ProviderError("Request too large", 413, False)],
+            default=ok_json({"figures": [CHART_FIGURE]}),
+        )
+        self.db_path = db_path
+
+    def call(self, *args, **kwargs):
+        if len(self.calls) == 2:  # third call: another connection must be able to write right away
+            conn = sqlite3.connect(self.db_path, timeout=0.5)
+            try:
+                conn.execute("BEGIN IMMEDIATE")
+                conn.rollback()
+            finally:
+                conn.close()
+        return super().call(*args, **kwargs)
+
+
+def test_failed_batch_is_committed_before_the_next_call(isolated, tmp_path: Path) -> None:
+    provider = _LockCheckingProvider(isolated.db_path)
+    with Session(get_engine()) as session:
+        _add_visuals(session, tmp_path, pages=[1, 2, 3])
+        report = describe_pending(session, _llm(isolated, provider), "dX", {}, 10, 3)
+    assert (report.failed, report.described, len(provider.calls)) == (1, 2, 3)

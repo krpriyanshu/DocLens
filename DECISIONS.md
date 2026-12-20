@@ -124,3 +124,13 @@ Choices made where the spec was ambiguous or silent. Newest at the bottom.
   for 17 answers). The runner now waits `EVAL_CALL_INTERVAL_S` (30 s) after each live answer.
 - **SQLite WAL**: the database runs in WAL mode with a 30 s busy timeout, after a quota-counter
   write failed with "database is locked" mid-ingestion while another process read the DB.
+- **Known chart-detection gap (not fixed)**: HUL's ten-year bar charts (p11) draw each bar as a
+  separate shape, so no drawing cluster is chart-sized, and its small donuts and turnover rings
+  (p11, p72, ~55–90 pt) are below the minimum chart size. A wider-tolerance second pass was
+  tried: it found only 2 of the 4 p11 charts and added 45 false regions across both reports
+  (mostly table rules), so it was dropped. The chart labels are in the PDF text layer, so these
+  questions test text retrieval in both pipelines; misses are tagged as a retrieval or
+  detection cause in the error analysis.
+- **Failed vision batches are committed at once** and `describe_pending` re-indexes all chart
+  blocks of a document (an upsert), after a run stopped with an open write transaction and
+  left described charts unindexed.

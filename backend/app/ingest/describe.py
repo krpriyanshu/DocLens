@@ -134,6 +134,7 @@ def describe_pending(
             for v in batch:
                 v.status, v.error = VisualStatus.FAILED, str(exc)[:300]
                 session.add(v)
+            session.commit()  # never hold SQLite's write lock across the next LLM call
             report.failed += len(batch)
             continue
         if response.cached:
@@ -147,6 +148,7 @@ def describe_pending(
             for v in batch:
                 v.status, v.error = VisualStatus.FAILED, "vision JSON did not match the schema"
                 session.add(v)
+            session.commit()  # never hold SQLite's write lock across the next LLM call
             report.failed += len(batch)
             continue
         by_index = {f.index: f for f in result.figures}
