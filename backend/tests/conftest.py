@@ -214,6 +214,7 @@ def isolated(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     monkeypatch.setenv("DEFAULT_DAILY_LIMIT", "50")
     monkeypatch.setenv("LLM_OFFLINE", "0")
     monkeypatch.setenv("PUBLIC_MODE", "0")
+    monkeypatch.setenv("EVAL_CALL_INTERVAL_S", "0")
     get_settings.cache_clear()
     get_engine.cache_clear()
     vector.reset_client()

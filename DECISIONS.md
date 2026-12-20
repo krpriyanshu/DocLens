@@ -118,3 +118,9 @@ Choices made where the spec was ambiguous or silent. Newest at the bottom.
   citation markers ignored, since they are labels, not claims).
 - **Cost** is reported at paid list price from `app/llm/pricing.yaml` (gpt-oss-120b: $0.33 in,
   $0.71 out per 1M tokens, from Groq's model page, Dec 2026). Actual spend is zero (free tier).
+- **Paced benchmark calls**: Groq's free gpt-oss-120b allows 10 requests/min, 100/day,
+  8K tokens/min and 200K tokens/day (Groq rate-limits page, Dec 2026). An answer prompt is
+  ~4K tokens, so back-to-back calls drew 429s and each retry spent local daily quota (34 calls
+  for 17 answers). The runner now waits `EVAL_CALL_INTERVAL_S` (30 s) after each live answer.
+- **SQLite WAL**: the database runs in WAL mode with a 30 s busy timeout, after a quota-counter
+  write failed with "database is locked" mid-ingestion while another process read the DB.

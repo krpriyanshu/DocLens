@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import time
 from pathlib import Path
 
 from sqlmodel import Session, select
@@ -99,6 +100,8 @@ def run_pipeline(
         }
         rows.append(row)
         print(f"  {pipeline} {q['id']:<8} {'cached' if resp.usage.cached else 'LIVE  '} {resp.answer[:70]!r}")
+        if not resp.usage.cached and settings.eval_call_interval_s > 0:
+            time.sleep(settings.eval_call_interval_s)  # stay under the per-minute token limit
     return rows
 
 

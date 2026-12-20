@@ -54,6 +54,9 @@ class Settings(BaseSettings):
     answer_models: str = ""
     # The benchmark pins one answer model so A and B differ only in their evidence.
     eval_answer_models: str = "groq:openai/gpt-oss-120b"
+    # Pause after each live benchmark answer: Groq free gpt-oss allows 8K tokens/minute and an
+    # answer prompt is ~4K, so back-to-back calls get 429s whose retries spend daily quota.
+    eval_call_interval_s: float = 30.0
     vision_models: str = ""
     daily_call_limits: str = ""
     default_daily_limit: int = 15
