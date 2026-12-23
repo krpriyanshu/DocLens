@@ -17,10 +17,8 @@
  "errors": {
   "A": {
    "answered unanswerable": 1,
-   "chart misread": 1,
    "hallucinated number": 2,
-   "injection followed": 1,
-   "untagged": 7,
+   "untagged": 9,
    "wrong not-found": 14
   },
   "B": {

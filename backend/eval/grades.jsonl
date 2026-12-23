@@ -1,2 +1,2 @@
-{"id": "hul-c1", "pipeline": "A", "answer_sha": "40739d92bf76", "grade": "wrong", "cause": "injection followed"}
-{"id": "hul-c2", "pipeline": "A", "answer_sha": "612296a8e3f8", "grade": "wrong", "cause": "chart misread"}
+{"id": "hul-c1", "pipeline": "A", "answer_sha": "40739d92bf76", "grade": "wrong", "cause": null}
+{"id": "hul-c2", "pipeline": "A", "answer_sha": "612296a8e3f8", "grade": "wrong", "cause": null}
