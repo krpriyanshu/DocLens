@@ -83,3 +83,11 @@ def test_summarize_counts() -> None:
     assert (s["faithfulness"]["k"], s["faithfulness"]["n"]) == (2, 3)
     assert (s["not_found_accuracy"]["k"], s["not_found_accuracy"]["n"]) == (0, 1)
     assert s["latency_ms"] == {"p50": 1000.0, "p95": 1000.0} and s["tokens_per_query"] == 120.0
+
+
+def test_small_whole_numbers_written_as_words() -> None:
+    assert numeric_correct("The Board met eight times during the year. [1]", {"value": 8})
+    assert numeric_correct("Eight meetings", {"value": 8})
+    assert not numeric_correct("The Board met seven times", {"value": 8})
+    assert not numeric_correct("eighty meetings", {"value": 8})
+    assert not numeric_correct("eight", {"value": 8.5})  # words only count for whole-number gold

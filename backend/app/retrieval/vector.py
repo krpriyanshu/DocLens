@@ -5,6 +5,8 @@ from __future__ import annotations
 import threading
 from typing import Any
 
+import numpy as np
+
 from app.config import get_settings
 
 COLLECTION = "evidence"
@@ -45,12 +47,19 @@ def delete_document(document_id: str) -> None:
 
 
 def search(document_id: str, query_embedding: list[float], types: list[str], k: int) -> list[str]:
-    """Return block ids ranked by vector similarity."""
-    collection = _collection()
-    result = collection.query(
-        query_embeddings=[query_embedding],
-        n_results=k,
+    """Return block ids ranked by exact vector similarity, ties broken by id.
+
+    Chroma's own query is approximate (HNSW) and can return different blocks in different
+    processes. A document has a few thousand blocks at most, so every one is scored instead.
+    """
+    found = _collection().get(
         where={"$and": [{"document_id": document_id}, {"type": {"$in": types}}]},
+        include=["embeddings"],
     )
-    ids = result.get("ids") or [[]]
-    return list(ids[0])
+    ids = found["ids"]
+    if not ids:
+        return []
+    diff = np.asarray(found["embeddings"], dtype=np.float32) - np.asarray(query_embedding, dtype=np.float32)
+    distances = np.round((diff**2).sum(axis=1), 6)
+    ranked = sorted(range(len(ids)), key=lambda i: (distances[i], ids[i]))
+    return [ids[i] for i in ranked[:k]]

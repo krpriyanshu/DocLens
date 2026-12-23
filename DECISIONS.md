@@ -134,3 +134,13 @@ Choices made where the spec was ambiguous or silent. Newest at the bottom.
 - **Failed vision batches are committed at once** and `describe_pending` re-indexes all chart
   blocks of a document (an upsert), after a run stopped with an open write transaction and
   left described charts unindexed.
+- **Groq's token-per-day limit is the real budget**: 200K tokens/day on a rolling window
+  (the 429 says "try again in 18m"), i.e. ~57 benchmark answers/day at ~3.5K tokens each,
+  well under the 100 requests/day. The full A+B run therefore spans ~3 days; the runner is
+  re-run until no row is left "not run", and every earlier answer replays from the cache.
+- **Exact vector search**: Chroma stores the vectors, but ranking now scores every block of the
+  document (under 2,000 each here) instead of Chroma's approximate HNSW query. HNSW returned
+  different blocks in different processes for one benchmark question, which changed the prompt
+  and broke cache replay; it also missed 5-6 of 3,098 true top matches. Ties break by block id.
+- **Number words in grading**: a whole-number gold value from 0 to 12 also matches its English
+  word ("met eight times" for 8). The digits-only rule had marked p1-03 wrong in both pipelines.

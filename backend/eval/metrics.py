@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import hashlib
 import math
+import re
 from typing import Any
 
 from app.answer.numbers import extract_numbers
@@ -22,6 +23,9 @@ Row = dict[str, Any]
 Question = dict[str, Any]
 ANSWERABLE_EXCLUDED = {"unanswerable"}
 NUMERIC_TOLERANCE = 0.01
+NUMBER_WORDS = (
+    "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
+)  # fmt: skip
 
 
 def answer_sha(answer: str) -> str:
@@ -49,7 +53,11 @@ def percentile(values: list[float], q: float) -> float:
 
 
 def numeric_correct(answer: str, gold: dict[str, Any]) -> bool:
+    """Some number in the answer is within 1% of gold; "eight" also matches a gold value of 8."""
     target = abs(float(gold["value"]))
+    if target.is_integer() and target < len(NUMBER_WORDS):
+        if re.search(rf"\b{NUMBER_WORDS[int(target)]}\b", answer, re.IGNORECASE):
+            return True
     tolerance = NUMERIC_TOLERANCE * max(target, 1e-9)
     return any(abs(abs(n.value) - target) <= tolerance for n in extract_numbers(answer, keep_years=True))
 
