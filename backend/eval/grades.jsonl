@@ -1,2 +1,34 @@
 {"id": "hul-c1", "pipeline": "A", "answer_sha": "40739d92bf76", "grade": "wrong", "cause": null}
 {"id": "hul-c2", "pipeline": "A", "answer_sha": "612296a8e3f8", "grade": "wrong", "cause": null}
+{"id": "hul-c1", "pipeline": "A", "answer_sha": "40739d92bf76", "grade": "wrong", "cause": "wrong table cell"}
+{"id": "hul-c14", "pipeline": "A", "answer_sha": "e28265e7865e", "grade": "wrong", "cause": "wrong table cell"}
+{"id": "hul-c2", "pipeline": "A", "answer_sha": "612296a8e3f8", "grade": "wrong", "cause": "wrong table cell"}
+{"id": "hul-c5", "pipeline": "A", "answer_sha": "bb857a1ab9d1", "grade": "wrong", "cause": "wrong table cell"}
+{"id": "hul-c6", "pipeline": "A", "answer_sha": "2a235bf91110", "grade": "wrong", "cause": "wrong table cell"}
+{"id": "hul-t2", "pipeline": "A", "answer_sha": "4bb52ea73589", "grade": "wrong", "cause": "retrieval miss"}
+{"id": "hul-tb2", "pipeline": "A", "answer_sha": "a1cedb3a773f", "grade": "wrong", "cause": "retrieval miss"}
+{"id": "p1-04", "pipeline": "A", "answer_sha": "7a7d52133338", "grade": "correct", "cause": null}
+{"id": "p1-05", "pipeline": "A", "answer_sha": "d678fba64757", "grade": "correct", "cause": null}
+{"id": "p1-07", "pipeline": "A", "answer_sha": "16f915589bd9", "grade": "correct", "cause": null}
+{"id": "p2-01", "pipeline": "A", "answer_sha": "9af3c1cd62f0", "grade": "wrong", "cause": "wrong table cell"}
+{"id": "p2-04", "pipeline": "A", "answer_sha": "d223e6ee409c", "grade": "wrong", "cause": "wrong table cell"}
+{"id": "p2-05", "pipeline": "A", "answer_sha": "a598f26045d9", "grade": "wrong", "cause": "wrong table cell"}
+{"id": "p2-06", "pipeline": "A", "answer_sha": "4ed1a267c4f2", "grade": "wrong", "cause": "wrong table cell"}
+{"id": "p2-08", "pipeline": "A", "answer_sha": "a0be0ce09552", "grade": "wrong", "cause": "wrong table cell"}
+{"id": "hul-c1", "pipeline": "B", "answer_sha": "17ccd287145f", "grade": "wrong", "cause": "wrong table cell"}
+{"id": "hul-c2", "pipeline": "B", "answer_sha": "612296a8e3f8", "grade": "wrong", "cause": "wrong table cell"}
+{"id": "hul-c5", "pipeline": "B", "answer_sha": "08030737f998", "grade": "wrong", "cause": "wrong table cell"}
+{"id": "hul-c6", "pipeline": "B", "answer_sha": "bd596978a1f8", "grade": "wrong", "cause": "wrong table cell"}
+{"id": "hul-t2", "pipeline": "B", "answer_sha": "4bb52ea73589", "grade": "wrong", "cause": "retrieval miss"}
+{"id": "inf-m1", "pipeline": "B", "answer_sha": "868ca243cde7", "grade": "wrong", "cause": "wrong table cell"}
+{"id": "inf-tb5", "pipeline": "B", "answer_sha": "cce9193d5a1a", "grade": "wrong", "cause": "wrong table cell"}
+{"id": "p1-04", "pipeline": "B", "answer_sha": "fb58adcc28c0", "grade": "correct", "cause": null}
+{"id": "p1-05", "pipeline": "B", "answer_sha": "d678fba64757", "grade": "correct", "cause": null}
+{"id": "p1-07", "pipeline": "B", "answer_sha": "fea97236ea82", "grade": "correct", "cause": null}
+{"id": "p2-06", "pipeline": "B", "answer_sha": "1c65fd1df866", "grade": "wrong", "cause": "wrong table cell"}
+{"id": "hul-m1", "pipeline": "agent", "answer_sha": "ffd09c480279", "grade": "wrong", "cause": "retrieval miss"}
+{"id": "hul-m2", "pipeline": "agent", "answer_sha": "453ed288502b", "grade": "wrong", "cause": "wrong table cell"}
+{"id": "inf-m1", "pipeline": "agent", "answer_sha": "713e40630932", "grade": "wrong", "cause": "wrong table cell"}
+{"id": "p1-04", "pipeline": "agent", "answer_sha": "6f1c85ea44f6", "grade": "correct", "cause": null}
+{"id": "p1-05", "pipeline": "agent", "answer_sha": "575722d3e561", "grade": "correct", "cause": null}
+{"id": "p1-07", "pipeline": "agent", "answer_sha": "c023026a8128", "grade": "correct", "cause": null}

@@ -3,9 +3,9 @@
 Multimodal, agentic RAG over long PDF reports. Every answer cites its evidence, and
 clicking a citation highlights the exact block on the PDF page.
 
-> Status: **Phase 4** (agent and verifier) built and benchmarked, awaiting review. Phases 1 (text
-> RAG with highlighted citations), 2 (tables and chart descriptions) and 3 (evaluation) are
-> done, with hand grading of the text answers still open. Deployment follows in Phase 5.
+> Status: Phases 1–4 are done: text RAG with highlighted citations, tables and chart
+> descriptions, the evaluation, and the agent with its verifier. Results are in
+> [RESULTS.md](RESULTS.md). Deployment follows in Phase 5.
 
 ## How it works
 

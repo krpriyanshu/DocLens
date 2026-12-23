@@ -17,18 +17,21 @@
  "errors": {
   "A": {
    "answered unanswerable": 1,
-   "untagged": 11,
-   "wrong not-found": 14
+   "retrieval miss": 2,
+   "wrong not-found": 14,
+   "wrong table cell": 10
   },
   "B": {
    "answered unanswerable": 1,
-   "untagged": 7,
-   "wrong not-found": 11
+   "retrieval miss": 1,
+   "wrong not-found": 11,
+   "wrong table cell": 7
   },
   "agent": {
    "answered unanswerable": 1,
-   "untagged": 9,
-   "wrong not-found": 4
+   "retrieval miss": 2,
+   "wrong not-found": 4,
+   "wrong table cell": 8
   }
  },
  "multi_hop": {
@@ -62,12 +65,12 @@
    "all": {
     "accuracy": {
      "ci95": [
-      0.546,
-      0.7546
+      0.5536,
+      0.7565
      ],
-     "k": 50,
-     "n": 76,
-     "rate": 0.6579
+     "k": 53,
+     "n": 80,
+     "rate": 0.6625
     },
     "citation_accuracy": {
      "ci95": [
@@ -132,7 +135,7 @@
      "rate": 0.8971
     },
     "tokens_per_query": 3465.0,
-    "ungraded": 4
+    "ungraded": 0
    },
    "chart": {
     "accuracy": {
@@ -437,12 +440,12 @@
    "text": {
     "accuracy": {
      "ci95": [
-      0.6226,
-      0.9838
+      0.6212,
+      0.9626
      ],
-     "k": 10,
-     "n": 11,
-     "rate": 0.9091
+     "k": 13,
+     "n": 15,
+     "rate": 0.8667
     },
     "citation_accuracy": {
      "ci95": [
@@ -507,7 +510,7 @@
      "rate": 0.9333
     },
     "tokens_per_query": 3137.1,
-    "ungraded": 4
+    "ungraded": 0
    },
    "unanswerable": {
     "accuracy": {
@@ -589,11 +592,11 @@
    "all": {
     "accuracy": {
      "ci95": [
-      0.6422,
-      0.8337
+      0.6452,
+      0.8319
      ],
-     "k": 57,
-     "n": 76,
+     "k": 60,
+     "n": 80,
      "rate": 0.75
     },
     "citation_accuracy": {
@@ -659,7 +662,7 @@
      "rate": 0.9412
     },
     "tokens_per_query": 3302.1,
-    "ungraded": 4
+    "ungraded": 0
    },
    "chart": {
     "accuracy": {
@@ -964,12 +967,12 @@
    "text": {
     "accuracy": {
      "ci95": [
-      0.7412,
-      1.0
+      0.7018,
+      0.9881
      ],
-     "k": 11,
-     "n": 11,
-     "rate": 1.0
+     "k": 14,
+     "n": 15,
+     "rate": 0.9333
     },
     "citation_accuracy": {
      "ci95": [
@@ -1034,7 +1037,7 @@
      "rate": 0.9333
     },
     "tokens_per_query": 3144.0,
-    "ungraded": 4
+    "ungraded": 0
    },
    "unanswerable": {
     "accuracy": {
@@ -1116,12 +1119,12 @@
    "all": {
     "accuracy": {
      "ci95": [
-      0.7142,
-      0.887
+      0.7134,
+      0.8829
      ],
-     "k": 62,
-     "n": 76,
-     "rate": 0.8158
+     "k": 65,
+     "n": 80,
+     "rate": 0.8125
     },
     "citation_accuracy": {
      "ci95": [
@@ -1186,7 +1189,7 @@
      "rate": 0.9412
     },
     "tokens_per_query": 3844.0,
-    "ungraded": 4
+    "ungraded": 0
    },
    "chart": {
     "accuracy": {
@@ -1491,12 +1494,12 @@
    "text": {
     "accuracy": {
      "ci95": [
-      0.7412,
-      1.0
+      0.7018,
+      0.9881
      ],
-     "k": 11,
-     "n": 11,
-     "rate": 1.0
+     "k": 14,
+     "n": 15,
+     "rate": 0.9333
     },
     "citation_accuracy": {
      "ci95": [
@@ -1561,7 +1564,7 @@
      "rate": 0.9333
     },
     "tokens_per_query": 3484.9,
-    "ungraded": 4
+    "ungraded": 0
    },
    "unanswerable": {
     "accuracy": {
@@ -2559,7 +2562,7 @@
    ],
    "cost_usd": 0.001125,
    "error": null,
-   "grade": "ungraded",
+   "grade": "wrong",
    "id": "hul-t2",
    "input_tokens": 2567,
    "llm_calls": 1,
@@ -4447,7 +4450,7 @@
    ],
    "cost_usd": 0.001364,
    "error": null,
-   "grade": "ungraded",
+   "grade": "correct",
    "id": "p1-04",
    "input_tokens": 2489,
    "llm_calls": 1,
@@ -4496,7 +4499,7 @@
    ],
    "cost_usd": 0.001314,
    "error": null,
-   "grade": "ungraded",
+   "grade": "correct",
    "id": "p1-05",
    "input_tokens": 3111,
    "llm_calls": 1,
@@ -4600,7 +4603,7 @@
    ],
    "cost_usd": 0.001276,
    "error": null,
-   "grade": "ungraded",
+   "grade": "correct",
    "id": "p1-07",
    "input_tokens": 2926,
    "llm_calls": 1,
@@ -6131,7 +6134,7 @@
    ],
    "cost_usd": 0.001125,
    "error": null,
-   "grade": "ungraded",
+   "grade": "wrong",
    "id": "hul-t2",
    "input_tokens": 2567,
    "llm_calls": 1,
@@ -8025,7 +8028,7 @@
    ],
    "cost_usd": 0.001216,
    "error": null,
-   "grade": "ungraded",
+   "grade": "correct",
    "id": "p1-04",
    "input_tokens": 2489,
    "llm_calls": 1,
@@ -8074,7 +8077,7 @@
    ],
    "cost_usd": 0.001636,
    "error": null,
-   "grade": "ungraded",
+   "grade": "correct",
    "id": "p1-05",
    "input_tokens": 3476,
    "llm_calls": 1,
@@ -8169,7 +8172,7 @@
    ],
    "cost_usd": 0.001288,
    "error": null,
-   "grade": "ungraded",
+   "grade": "correct",
    "id": "p1-07",
    "input_tokens": 2904,
    "llm_calls": 1,
@@ -9849,7 +9852,7 @@
    "computations": [],
    "cost_usd": 0.001125,
    "error": null,
-   "grade": "ungraded",
+   "grade": "wrong",
    "id": "hul-t2",
    "input_tokens": 2567,
    "llm_calls": 1,
@@ -11933,7 +11936,7 @@
    "computations": [],
    "cost_usd": 0.001159,
    "error": null,
-   "grade": "ungraded",
+   "grade": "correct",
    "id": "p1-04",
    "input_tokens": 2783,
    "llm_calls": 1,
@@ -11985,7 +11988,7 @@
    "computations": [],
    "cost_usd": 0.001466,
    "error": null,
-   "grade": "ungraded",
+   "grade": "correct",
    "id": "p1-05",
    "input_tokens": 3770,
    "llm_calls": 1,
@@ -12089,7 +12092,7 @@
    "computations": [],
    "cost_usd": 0.001289,
    "error": null,
-   "grade": "ungraded",
+   "grade": "correct",
    "id": "p1-07",
    "input_tokens": 3198,
    "llm_calls": 1,
@@ -12791,8 +12794,8 @@
  ],
  "verifier_ablation": {
   "A": {
-   "correct_off": 50,
-   "correct_on": 50,
+   "correct_off": 53,
+   "correct_on": 53,
    "faithful_off": 79,
    "faithful_on": 79,
    "fixed": 0,
@@ -12802,8 +12805,8 @@
    "still_flagged": 1
   },
   "B": {
-   "correct_off": 57,
-   "correct_on": 57,
+   "correct_off": 60,
+   "correct_on": 60,
    "faithful_off": 80,
    "faithful_on": 80,
    "fixed": 0,

@@ -183,3 +183,5 @@ Choices made where the spec was ambiguous or silent. Newest at the bottom.
   (exact McNemar p = 0.06). Its 3 misses are confident wrong answers that the verifier passed, because
   each used a real figure for the wrong thing: a tax charge read as profit (hul-m1), turnover
   figures of the wrong years from scrambled chart labels (hul-m2) and the standalone margin (inf-m1). B mostly said "not found" instead.
+- **Hand grading finished on 2026-12-23** by the user, with the coding agent looking up the evidence behind
+  answers on request and suggesting causes and some grades. The user entered every grade.
