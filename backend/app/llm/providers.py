@@ -29,11 +29,13 @@ class ProviderError(Exception):
         retryable: bool = False,
         retry_after: float | None = None,
         daily: bool = False,
+        rejected: bool = False,
     ):
         super().__init__(message)
         self.status = status
         self.retryable = retryable
         self.retry_after = retry_after  # seconds the provider asked us to wait, if it said
+        self.rejected = rejected  # the model replied, but with no usable JSON
         self.daily = daily  # a 429 caused by a per-day quota (not a per-minute rate limit)
 
 
@@ -71,7 +73,7 @@ def http_error(
     if status == 400 and "json_validate_failed" in text:
         # Groq's JSON mode now and then rejects gpt-oss's own (empty) reply; the same request
         # usually works when sent again. Nothing is repaired: the reply is discarded.
-        return ProviderError(f"{provider} {status}: {text[:300]}", status, True)
+        return ProviderError(f"{provider} {status}: {text[:300]}", status, True, rejected=True)
     retry_after, daily = rate_limit_info(text, retry_after_header) if status == 429 else (None, False)
     return ProviderError(f"{provider} {status}: {text[:300]}", status, _retryable(status), retry_after, daily)
 

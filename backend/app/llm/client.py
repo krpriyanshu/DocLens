@@ -20,34 +20,19 @@ import yaml
 from app.config import ModelRef, Settings, get_settings
 from app.db import get_engine
 from app.llm.cache import DiskCache, cache_key
+from app.llm.errors import (
+    LLMError,
+    MalformedResponseError,
+    OfflineCacheMissError,
+    ProviderFailedError,
+    QuotaExhaustedError,
+    RejectedReplyError,
+    TruncatedResponseError,
+)
 from app.llm.providers import GeminiProvider, GroqProvider, Provider, ProviderError, RawResult
 from app.llm.quota import QuotaCounter
 
 log = logging.getLogger(__name__)
-
-
-class LLMError(RuntimeError):
-    """Base class; the message is safe to show to the user."""
-
-
-class QuotaExhaustedError(LLMError):
-    pass
-
-
-class OfflineCacheMissError(LLMError):
-    pass
-
-
-class TruncatedResponseError(LLMError):
-    pass
-
-
-class MalformedResponseError(LLMError):
-    pass
-
-
-class ProviderFailedError(LLMError):
-    pass
 
 
 @dataclass
@@ -99,8 +84,14 @@ class LLMClient:
         self.api_calls = 0  # live provider requests made by this client (cache hits excluded)
 
     # ---- public API ----
-    def answer(self, system: str, prompt: str, json_mode: bool = True, offline: bool = False) -> LLMResponse:
-        return self.generate(self.settings.answer_model_list, system, prompt, [], json_mode, offline=offline)
+    def answer(
+        self, system: str, prompt: str, json_mode: bool = True, offline: bool = False,
+        remember_rejection: bool = False,
+    ) -> LLMResponse:  # fmt: skip
+        return self.generate(
+            self.settings.answer_model_list, system, prompt, [], json_mode,
+            offline=offline, remember_rejection=remember_rejection,
+        )  # fmt: skip
 
     def vision(
         self, system: str, prompt: str, images: list[bytes], json_mode: bool = True, offline: bool = False
@@ -118,8 +109,13 @@ class LLMClient:
         json_mode: bool = True,
         max_tokens: int | None = None,
         offline: bool = False,
+        remember_rejection: bool = False,
     ) -> LLMResponse:
-        """`offline=True` (or LLM_OFFLINE=1) allows cache hits only, for this call."""
+        """`offline=True` (or LLM_OFFLINE=1) allows cache hits only, for this call.
+
+        `remember_rejection` caches a RejectedReplyError like an answer, for callers that react
+        to it (the agent) and must replay identically.
+        """
         if not models:
             raise LLMError("No models are configured. Set ANSWER_MODELS / VISION_MODELS in backend/.env.")
         config = {
@@ -131,7 +127,10 @@ class LLMClient:
 
         for ref in models:  # any model's cached answer is a valid replay
             hit = self.cache.get(keys[ref])
-            if hit is not None:
+            if hit is not None and "rejected" in hit:
+                if remember_rejection:
+                    raise RejectedReplyError(hit["rejected"])
+            elif hit is not None:
                 return LLMResponse(**{**hit, "cached": True})
 
         if self.settings.llm_offline or offline:
@@ -159,6 +158,8 @@ class LLMClient:
                 if exc.status == 429 and daily:
                     self.counter.exhaust(ref.key, limit)
                 reason = ("quota" if daily else "rate") if exc.status == 429 else "error"
+                if exc.rejected:
+                    reason = "rejected"
                 failures.append((f"{ref.key}: {exc}", reason))
                 log.warning("llm %s failed, trying next model: %s", ref.key, exc)
                 continue
@@ -183,6 +184,11 @@ class LLMClient:
             raise QuotaExhaustedError(
                 "All free models have reached today's limit; only cached answers are available."
             )
+        if reasons == {"rejected"}:
+            message = "The model returned an empty or invalid reply."
+            if remember_rejection:
+                self.cache.put(keys[models[0]], {"rejected": message})
+            raise RejectedReplyError(message)
         raise ProviderFailedError("Every configured model failed: " + "; ".join(m for m, _ in failures))
 
     # ---- internals ----

@@ -10,6 +10,7 @@ from app.agent.graph import STEP_LIMIT_WARNING, run_agent
 from app.agent.router import route
 from app.db import get_engine
 from app.llm.client import LLMClient
+from app.llm.providers import http_error
 from app.main import app
 from tests.conftest import FakeProvider, ok_json
 
@@ -108,6 +109,22 @@ def test_search_adds_evidence_and_bad_calls_are_explained(isolated, doc_id) -> N
     assert "did not match the format" in provider.calls[2]["prompt"]
     assert "[1] shown in full" in provider.calls[3]["prompt"]
     assert out.not_found and out.answer == "Not found in this document." and out.citations == []
+
+
+def test_empty_reply_costs_a_step_and_replays_offline(isolated, doc_id) -> None:
+    rejected = http_error("groq", 400, "json_validate_failed")
+    one = isolated.model_copy(update={"answer_models": "fake:m1", "llm_max_retries": 1})
+    script = [rejected, rejected, ok_json(final("Prices improved [1].", [1]))]
+    provider = FakeProvider(script)
+
+    def run(offline: bool):
+        llm = LLMClient(one, providers={"fake": provider}, sleep=lambda s: None)
+        with Session(get_engine()) as session:
+            return run_agent(session, one, llm, doc_id, QUESTION, offline=offline)
+
+    live = run(offline=False)
+    assert live.answer == "Prices improved [1]." and "Your reply was empty" in provider.calls[2]["prompt"]
+    assert run(offline=True).answer == live.answer and len(provider.calls) == 3
 
 
 def test_step_limit(isolated, doc_id) -> None:

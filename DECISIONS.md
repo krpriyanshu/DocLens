@@ -168,8 +168,16 @@ Choices made where the spec was ambiguous or silent. Newest at the bottom.
   8K tokens per minute. Older blocks are shortened and `get_evidence` reopens them.
 - **Actions as JSON text**, not provider-native function calling, so every step goes through the same
   cached client on any provider. JSON in the wrong shape is reported back to the model and costs a step.
-- **Groq `json_validate_failed`** (an occasional empty reply from gpt-oss in JSON mode) is retried like a
-  5xx. The rejected reply is discarded, not repaired.
+- **Groq `json_validate_failed`**: gpt-oss sometimes writes its JSON inside its hidden reasoning and ends
+  with an empty reply. It is retried like a 5xx. If every retry fails, the agent tells the model its reply
+  was empty, which costs a step; the JSON is never dug out of the reasoning (that would be a silent
+  repair). The rejection is cached so replays match. Groq reports no token counts for these replies, so
+  the agent's token figures leave them out.
 - **Fair comparison**: A and B are told not to calculate, so on multi-hop questions the agent is compared
   with a baseline that must refuse most of them. RESULTS.md says so.
 - **A and B in the benchmark stay without the verifier's retry**; "verifier off vs on" measures it separately.
+- **Phase 4 result**: on the 10 multi-hop questions the agent got 7 right, pipeline B 2, pipeline A 3. The
+  agent won 5 questions B lost and lost none it won, which is still weak evidence with 10 questions
+  (exact McNemar p = 0.06). Its 3 misses are confident wrong answers that the verifier passed, because
+  each used a real figure for the wrong thing: a tax charge read as profit (hul-m1), unrelated figures
+  read as turnover (hul-m2) and the standalone margin (inf-m1). B mostly said "not found" instead.

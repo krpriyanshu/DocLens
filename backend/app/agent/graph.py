@@ -25,9 +25,9 @@ from app.agent.tools import Toolbox
 from app.answer.evidence import build_citations, log_query
 from app.answer.numbers import extract_numbers, rounds_to
 from app.answer.pipelines import NOT_FOUND_TEXT, run_single_shot, total_usage
-from app.answer.schema import Computation, QueryResponse, TraceStep
+from app.answer.schema import Computation, QueryResponse, TraceStep, Usage
 from app.config import Settings
-from app.llm.client import LLMClient, LLMResponse
+from app.llm.client import LLMClient, LLMResponse, RejectedReplyError
 from app.verify.verifier import verify_answer
 
 STEP_LIMIT_WARNING = "The agent reached its step limit without an answer."
@@ -88,7 +88,12 @@ class _Run:
         prompt = build_agent_prompt(
             self.question, self.box.view(), notes, self.box.results, left=state["limit"] - steps + 1
         )
-        response = self.llm.answer(AGENT_SYSTEM, prompt, offline=self.offline)
+        try:
+            response = self.llm.answer(AGENT_SYSTEM, prompt, offline=self.offline, remember_rejection=True)
+        except RejectedReplyError as exc:
+            self.trace.append(TraceStep(step="agent", detail={"invalid": str(exc)}))
+            note = "Your reply was empty. Write the JSON object as the reply itself, not in your reasoning."
+            return {"notes": notes + [note], "steps": steps, "pending": None, "final": None}
         self.responses.append(response)
         detail: dict[str, Any] = {"model": response.model, "cached": response.cached}
         pending, final = None, None
@@ -180,7 +185,7 @@ class _Run:
             verified=not problems,
             warnings=problems,
             trace=self.trace,
-            usage=total_usage(self.responses, started),
+            usage=total_usage(self.responses, started) if self.responses else Usage(latency_ms=0),
             retrieved_ids=[b.id for b in self.box.blocks.values()],
         )
 

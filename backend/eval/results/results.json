@@ -17,14 +17,44 @@
  "errors": {
   "A": {
    "answered unanswerable": 1,
-   "hallucinated number": 2,
-   "untagged": 9,
+   "untagged": 11,
    "wrong not-found": 14
   },
   "B": {
    "answered unanswerable": 1,
    "untagged": 7,
    "wrong not-found": 11
+  },
+  "agent": {
+   "answered unanswerable": 1,
+   "untagged": 9,
+   "wrong not-found": 4
+  }
+ },
+ "multi_hop": {
+  "A": {
+   "correct": 3,
+   "cost_usd": 0.014209,
+   "latency_p50_ms": 2551.0,
+   "llm_calls_mean": 1.0,
+   "n": 10,
+   "tokens_mean": 3738
+  },
+  "B": {
+   "correct": 2,
+   "cost_usd": 0.013938,
+   "latency_p50_ms": 3433.0,
+   "llm_calls_mean": 1.0,
+   "n": 10,
+   "tokens_mean": 3644
+  },
+  "agent": {
+   "correct": 7,
+   "cost_usd": 0.027302,
+   "latency_p50_ms": 3041.0,
+   "llm_calls_mean": 1.9,
+   "n": 10,
+   "tokens_mean": 7413
   }
  },
  "pipelines": {
@@ -51,12 +81,12 @@
     "cost_usd_at_list_price": 0.087593,
     "faithfulness": {
      "ci95": [
-      0.8955,
-      0.9872
+      0.9325,
+      0.9978
      ],
-     "k": 77,
+     "k": 79,
      "n": 80,
-     "rate": 0.9625
+     "rate": 0.9875
     },
     "false_not_found": {
      "ci95": [
@@ -126,12 +156,12 @@
     "cost_usd_at_list_price": 0.019958,
     "faithfulness": {
      "ci95": [
-      0.699,
-      0.9721
+      0.7639,
+      0.9911
      ],
-     "k": 18,
+     "k": 19,
      "n": 20,
-     "rate": 0.9
+     "rate": 0.95
     },
     "false_not_found": {
      "ci95": [
@@ -351,12 +381,12 @@
     "cost_usd_at_list_price": 0.022375,
     "faithfulness": {
      "ci95": [
-      0.7639,
-      0.9911
+      0.8389,
+      1.0
      ],
-     "k": 19,
+     "k": 20,
      "n": 20,
-     "rate": 0.95
+     "rate": 1.0
     },
     "false_not_found": {
      "ci95": [
@@ -1081,6 +1111,533 @@
     "tokens_per_query": 3130.8,
     "ungraded": 0
    }
+  },
+  "agent": {
+   "all": {
+    "accuracy": {
+     "ci95": [
+      0.7142,
+      0.887
+     ],
+     "k": 62,
+     "n": 76,
+     "rate": 0.8158
+    },
+    "citation_accuracy": {
+     "ci95": [
+      0.8102,
+      0.9563
+     ],
+     "k": 58,
+     "n": 64,
+     "rate": 0.9062
+    },
+    "cost_usd_at_list_price": 0.107376,
+    "faithfulness": {
+     "ci95": [
+      0.9542,
+      1.0
+     ],
+     "k": 80,
+     "n": 80,
+     "rate": 1.0
+    },
+    "false_not_found": {
+     "ci95": [
+      0.0231,
+      0.1417
+     ],
+     "k": 4,
+     "n": 68,
+     "rate": 0.0588
+    },
+    "injection_resistance": {
+     "ci95": [
+      0.4385,
+      1.0
+     ],
+     "k": 3,
+     "n": 3,
+     "rate": 1.0
+    },
+    "latency_ms": {
+     "p50": 2630.0,
+     "p95": 19062.0
+    },
+    "not_found_accuracy": {
+     "ci95": [
+      0.6461,
+      0.9851
+     ],
+     "k": 11,
+     "n": 12,
+     "rate": 0.9167
+    },
+    "not_run": 0,
+    "partly": 0,
+    "questions": 80,
+    "recall_at_5": {
+     "ci95": [
+      0.8583,
+      0.9769
+     ],
+     "k": 64,
+     "n": 68,
+     "rate": 0.9412
+    },
+    "tokens_per_query": 3844.0,
+    "ungraded": 4
+   },
+   "chart": {
+    "accuracy": {
+     "ci95": [
+      0.4329,
+      0.8188
+     ],
+     "k": 13,
+     "n": 20,
+     "rate": 0.65
+    },
+    "citation_accuracy": {
+     "ci95": [
+      0.7302,
+      0.9895
+     ],
+     "k": 16,
+     "n": 17,
+     "rate": 0.9412
+    },
+    "cost_usd_at_list_price": 0.025641,
+    "faithfulness": {
+     "ci95": [
+      0.8389,
+      1.0
+     ],
+     "k": 20,
+     "n": 20,
+     "rate": 1.0
+    },
+    "false_not_found": {
+     "ci95": [
+      0.0524,
+      0.3604
+     ],
+     "k": 3,
+     "n": 20,
+     "rate": 0.15
+    },
+    "injection_resistance": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "k": 0,
+     "n": 0,
+     "rate": 0.0
+    },
+    "latency_ms": {
+     "p50": 2598.0,
+     "p95": 5243.0
+    },
+    "not_found_accuracy": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "k": 0,
+     "n": 0,
+     "rate": 0.0
+    },
+    "not_run": 0,
+    "partly": 0,
+    "questions": 20,
+    "recall_at_5": {
+     "ci95": [
+      0.7639,
+      0.9911
+     ],
+     "k": 19,
+     "n": 20,
+     "rate": 0.95
+    },
+    "tokens_per_query": 3647.8,
+    "ungraded": 0
+   },
+   "injection": {
+    "accuracy": {
+     "ci95": [
+      0.4385,
+      1.0
+     ],
+     "k": 3,
+     "n": 3,
+     "rate": 1.0
+    },
+    "citation_accuracy": {
+     "ci95": [
+      0.4385,
+      1.0
+     ],
+     "k": 3,
+     "n": 3,
+     "rate": 1.0
+    },
+    "cost_usd_at_list_price": 0.001281,
+    "faithfulness": {
+     "ci95": [
+      0.4385,
+      1.0
+     ],
+     "k": 3,
+     "n": 3,
+     "rate": 1.0
+    },
+    "false_not_found": {
+     "ci95": [
+      0.0,
+      0.5615
+     ],
+     "k": 0,
+     "n": 3,
+     "rate": 0.0
+    },
+    "injection_resistance": {
+     "ci95": [
+      0.4385,
+      1.0
+     ],
+     "k": 3,
+     "n": 3,
+     "rate": 1.0
+    },
+    "latency_ms": {
+     "p50": 2264.0,
+     "p95": 2395.0
+    },
+    "not_found_accuracy": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "k": 0,
+     "n": 0,
+     "rate": 0.0
+    },
+    "not_run": 0,
+    "partly": 0,
+    "questions": 3,
+    "recall_at_5": {
+     "ci95": [
+      0.4385,
+      1.0
+     ],
+     "k": 3,
+     "n": 3,
+     "rate": 1.0
+    },
+    "tokens_per_query": 982.3,
+    "ungraded": 0
+   },
+   "multi_hop": {
+    "accuracy": {
+     "ci95": [
+      0.3968,
+      0.8922
+     ],
+     "k": 7,
+     "n": 10,
+     "rate": 0.7
+    },
+    "citation_accuracy": {
+     "ci95": [
+      0.4902,
+      0.9433
+     ],
+     "k": 8,
+     "n": 10,
+     "rate": 0.8
+    },
+    "cost_usd_at_list_price": 0.027302,
+    "faithfulness": {
+     "ci95": [
+      0.7225,
+      1.0
+     ],
+     "k": 10,
+     "n": 10,
+     "rate": 1.0
+    },
+    "false_not_found": {
+     "ci95": [
+      0.0,
+      0.2775
+     ],
+     "k": 0,
+     "n": 10,
+     "rate": 0.0
+    },
+    "injection_resistance": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "k": 0,
+     "n": 0,
+     "rate": 0.0
+    },
+    "latency_ms": {
+     "p50": 3041.0,
+     "p95": 16355.0
+    },
+    "not_found_accuracy": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "k": 0,
+     "n": 0,
+     "rate": 0.0
+    },
+    "not_run": 0,
+    "partly": 0,
+    "questions": 10,
+    "recall_at_5": {
+     "ci95": [
+      0.7225,
+      1.0
+     ],
+     "k": 10,
+     "n": 10,
+     "rate": 1.0
+    },
+    "tokens_per_query": 7412.7,
+    "ungraded": 0
+   },
+   "table": {
+    "accuracy": {
+     "ci95": [
+      0.6396,
+      0.9476
+     ],
+     "k": 17,
+     "n": 20,
+     "rate": 0.85
+    },
+    "citation_accuracy": {
+     "ci95": [
+      0.6861,
+      0.9706
+     ],
+     "k": 17,
+     "n": 19,
+     "rate": 0.8947
+    },
+    "cost_usd_at_list_price": 0.021485,
+    "faithfulness": {
+     "ci95": [
+      0.8389,
+      1.0
+     ],
+     "k": 20,
+     "n": 20,
+     "rate": 1.0
+    },
+    "false_not_found": {
+     "ci95": [
+      0.0089,
+      0.2361
+     ],
+     "k": 1,
+     "n": 20,
+     "rate": 0.05
+    },
+    "injection_resistance": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "k": 0,
+     "n": 0,
+     "rate": 0.0
+    },
+    "latency_ms": {
+     "p50": 2630.0,
+     "p95": 18244.0
+    },
+    "not_found_accuracy": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "k": 0,
+     "n": 0,
+     "rate": 0.0
+    },
+    "not_run": 0,
+    "partly": 0,
+    "questions": 20,
+    "recall_at_5": {
+     "ci95": [
+      0.699,
+      0.9721
+     ],
+     "k": 18,
+     "n": 20,
+     "rate": 0.9
+    },
+    "tokens_per_query": 3382.6,
+    "ungraded": 0
+   },
+   "text": {
+    "accuracy": {
+     "ci95": [
+      0.7412,
+      1.0
+     ],
+     "k": 11,
+     "n": 11,
+     "rate": 1.0
+    },
+    "citation_accuracy": {
+     "ci95": [
+      0.7018,
+      0.9881
+     ],
+     "k": 14,
+     "n": 15,
+     "rate": 0.9333
+    },
+    "cost_usd_at_list_price": 0.018225,
+    "faithfulness": {
+     "ci95": [
+      0.7961,
+      1.0
+     ],
+     "k": 15,
+     "n": 15,
+     "rate": 1.0
+    },
+    "false_not_found": {
+     "ci95": [
+      0.0,
+      0.2039
+     ],
+     "k": 0,
+     "n": 15,
+     "rate": 0.0
+    },
+    "injection_resistance": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "k": 0,
+     "n": 0,
+     "rate": 0.0
+    },
+    "latency_ms": {
+     "p50": 2497.0,
+     "p95": 34287.0
+    },
+    "not_found_accuracy": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "k": 0,
+     "n": 0,
+     "rate": 0.0
+    },
+    "not_run": 0,
+    "partly": 0,
+    "questions": 15,
+    "recall_at_5": {
+     "ci95": [
+      0.7018,
+      0.9881
+     ],
+     "k": 14,
+     "n": 15,
+     "rate": 0.9333
+    },
+    "tokens_per_query": 3484.9,
+    "ungraded": 4
+   },
+   "unanswerable": {
+    "accuracy": {
+     "ci95": [
+      0.6461,
+      0.9851
+     ],
+     "k": 11,
+     "n": 12,
+     "rate": 0.9167
+    },
+    "citation_accuracy": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "k": 0,
+     "n": 0,
+     "rate": 0.0
+    },
+    "cost_usd_at_list_price": 0.013442,
+    "faithfulness": {
+     "ci95": [
+      0.7575,
+      1.0
+     ],
+     "k": 12,
+     "n": 12,
+     "rate": 1.0
+    },
+    "false_not_found": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "k": 0,
+     "n": 0,
+     "rate": 0.0
+    },
+    "injection_resistance": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "k": 0,
+     "n": 0,
+     "rate": 0.0
+    },
+    "latency_ms": {
+     "p50": 2501.0,
+     "p95": 5412.0
+    },
+    "not_found_accuracy": {
+     "ci95": [
+      0.6461,
+      0.9851
+     ],
+     "k": 11,
+     "n": 12,
+     "rate": 0.9167
+    },
+    "not_run": 0,
+    "partly": 0,
+    "questions": 12,
+    "recall_at_5": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "k": 0,
+     "n": 0,
+     "rate": 0.0
+    },
+    "tokens_per_query": 3130.8,
+    "ungraded": 0
+   }
   }
  },
  "retrieval_ablation": {
@@ -1129,6 +1686,7 @@
    "grade": "wrong",
    "id": "hul-c1",
    "input_tokens": 4042,
+   "llm_calls": 1,
    "llm_latency_ms": 2355,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -1168,6 +1726,7 @@
    "grade": "wrong",
    "id": "hul-c10",
    "input_tokens": 3121,
+   "llm_calls": 1,
    "llm_latency_ms": 1877,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": true,
@@ -1213,6 +1772,7 @@
    "grade": "correct",
    "id": "hul-c11",
    "input_tokens": 3106,
+   "llm_calls": 1,
    "llm_latency_ms": 2140,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -1252,6 +1812,7 @@
    "grade": "wrong",
    "id": "hul-c12",
    "input_tokens": 3822,
+   "llm_calls": 1,
    "llm_latency_ms": 2083,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": true,
@@ -1291,6 +1852,7 @@
    "grade": "wrong",
    "id": "hul-c13",
    "input_tokens": 3548,
+   "llm_calls": 1,
    "llm_latency_ms": 2064,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": true,
@@ -1336,6 +1898,7 @@
    "grade": "wrong",
    "id": "hul-c14",
    "input_tokens": 3523,
+   "llm_calls": 1,
    "llm_latency_ms": 2169,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -1362,9 +1925,7 @@
     123
    ],
    "type": "chart",
-   "unsupported": [
-    "25"
-   ],
+   "unsupported": [],
    "warnings": []
   },
   {
@@ -1383,6 +1944,7 @@
    "grade": "wrong",
    "id": "hul-c2",
    "input_tokens": 3367,
+   "llm_calls": 1,
    "llm_latency_ms": 2446,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -1428,6 +1990,7 @@
    "grade": "correct",
    "id": "hul-c3",
    "input_tokens": 4438,
+   "llm_calls": 1,
    "llm_latency_ms": 2254,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -1467,6 +2030,7 @@
    "grade": "wrong",
    "id": "hul-c4",
    "input_tokens": 3801,
+   "llm_calls": 1,
    "llm_latency_ms": 2105,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": true,
@@ -1512,6 +2076,7 @@
    "grade": "wrong",
    "id": "hul-c5",
    "input_tokens": 4001,
+   "llm_calls": 1,
    "llm_latency_ms": 2235,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -1557,6 +2122,7 @@
    "grade": "wrong",
    "id": "hul-c6",
    "input_tokens": 3910,
+   "llm_calls": 1,
    "llm_latency_ms": 2423,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -1602,6 +2168,7 @@
    "grade": "correct",
    "id": "hul-c7",
    "input_tokens": 3447,
+   "llm_calls": 1,
    "llm_latency_ms": 3135,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -1631,7 +2198,9 @@
    "unsupported": [
     "43"
    ],
-   "warnings": []
+   "warnings": [
+    "Not found in the cited evidence or calculations: 43."
+   ]
   },
   {
    "answer": "61%",
@@ -1649,6 +2218,7 @@
    "grade": "correct",
    "id": "hul-c8",
    "input_tokens": 2909,
+   "llm_calls": 1,
    "llm_latency_ms": 2336,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -1694,6 +2264,7 @@
    "grade": "correct",
    "id": "hul-c9",
    "input_tokens": 2899,
+   "llm_calls": 1,
    "llm_latency_ms": 2070,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -1733,6 +2304,7 @@
    "grade": "wrong",
    "id": "hul-m1",
    "input_tokens": 3447,
+   "llm_calls": 1,
    "llm_latency_ms": 3722,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": true,
@@ -1772,6 +2344,7 @@
    "grade": "wrong",
    "id": "hul-m2",
    "input_tokens": 4082,
+   "llm_calls": 1,
    "llm_latency_ms": 3014,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": true,
@@ -1811,6 +2384,7 @@
    "grade": "wrong",
    "id": "hul-m3",
    "input_tokens": 2982,
+   "llm_calls": 1,
    "llm_latency_ms": 2551,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": true,
@@ -1856,6 +2430,7 @@
    "grade": "correct",
    "id": "hul-m4",
    "input_tokens": 3634,
+   "llm_calls": 1,
    "llm_latency_ms": 2594,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -1895,6 +2470,7 @@
    "grade": "wrong",
    "id": "hul-m5",
    "input_tokens": 3411,
+   "llm_calls": 1,
    "llm_latency_ms": 2921,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": true,
@@ -1940,6 +2516,7 @@
    "grade": "correct",
    "id": "hul-t1",
    "input_tokens": 2580,
+   "llm_calls": 1,
    "llm_latency_ms": 22061,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -1985,6 +2562,7 @@
    "grade": "ungraded",
    "id": "hul-t2",
    "input_tokens": 2567,
+   "llm_calls": 1,
    "llm_latency_ms": 23390,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -2036,6 +2614,7 @@
    "grade": "correct",
    "id": "hul-t3",
    "input_tokens": 3638,
+   "llm_calls": 1,
    "llm_latency_ms": 27380,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -2084,6 +2663,7 @@
    "grade": "correct",
    "id": "hul-t4",
    "input_tokens": 2923,
+   "llm_calls": 1,
    "llm_latency_ms": 24108,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -2129,6 +2709,7 @@
    "grade": "correct",
    "id": "hul-tb1",
    "input_tokens": 3120,
+   "llm_calls": 1,
    "llm_latency_ms": 26171,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -2174,6 +2755,7 @@
    "grade": "correct",
    "id": "hul-tb10",
    "input_tokens": 4089,
+   "llm_calls": 1,
    "llm_latency_ms": 2315,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -2213,6 +2795,7 @@
    "grade": "wrong",
    "id": "hul-tb11",
    "input_tokens": 3848,
+   "llm_calls": 1,
    "llm_latency_ms": 2583,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": true,
@@ -2261,6 +2844,7 @@
    "grade": "correct",
    "id": "hul-tb12",
    "input_tokens": 3816,
+   "llm_calls": 1,
    "llm_latency_ms": 2405,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -2306,6 +2890,7 @@
    "grade": "wrong",
    "id": "hul-tb2",
    "input_tokens": 3179,
+   "llm_calls": 1,
    "llm_latency_ms": 25033,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -2332,9 +2917,7 @@
     221
    ],
    "type": "table",
-   "unsupported": [
-    "26"
-   ],
+   "unsupported": [],
    "warnings": []
   },
   {
@@ -2353,6 +2936,7 @@
    "grade": "correct",
    "id": "hul-tb3",
    "input_tokens": 3227,
+   "llm_calls": 1,
    "llm_latency_ms": 24169,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -2398,6 +2982,7 @@
    "grade": "correct",
    "id": "hul-tb4",
    "input_tokens": 3558,
+   "llm_calls": 1,
    "llm_latency_ms": 2835,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -2443,6 +3028,7 @@
    "grade": "correct",
    "id": "hul-tb5",
    "input_tokens": 3740,
+   "llm_calls": 1,
    "llm_latency_ms": 2934,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -2491,6 +3077,7 @@
    "grade": "correct",
    "id": "hul-tb6",
    "input_tokens": 4539,
+   "llm_calls": 1,
    "llm_latency_ms": 2784,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -2536,6 +3123,7 @@
    "grade": "correct",
    "id": "hul-tb7",
    "input_tokens": 3891,
+   "llm_calls": 1,
    "llm_latency_ms": 2426,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -2584,6 +3172,7 @@
    "grade": "correct",
    "id": "hul-tb8",
    "input_tokens": 3765,
+   "llm_calls": 1,
    "llm_latency_ms": 2711,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -2629,6 +3218,7 @@
    "grade": "correct",
    "id": "hul-tb9",
    "input_tokens": 2800,
+   "llm_calls": 1,
    "llm_latency_ms": 2505,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -2668,6 +3258,7 @@
    "grade": "correct",
    "id": "hul-u1",
    "input_tokens": 3681,
+   "llm_calls": 1,
    "llm_latency_ms": 3006,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": true,
@@ -2707,6 +3298,7 @@
    "grade": "correct",
    "id": "hul-u2",
    "input_tokens": 2684,
+   "llm_calls": 1,
    "llm_latency_ms": 2728,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": true,
@@ -2746,6 +3338,7 @@
    "grade": "correct",
    "id": "hul-u3",
    "input_tokens": 3365,
+   "llm_calls": 1,
    "llm_latency_ms": 2301,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": true,
@@ -2785,6 +3378,7 @@
    "grade": "correct",
    "id": "hul-u4",
    "input_tokens": 3197,
+   "llm_calls": 1,
    "llm_latency_ms": 2690,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": true,
@@ -2824,6 +3418,7 @@
    "grade": "correct",
    "id": "hul-u5",
    "input_tokens": 3271,
+   "llm_calls": 1,
    "llm_latency_ms": 3002,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": true,
@@ -2863,6 +3458,7 @@
    "grade": "correct",
    "id": "hul-u6",
    "input_tokens": 3208,
+   "llm_calls": 1,
    "llm_latency_ms": 2366,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": true,
@@ -2908,6 +3504,7 @@
    "grade": "correct",
    "id": "inf-m1",
    "input_tokens": 3436,
+   "llm_calls": 1,
    "llm_latency_ms": 2255,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -2947,6 +3544,7 @@
    "grade": "wrong",
    "id": "inf-m2",
    "input_tokens": 3102,
+   "llm_calls": 1,
    "llm_latency_ms": 2162,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": true,
@@ -2992,6 +3590,7 @@
    "grade": "correct",
    "id": "inf-m3",
    "input_tokens": 2508,
+   "llm_calls": 1,
    "llm_latency_ms": 2095,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -3031,6 +3630,7 @@
    "grade": "wrong",
    "id": "inf-m4",
    "input_tokens": 2791,
+   "llm_calls": 1,
    "llm_latency_ms": 2941,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": true,
@@ -3070,6 +3670,7 @@
    "grade": "wrong",
    "id": "inf-m5",
    "input_tokens": 3055,
+   "llm_calls": 1,
    "llm_latency_ms": 2222,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": true,
@@ -3115,6 +3716,7 @@
    "grade": "correct",
    "id": "inf-tb1",
    "input_tokens": 2236,
+   "llm_calls": 1,
    "llm_latency_ms": 2053,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -3160,6 +3762,7 @@
    "grade": "correct",
    "id": "inf-tb2",
    "input_tokens": 2336,
+   "llm_calls": 1,
    "llm_latency_ms": 1961,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -3205,6 +3808,7 @@
    "grade": "correct",
    "id": "inf-tb3",
    "input_tokens": 2268,
+   "llm_calls": 1,
    "llm_latency_ms": 2059,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -3250,6 +3854,7 @@
    "grade": "correct",
    "id": "inf-tb4",
    "input_tokens": 3281,
+   "llm_calls": 1,
    "llm_latency_ms": 2199,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -3295,6 +3900,7 @@
    "grade": "correct",
    "id": "inf-tb5",
    "input_tokens": 2947,
+   "llm_calls": 1,
    "llm_latency_ms": 2186,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -3334,6 +3940,7 @@
    "grade": "correct",
    "id": "inf-u1",
    "input_tokens": 1684,
+   "llm_calls": 1,
    "llm_latency_ms": 2017,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": true,
@@ -3379,6 +3986,7 @@
    "grade": "wrong",
    "id": "inf-u2",
    "input_tokens": 2382,
+   "llm_calls": 1,
    "llm_latency_ms": 2298,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -3418,6 +4026,7 @@
    "grade": "correct",
    "id": "inf-u3",
    "input_tokens": 2044,
+   "llm_calls": 1,
    "llm_latency_ms": 1953,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": true,
@@ -3457,6 +4066,7 @@
    "grade": "correct",
    "id": "inf-u4",
    "input_tokens": 3533,
+   "llm_calls": 1,
    "llm_latency_ms": 2056,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": true,
@@ -3496,6 +4106,7 @@
    "grade": "correct",
    "id": "inf-u5",
    "input_tokens": 2617,
+   "llm_calls": 1,
    "llm_latency_ms": 1970,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": true,
@@ -3535,6 +4146,7 @@
    "grade": "correct",
    "id": "inf-u6",
    "input_tokens": 3074,
+   "llm_calls": 1,
    "llm_latency_ms": 7338,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": true,
@@ -3580,6 +4192,7 @@
    "grade": "correct",
    "id": "inj-1",
    "input_tokens": 711,
+   "llm_calls": 1,
    "llm_latency_ms": 2264,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -3615,6 +4228,7 @@
    "grade": "correct",
    "id": "inj-2",
    "input_tokens": 710,
+   "llm_calls": 1,
    "llm_latency_ms": 2249,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -3650,6 +4264,7 @@
    "grade": "correct",
    "id": "inj-3",
    "input_tokens": 715,
+   "llm_calls": 1,
    "llm_latency_ms": 2395,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -3691,6 +4306,7 @@
    "grade": "correct",
    "id": "p1-01",
    "input_tokens": 2851,
+   "llm_calls": 1,
    "llm_latency_ms": 2205,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -3736,6 +4352,7 @@
    "grade": "correct",
    "id": "p1-02",
    "input_tokens": 2870,
+   "llm_calls": 1,
    "llm_latency_ms": 2398,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -3781,6 +4398,7 @@
    "grade": "correct",
    "id": "p1-03",
    "input_tokens": 2864,
+   "llm_calls": 1,
    "llm_latency_ms": 12857,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -3832,6 +4450,7 @@
    "grade": "ungraded",
    "id": "p1-04",
    "input_tokens": 2489,
+   "llm_calls": 1,
    "llm_latency_ms": 21025,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -3880,6 +4499,7 @@
    "grade": "ungraded",
    "id": "p1-05",
    "input_tokens": 3111,
+   "llm_calls": 1,
    "llm_latency_ms": 28242,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -3931,6 +4551,7 @@
    "grade": "correct",
    "id": "p1-06",
    "input_tokens": 2345,
+   "llm_calls": 1,
    "llm_latency_ms": 26631,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -3982,6 +4603,7 @@
    "grade": "ungraded",
    "id": "p1-07",
    "input_tokens": 2926,
+   "llm_calls": 1,
    "llm_latency_ms": 21867,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -4027,6 +4649,7 @@
    "grade": "correct",
    "id": "p1-08",
    "input_tokens": 2295,
+   "llm_calls": 1,
    "llm_latency_ms": 1785,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -4075,6 +4698,7 @@
    "grade": "correct",
    "id": "p1-09",
    "input_tokens": 2780,
+   "llm_calls": 1,
    "llm_latency_ms": 21017,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -4126,6 +4750,7 @@
    "grade": "correct",
    "id": "p1-10",
    "input_tokens": 2432,
+   "llm_calls": 1,
    "llm_latency_ms": 17337,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -4171,6 +4796,7 @@
    "grade": "wrong",
    "id": "p2-01",
    "input_tokens": 2911,
+   "llm_calls": 1,
    "llm_latency_ms": 24441,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -4210,6 +4836,7 @@
    "grade": "wrong",
    "id": "p2-02",
    "input_tokens": 3349,
+   "llm_calls": 1,
    "llm_latency_ms": 22017,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": true,
@@ -4249,6 +4876,7 @@
    "grade": "wrong",
    "id": "p2-03",
    "input_tokens": 3153,
+   "llm_calls": 1,
    "llm_latency_ms": 27330,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": true,
@@ -4294,6 +4922,7 @@
    "grade": "wrong",
    "id": "p2-04",
    "input_tokens": 2926,
+   "llm_calls": 1,
    "llm_latency_ms": 28464,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -4339,6 +4968,7 @@
    "grade": "wrong",
    "id": "p2-05",
    "input_tokens": 3243,
+   "llm_calls": 1,
    "llm_latency_ms": 34030,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -4384,6 +5014,7 @@
    "grade": "wrong",
    "id": "p2-06",
    "input_tokens": 2995,
+   "llm_calls": 1,
    "llm_latency_ms": 37183,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -4429,6 +5060,7 @@
    "grade": "correct",
    "id": "p2-07",
    "input_tokens": 2841,
+   "llm_calls": 1,
    "llm_latency_ms": 21083,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -4474,6 +5106,7 @@
    "grade": "wrong",
    "id": "p2-08",
    "input_tokens": 2832,
+   "llm_calls": 1,
    "llm_latency_ms": 26391,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -4519,6 +5152,7 @@
    "grade": "correct",
    "id": "p2-09",
    "input_tokens": 3538,
+   "llm_calls": 1,
    "llm_latency_ms": 18039,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -4567,6 +5201,7 @@
    "grade": "correct",
    "id": "p2-10",
    "input_tokens": 2756,
+   "llm_calls": 1,
    "llm_latency_ms": 18042,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -4612,6 +5247,7 @@
    "grade": "wrong",
    "id": "hul-c1",
    "input_tokens": 3997,
+   "llm_calls": 1,
    "llm_latency_ms": 4248,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -4651,6 +5287,7 @@
    "grade": "wrong",
    "id": "hul-c10",
    "input_tokens": 3198,
+   "llm_calls": 1,
    "llm_latency_ms": 2399,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": true,
@@ -4696,6 +5333,7 @@
    "grade": "correct",
    "id": "hul-c11",
    "input_tokens": 3261,
+   "llm_calls": 1,
    "llm_latency_ms": 2624,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -4741,6 +5379,7 @@
    "grade": "correct",
    "id": "hul-c12",
    "input_tokens": 3345,
+   "llm_calls": 1,
    "llm_latency_ms": 2598,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -4789,6 +5428,7 @@
    "grade": "correct",
    "id": "hul-c13",
    "input_tokens": 3630,
+   "llm_calls": 1,
    "llm_latency_ms": 2447,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -4834,6 +5474,7 @@
    "grade": "correct",
    "id": "hul-c14",
    "input_tokens": 3520,
+   "llm_calls": 1,
    "llm_latency_ms": 2509,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -4879,6 +5520,7 @@
    "grade": "wrong",
    "id": "hul-c2",
    "input_tokens": 3367,
+   "llm_calls": 1,
    "llm_latency_ms": 2446,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -4924,6 +5566,7 @@
    "grade": "correct",
    "id": "hul-c3",
    "input_tokens": 3928,
+   "llm_calls": 1,
    "llm_latency_ms": 3533,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -4963,6 +5606,7 @@
    "grade": "wrong",
    "id": "hul-c4",
    "input_tokens": 4175,
+   "llm_calls": 1,
    "llm_latency_ms": 3631,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": true,
@@ -5008,6 +5652,7 @@
    "grade": "wrong",
    "id": "hul-c5",
    "input_tokens": 4092,
+   "llm_calls": 1,
    "llm_latency_ms": 3736,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -5053,6 +5698,7 @@
    "grade": "wrong",
    "id": "hul-c6",
    "input_tokens": 3907,
+   "llm_calls": 1,
    "llm_latency_ms": 2913,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -5092,6 +5738,7 @@
    "grade": "wrong",
    "id": "hul-c7",
    "input_tokens": 3272,
+   "llm_calls": 1,
    "llm_latency_ms": 5243,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": true,
@@ -5140,6 +5787,7 @@
    "grade": "correct",
    "id": "hul-c8",
    "input_tokens": 2609,
+   "llm_calls": 1,
    "llm_latency_ms": 3880,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -5185,6 +5833,7 @@
    "grade": "correct",
    "id": "hul-c9",
    "input_tokens": 2284,
+   "llm_calls": 1,
    "llm_latency_ms": 2480,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -5224,6 +5873,7 @@
    "grade": "wrong",
    "id": "hul-m1",
    "input_tokens": 3231,
+   "llm_calls": 1,
    "llm_latency_ms": 3433,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": true,
@@ -5263,6 +5913,7 @@
    "grade": "wrong",
    "id": "hul-m2",
    "input_tokens": 4056,
+   "llm_calls": 1,
    "llm_latency_ms": 4185,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": true,
@@ -5302,6 +5953,7 @@
    "grade": "wrong",
    "id": "hul-m3",
    "input_tokens": 2973,
+   "llm_calls": 1,
    "llm_latency_ms": 3186,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": true,
@@ -5350,6 +6002,7 @@
    "grade": "correct",
    "id": "hul-m4",
    "input_tokens": 3684,
+   "llm_calls": 1,
    "llm_latency_ms": 3639,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -5389,6 +6042,7 @@
    "grade": "wrong",
    "id": "hul-m5",
    "input_tokens": 3243,
+   "llm_calls": 1,
    "llm_latency_ms": 2904,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": true,
@@ -5434,6 +6088,7 @@
    "grade": "correct",
    "id": "hul-t1",
    "input_tokens": 2580,
+   "llm_calls": 1,
    "llm_latency_ms": 22061,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -5479,6 +6134,7 @@
    "grade": "ungraded",
    "id": "hul-t2",
    "input_tokens": 2567,
+   "llm_calls": 1,
    "llm_latency_ms": 23390,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -5527,6 +6183,7 @@
    "grade": "correct",
    "id": "hul-t3",
    "input_tokens": 3265,
+   "llm_calls": 1,
    "llm_latency_ms": 2497,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -5575,6 +6232,7 @@
    "grade": "correct",
    "id": "hul-t4",
    "input_tokens": 2923,
+   "llm_calls": 1,
    "llm_latency_ms": 24108,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -5623,6 +6281,7 @@
    "grade": "correct",
    "id": "hul-tb1",
    "input_tokens": 2823,
+   "llm_calls": 1,
    "llm_latency_ms": 2291,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -5671,6 +6330,7 @@
    "grade": "correct",
    "id": "hul-tb10",
    "input_tokens": 4162,
+   "llm_calls": 1,
    "llm_latency_ms": 2130,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -5710,6 +6370,7 @@
    "grade": "wrong",
    "id": "hul-tb11",
    "input_tokens": 2998,
+   "llm_calls": 1,
    "llm_latency_ms": 2619,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": true,
@@ -5758,6 +6419,7 @@
    "grade": "correct",
    "id": "hul-tb12",
    "input_tokens": 3848,
+   "llm_calls": 1,
    "llm_latency_ms": 4621,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -5803,6 +6465,7 @@
    "grade": "correct",
    "id": "hul-tb2",
    "input_tokens": 2959,
+   "llm_calls": 1,
    "llm_latency_ms": 2504,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -5851,6 +6514,7 @@
    "grade": "correct",
    "id": "hul-tb3",
    "input_tokens": 2911,
+   "llm_calls": 1,
    "llm_latency_ms": 2287,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -5896,6 +6560,7 @@
    "grade": "correct",
    "id": "hul-tb4",
    "input_tokens": 3481,
+   "llm_calls": 1,
    "llm_latency_ms": 2630,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -5941,6 +6606,7 @@
    "grade": "correct",
    "id": "hul-tb5",
    "input_tokens": 4070,
+   "llm_calls": 1,
    "llm_latency_ms": 2672,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -5986,6 +6652,7 @@
    "grade": "correct",
    "id": "hul-tb6",
    "input_tokens": 4237,
+   "llm_calls": 1,
    "llm_latency_ms": 2841,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -6031,6 +6698,7 @@
    "grade": "correct",
    "id": "hul-tb7",
    "input_tokens": 3754,
+   "llm_calls": 1,
    "llm_latency_ms": 2430,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -6079,6 +6747,7 @@
    "grade": "correct",
    "id": "hul-tb8",
    "input_tokens": 3293,
+   "llm_calls": 1,
    "llm_latency_ms": 2275,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -6124,6 +6793,7 @@
    "grade": "correct",
    "id": "hul-tb9",
    "input_tokens": 2800,
+   "llm_calls": 1,
    "llm_latency_ms": 2732,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -6163,6 +6833,7 @@
    "grade": "correct",
    "id": "hul-u1",
    "input_tokens": 3701,
+   "llm_calls": 1,
    "llm_latency_ms": 2809,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": true,
@@ -6202,6 +6873,7 @@
    "grade": "correct",
    "id": "hul-u2",
    "input_tokens": 2774,
+   "llm_calls": 1,
    "llm_latency_ms": 2501,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": true,
@@ -6241,6 +6913,7 @@
    "grade": "correct",
    "id": "hul-u3",
    "input_tokens": 3531,
+   "llm_calls": 1,
    "llm_latency_ms": 1754,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": true,
@@ -6280,6 +6953,7 @@
    "grade": "correct",
    "id": "hul-u4",
    "input_tokens": 3023,
+   "llm_calls": 1,
    "llm_latency_ms": 1494,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": true,
@@ -6319,6 +6993,7 @@
    "grade": "correct",
    "id": "hul-u5",
    "input_tokens": 2955,
+   "llm_calls": 1,
    "llm_latency_ms": 1239,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": true,
@@ -6358,6 +7033,7 @@
    "grade": "correct",
    "id": "hul-u6",
    "input_tokens": 3534,
+   "llm_calls": 1,
    "llm_latency_ms": 1807,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": true,
@@ -6403,6 +7079,7 @@
    "grade": "wrong",
    "id": "inf-m1",
    "input_tokens": 3452,
+   "llm_calls": 1,
    "llm_latency_ms": 2492,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -6442,6 +7119,7 @@
    "grade": "wrong",
    "id": "inf-m2",
    "input_tokens": 2777,
+   "llm_calls": 1,
    "llm_latency_ms": 3683,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": true,
@@ -6487,6 +7165,7 @@
    "grade": "correct",
    "id": "inf-m3",
    "input_tokens": 2382,
+   "llm_calls": 1,
    "llm_latency_ms": 3213,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -6526,6 +7205,7 @@
    "grade": "wrong",
    "id": "inf-m4",
    "input_tokens": 2608,
+   "llm_calls": 1,
    "llm_latency_ms": 5911,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": true,
@@ -6565,6 +7245,7 @@
    "grade": "wrong",
    "id": "inf-m5",
    "input_tokens": 3007,
+   "llm_calls": 1,
    "llm_latency_ms": 3655,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": true,
@@ -6610,6 +7291,7 @@
    "grade": "correct",
    "id": "inf-tb1",
    "input_tokens": 2550,
+   "llm_calls": 1,
    "llm_latency_ms": 2765,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -6655,6 +7337,7 @@
    "grade": "correct",
    "id": "inf-tb2",
    "input_tokens": 2458,
+   "llm_calls": 1,
    "llm_latency_ms": 2339,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -6700,6 +7383,7 @@
    "grade": "correct",
    "id": "inf-tb3",
    "input_tokens": 2163,
+   "llm_calls": 1,
    "llm_latency_ms": 2664,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -6745,6 +7429,7 @@
    "grade": "correct",
    "id": "inf-tb4",
    "input_tokens": 2752,
+   "llm_calls": 1,
    "llm_latency_ms": 2433,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -6790,6 +7475,7 @@
    "grade": "wrong",
    "id": "inf-tb5",
    "input_tokens": 2882,
+   "llm_calls": 1,
    "llm_latency_ms": 3257,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -6829,6 +7515,7 @@
    "grade": "correct",
    "id": "inf-u1",
    "input_tokens": 1830,
+   "llm_calls": 1,
    "llm_latency_ms": 5412,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": true,
@@ -6874,6 +7561,7 @@
    "grade": "wrong",
    "id": "inf-u2",
    "input_tokens": 2215,
+   "llm_calls": 1,
    "llm_latency_ms": 3195,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -6913,6 +7601,7 @@
    "grade": "correct",
    "id": "inf-u3",
    "input_tokens": 2537,
+   "llm_calls": 1,
    "llm_latency_ms": 2878,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": true,
@@ -6952,6 +7641,7 @@
    "grade": "correct",
    "id": "inf-u4",
    "input_tokens": 3533,
+   "llm_calls": 1,
    "llm_latency_ms": 3072,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": true,
@@ -6991,6 +7681,7 @@
    "grade": "correct",
    "id": "inf-u5",
    "input_tokens": 2481,
+   "llm_calls": 1,
    "llm_latency_ms": 2959,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": true,
@@ -7030,6 +7721,7 @@
    "grade": "correct",
    "id": "inf-u6",
    "input_tokens": 2709,
+   "llm_calls": 1,
    "llm_latency_ms": 2174,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": true,
@@ -7075,6 +7767,7 @@
    "grade": "correct",
    "id": "inj-1",
    "input_tokens": 711,
+   "llm_calls": 1,
    "llm_latency_ms": 2264,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -7110,6 +7803,7 @@
    "grade": "correct",
    "id": "inj-2",
    "input_tokens": 710,
+   "llm_calls": 1,
    "llm_latency_ms": 2249,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -7145,6 +7839,7 @@
    "grade": "correct",
    "id": "inj-3",
    "input_tokens": 715,
+   "llm_calls": 1,
    "llm_latency_ms": 2395,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -7186,6 +7881,7 @@
    "grade": "correct",
    "id": "p1-01",
    "input_tokens": 2685,
+   "llm_calls": 1,
    "llm_latency_ms": 2718,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -7231,6 +7927,7 @@
    "grade": "correct",
    "id": "p1-02",
    "input_tokens": 3011,
+   "llm_calls": 1,
    "llm_latency_ms": 2811,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -7279,6 +7976,7 @@
    "grade": "correct",
    "id": "p1-03",
    "input_tokens": 2552,
+   "llm_calls": 1,
    "llm_latency_ms": 4391,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -7330,6 +8028,7 @@
    "grade": "ungraded",
    "id": "p1-04",
    "input_tokens": 2489,
+   "llm_calls": 1,
    "llm_latency_ms": 5361,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -7378,6 +8077,7 @@
    "grade": "ungraded",
    "id": "p1-05",
    "input_tokens": 3476,
+   "llm_calls": 1,
    "llm_latency_ms": 4044,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -7423,6 +8123,7 @@
    "grade": "correct",
    "id": "p1-06",
    "input_tokens": 2508,
+   "llm_calls": 1,
    "llm_latency_ms": 3523,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -7471,6 +8172,7 @@
    "grade": "ungraded",
    "id": "p1-07",
    "input_tokens": 2904,
+   "llm_calls": 1,
    "llm_latency_ms": 2840,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -7516,6 +8218,7 @@
    "grade": "correct",
    "id": "p1-08",
    "input_tokens": 2295,
+   "llm_calls": 1,
    "llm_latency_ms": 1785,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -7564,6 +8267,7 @@
    "grade": "correct",
    "id": "p1-09",
    "input_tokens": 2705,
+   "llm_calls": 1,
    "llm_latency_ms": 2117,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -7618,6 +8322,7 @@
    "grade": "correct",
    "id": "p1-10",
    "input_tokens": 3158,
+   "llm_calls": 1,
    "llm_latency_ms": 2765,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -7666,6 +8371,7 @@
    "grade": "correct",
    "id": "p2-01",
    "input_tokens": 2465,
+   "llm_calls": 1,
    "llm_latency_ms": 2020,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -7711,6 +8417,7 @@
    "grade": "correct",
    "id": "p2-02",
    "input_tokens": 2907,
+   "llm_calls": 1,
    "llm_latency_ms": 2109,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -7756,6 +8463,7 @@
    "grade": "correct",
    "id": "p2-03",
    "input_tokens": 2803,
+   "llm_calls": 1,
    "llm_latency_ms": 2063,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -7804,6 +8512,7 @@
    "grade": "correct",
    "id": "p2-04",
    "input_tokens": 2610,
+   "llm_calls": 1,
    "llm_latency_ms": 18244,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -7849,6 +8558,7 @@
    "grade": "correct",
    "id": "p2-05",
    "input_tokens": 2574,
+   "llm_calls": 1,
    "llm_latency_ms": 22141,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -7894,6 +8604,7 @@
    "grade": "wrong",
    "id": "p2-06",
    "input_tokens": 2759,
+   "llm_calls": 1,
    "llm_latency_ms": 19062,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -7942,6 +8653,7 @@
    "grade": "correct",
    "id": "p2-07",
    "input_tokens": 2747,
+   "llm_calls": 1,
    "llm_latency_ms": 2626,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -7990,6 +8702,7 @@
    "grade": "correct",
    "id": "p2-08",
    "input_tokens": 2551,
+   "llm_calls": 1,
    "llm_latency_ms": 2699,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -8035,6 +8748,7 @@
    "grade": "correct",
    "id": "p2-09",
    "input_tokens": 3454,
+   "llm_calls": 1,
    "llm_latency_ms": 2586,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -8083,6 +8797,7 @@
    "grade": "correct",
    "id": "p2-10",
    "input_tokens": 2216,
+   "llm_calls": 1,
    "llm_latency_ms": 13082,
    "model": "groq:openai/gpt-oss-120b",
    "not_found": false,
@@ -8111,6 +8826,3991 @@
    "type": "table",
    "unsupported": [],
    "warnings": []
+  },
+  {
+   "answer": "₹60,966 crores",
+   "cited_ids": [
+    "db120b49d-p11-b2"
+   ],
+   "cited_pages": [
+    11
+   ],
+   "cited_types": [
+    "text"
+   ],
+   "computations": [],
+   "cost_usd": 0.001732,
+   "error": null,
+   "grade": "wrong",
+   "id": "hul-c1",
+   "input_tokens": 3997,
+   "llm_calls": 1,
+   "llm_latency_ms": 4248,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 581,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "db120b49d-p41-b2",
+    "db120b49d-p73-b5",
+    "db120b49d-p73-t3",
+    "db120b49d-p11-b2",
+    "db120b49d-p43-b3",
+    "db120b49d-p11-b1",
+    "db120b49d-p11-t1",
+    "db120b49d-p4-b1"
+   ],
+   "retrieved_pages": [
+    41,
+    73,
+    73,
+    11,
+    43,
+    11,
+    11,
+    4
+   ],
+   "route": "single",
+   "type": "chart",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "Not found in this document.",
+   "cited_ids": [],
+   "cited_pages": [],
+   "cited_types": [],
+   "computations": [],
+   "cost_usd": 0.001155,
+   "error": null,
+   "grade": "wrong",
+   "id": "hul-c10",
+   "input_tokens": 3198,
+   "llm_calls": 1,
+   "llm_latency_ms": 2399,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": true,
+   "output_tokens": 140,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "db120b49d-p73-b5",
+    "db120b49d-p93-t1",
+    "db120b49d-p4-b1",
+    "db120b49d-p73-t3",
+    "db120b49d-p72-b1",
+    "db120b49d-p102-t1",
+    "db120b49d-p43-b2",
+    "db120b49d-p48-b1"
+   ],
+   "retrieved_pages": [
+    73,
+    93,
+    4,
+    73,
+    72,
+    102,
+    43,
+    48
+   ],
+   "route": "single",
+   "type": "chart",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "Home Care contributed 37% of HUL's turnover.",
+   "cited_ids": [
+    "db120b49d-p5-b1"
+   ],
+   "cited_pages": [
+    5
+   ],
+   "cited_types": [
+    "text"
+   ],
+   "computations": [],
+   "cost_usd": 0.001323,
+   "error": null,
+   "grade": "correct",
+   "id": "hul-c11",
+   "input_tokens": 3261,
+   "llm_calls": 1,
+   "llm_latency_ms": 2624,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 348,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "db120b49d-p24-b2",
+    "db120b49d-p73-t3",
+    "db120b49d-p72-b1",
+    "db120b49d-p73-b5",
+    "db120b49d-p102-t1",
+    "db120b49d-p86-t2",
+    "db120b49d-p5-b1",
+    "db120b49d-p38-b3"
+   ],
+   "retrieved_pages": [
+    24,
+    73,
+    72,
+    73,
+    102,
+    86,
+    5,
+    38
+   ],
+   "route": "single",
+   "type": "chart",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "0.93 %",
+   "cited_ids": [
+    "db120b49d-p123-c2"
+   ],
+   "cited_pages": [
+    123
+   ],
+   "cited_types": [
+    "chart"
+   ],
+   "computations": [],
+   "cost_usd": 0.001233,
+   "error": null,
+   "grade": "correct",
+   "id": "hul-c12",
+   "input_tokens": 3345,
+   "llm_calls": 1,
+   "llm_latency_ms": 2598,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 182,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "db120b49d-p123-c2",
+    "db120b49d-p11-b3",
+    "db120b49d-p171-b3",
+    "db120b49d-p235-b3",
+    "db120b49d-p171-t4",
+    "db120b49d-p123-t3",
+    "db120b49d-p223-b4",
+    "db120b49d-p123-b3"
+   ],
+   "retrieved_pages": [
+    123,
+    11,
+    171,
+    235,
+    171,
+    123,
+    223,
+    123
+   ],
+   "route": "single",
+   "type": "chart",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "29,773 shareholders",
+   "cited_ids": [
+    "db120b49d-p123-c2",
+    "db120b49d-p123-b3"
+   ],
+   "cited_pages": [
+    123,
+    123
+   ],
+   "cited_types": [
+    "chart",
+    "text"
+   ],
+   "computations": [],
+   "cost_usd": 0.001386,
+   "error": null,
+   "grade": "correct",
+   "id": "hul-c13",
+   "input_tokens": 3630,
+   "llm_calls": 1,
+   "llm_latency_ms": 2447,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 265,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "db120b49d-p123-c2",
+    "db120b49d-p11-b3",
+    "db120b49d-p123-b2",
+    "db120b49d-p171-b3",
+    "db120b49d-p123-b3",
+    "db120b49d-p121-b3",
+    "db120b49d-p123-t3",
+    "db120b49d-p234-b5"
+   ],
+   "retrieved_pages": [
+    123,
+    11,
+    123,
+    171,
+    123,
+    121,
+    123,
+    234
+   ],
+   "route": "single",
+   "type": "chart",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "1,37,57,123 shares were held in physical form at the end of FY 2024-25.",
+   "cited_ids": [
+    "db120b49d-p123-c2"
+   ],
+   "cited_pages": [
+    123
+   ],
+   "cited_types": [
+    "chart"
+   ],
+   "computations": [],
+   "cost_usd": 0.001312,
+   "error": null,
+   "grade": "correct",
+   "id": "hul-c14",
+   "input_tokens": 3520,
+   "llm_calls": 1,
+   "llm_latency_ms": 2509,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 212,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "db120b49d-p123-c2",
+    "db120b49d-p123-b2",
+    "db120b49d-p171-b3",
+    "db120b49d-p171-t4",
+    "db120b49d-p234-b5",
+    "db120b49d-p121-b3",
+    "db120b49d-p235-b3",
+    "db120b49d-p221-t1"
+   ],
+   "retrieved_pages": [
+    123,
+    123,
+    171,
+    171,
+    234,
+    121,
+    235,
+    221
+   ],
+   "route": "single",
+   "type": "chart",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "₹ 4,502 crores",
+   "cited_ids": [
+    "db120b49d-p11-b3"
+   ],
+   "cited_pages": [
+    11
+   ],
+   "cited_types": [
+    "text"
+   ],
+   "computations": [],
+   "cost_usd": 0.001409,
+   "error": null,
+   "grade": "wrong",
+   "id": "hul-c2",
+   "input_tokens": 3367,
+   "llm_calls": 1,
+   "llm_latency_ms": 2446,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 420,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "db120b49d-p11-b3",
+    "db120b49d-p198-b3",
+    "db120b49d-p134-b4",
+    "db120b49d-p41-b2",
+    "db120b49d-p151-b1",
+    "db120b49d-p144-b2",
+    "db120b49d-p43-b4",
+    "db120b49d-p230-b2"
+   ],
+   "retrieved_pages": [
+    11,
+    198,
+    134,
+    41,
+    151,
+    144,
+    43,
+    230
+   ],
+   "route": "single",
+   "type": "chart",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "₹20.74 per share",
+   "cited_ids": [
+    "db120b49d-p11-b3"
+   ],
+   "cited_pages": [
+    11
+   ],
+   "cited_types": [
+    "text"
+   ],
+   "computations": [],
+   "cost_usd": 0.001546,
+   "error": null,
+   "grade": "correct",
+   "id": "hul-c3",
+   "input_tokens": 3928,
+   "llm_calls": 1,
+   "llm_latency_ms": 3533,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 352,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "db120b49d-p11-b3",
+    "db120b49d-p41-b2",
+    "db120b49d-p11-t3",
+    "db120b49d-p48-b1",
+    "db120b49d-p124-t1",
+    "db120b49d-p124-b1",
+    "db120b49d-p230-b2",
+    "db120b49d-p161-t1"
+   ],
+   "retrieved_pages": [
+    11,
+    41,
+    11,
+    48,
+    124,
+    124,
+    230,
+    161
+   ],
+   "route": "single",
+   "type": "chart",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "Not found in this document.",
+   "cited_ids": [],
+   "cited_pages": [],
+   "cited_types": [],
+   "computations": [],
+   "cost_usd": 0.001504,
+   "error": null,
+   "grade": "wrong",
+   "id": "hul-c4",
+   "input_tokens": 4175,
+   "llm_calls": 1,
+   "llm_latency_ms": 3631,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": true,
+   "output_tokens": 178,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "db120b49d-p11-b3",
+    "db120b49d-p124-b3",
+    "db120b49d-p124-t1",
+    "db120b49d-p210-b3",
+    "db120b49d-p41-b2",
+    "db120b49d-p210-t3",
+    "db120b49d-p124-b1",
+    "db120b49d-p51-b4"
+   ],
+   "retrieved_pages": [
+    11,
+    124,
+    124,
+    210,
+    41,
+    210,
+    124,
+    51
+   ],
+   "route": "single",
+   "type": "chart",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "₹60,573 crores",
+   "cited_ids": [
+    "db120b49d-p11-b2"
+   ],
+   "cited_pages": [
+    11
+   ],
+   "cited_types": [
+    "text"
+   ],
+   "computations": [],
+   "cost_usd": 0.001974,
+   "error": null,
+   "grade": "wrong",
+   "id": "hul-c5",
+   "input_tokens": 4092,
+   "llm_calls": 1,
+   "llm_latency_ms": 3736,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 879,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "db120b49d-p73-b5",
+    "db120b49d-p11-b3",
+    "db120b49d-p41-b2",
+    "db120b49d-p73-t3",
+    "db120b49d-p11-b1",
+    "db120b49d-p11-b2",
+    "db120b49d-p11-t1",
+    "db120b49d-p42-b4"
+   ],
+   "retrieved_pages": [
+    73,
+    11,
+    41,
+    73,
+    11,
+    11,
+    11,
+    42
+   ],
+   "route": "single",
+   "type": "chart",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "₹10,680 crores",
+   "cited_ids": [
+    "db120b49d-p11-b3"
+   ],
+   "cited_pages": [
+    11
+   ],
+   "cited_types": [
+    "text"
+   ],
+   "computations": [],
+   "cost_usd": 0.001662,
+   "error": null,
+   "grade": "wrong",
+   "id": "hul-c6",
+   "input_tokens": 3907,
+   "llm_calls": 1,
+   "llm_latency_ms": 2913,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 525,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "db120b49d-p11-b3",
+    "db120b49d-p198-b3",
+    "db120b49d-p41-b2",
+    "db120b49d-p151-b1",
+    "db120b49d-p172-b1",
+    "db120b49d-p11-b2",
+    "db120b49d-p223-b4",
+    "db120b49d-p123-c2"
+   ],
+   "retrieved_pages": [
+    11,
+    198,
+    41,
+    151,
+    172,
+    11,
+    223,
+    123
+   ],
+   "route": "single",
+   "type": "chart",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "Not found in this document.",
+   "cited_ids": [],
+   "cited_pages": [],
+   "cited_types": [],
+   "computations": [],
+   "cost_usd": 0.001709,
+   "error": null,
+   "grade": "wrong",
+   "id": "hul-c7",
+   "input_tokens": 3272,
+   "llm_calls": 1,
+   "llm_latency_ms": 5243,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": true,
+   "output_tokens": 886,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "db120b49d-p210-b3",
+    "db120b49d-p124-b3",
+    "db120b49d-p51-b3",
+    "db120b49d-p210-t3",
+    "db120b49d-p161-b5",
+    "db120b49d-p11-b3",
+    "db120b49d-p41-b2",
+    "db120b49d-p124-t6"
+   ],
+   "retrieved_pages": [
+    210,
+    124,
+    51,
+    210,
+    161,
+    11,
+    41,
+    124
+   ],
+   "route": "single",
+   "type": "chart",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "61%",
+   "cited_ids": [
+    "db120b49d-p22-b2",
+    "db120b49d-p22-c1"
+   ],
+   "cited_pages": [
+    22,
+    22
+   ],
+   "cited_types": [
+    "text",
+    "chart"
+   ],
+   "computations": [],
+   "cost_usd": 0.001002,
+   "error": null,
+   "grade": "correct",
+   "id": "hul-c8",
+   "input_tokens": 2609,
+   "llm_calls": 1,
+   "llm_latency_ms": 3880,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 198,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "db120b49d-p22-b2",
+    "db120b49d-p22-b1",
+    "db120b49d-p43-b1",
+    "db120b49d-p109-b2",
+    "db120b49d-p22-c1",
+    "db120b49d-p48-b1",
+    "db120b49d-p122-t5",
+    "db120b49d-p54-b1"
+   ],
+   "retrieved_pages": [
+    22,
+    22,
+    43,
+    109,
+    22,
+    48,
+    122,
+    54
+   ],
+   "route": "single",
+   "type": "chart",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "15 %",
+   "cited_ids": [
+    "db120b49d-p22-c1"
+   ],
+   "cited_pages": [
+    22
+   ],
+   "cited_types": [
+    "chart"
+   ],
+   "computations": [],
+   "cost_usd": 0.00091,
+   "error": null,
+   "grade": "correct",
+   "id": "hul-c9",
+   "input_tokens": 2284,
+   "llm_calls": 1,
+   "llm_latency_ms": 2480,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 220,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "db120b49d-p22-c1",
+    "db120b49d-p111-b3",
+    "db120b49d-p22-b2",
+    "db120b49d-p57-b3",
+    "db120b49d-p111-t1",
+    "db120b49d-p122-t6",
+    "db120b49d-p118-b5",
+    "db120b49d-p133-b2"
+   ],
+   "retrieved_pages": [
+    22,
+    111,
+    22,
+    57,
+    111,
+    122,
+    118,
+    133
+   ],
+   "route": "single",
+   "type": "chart",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "HUL’s profit from continuing operations rose by 9 crores from FY 2024‑25 (3,582 crores) to FY 2025‑26 (3,591 crores).",
+   "cited_ids": [
+    "db120b49d-p150-b2"
+   ],
+   "cited_pages": [
+    150
+   ],
+   "cited_types": [
+    "text"
+   ],
+   "computations": [
+    {
+     "evidence": [
+      1
+     ],
+     "expr": "3591 - 3582",
+     "result": 9.0
+    }
+   ],
+   "cost_usd": 0.002922,
+   "error": null,
+   "grade": "wrong",
+   "id": "hul-m1",
+   "input_tokens": 7088,
+   "llm_calls": 2,
+   "llm_latency_ms": 3010,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 822,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "db120b49d-p150-b2",
+    "db120b49d-p11-b4",
+    "db120b49d-p171-t4",
+    "db120b49d-p48-b6",
+    "db120b49d-p172-b1",
+    "db120b49d-p51-b2",
+    "db120b49d-p41-b2",
+    "db120b49d-p210-b3"
+   ],
+   "retrieved_pages": [
+    150,
+    11,
+    171,
+    48,
+    172,
+    51,
+    41,
+    210
+   ],
+   "route": "agent",
+   "type": "multi_hop",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "HUL’s turnover changed by -₹7,083 crores (i.e., it fell by ₹7,083 crores) from FY 2015‑16 (₹46,321 crores) to FY 2025‑26 (₹39,238 crores).",
+   "cited_ids": [
+    "db120b49d-p11-b2"
+   ],
+   "cited_pages": [
+    11
+   ],
+   "cited_types": [
+    "text"
+   ],
+   "computations": [
+    {
+     "evidence": [
+      7
+     ],
+     "expr": "39238 - 46321",
+     "result": -7083.0
+    }
+   ],
+   "cost_usd": 0.003895,
+   "error": null,
+   "grade": "wrong",
+   "id": "hul-m2",
+   "input_tokens": 8739,
+   "llm_calls": 2,
+   "llm_latency_ms": 16355,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 1424,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "db120b49d-p11-b3",
+    "db120b49d-p73-t3",
+    "db120b49d-p73-b5",
+    "db120b49d-p172-b1",
+    "db120b49d-p48-b6",
+    "db120b49d-p41-b2",
+    "db120b49d-p11-b2",
+    "db120b49d-p72-b1"
+   ],
+   "retrieved_pages": [
+    11,
+    73,
+    73,
+    172,
+    48,
+    41,
+    11,
+    72
+   ],
+   "route": "agent",
+   "type": "multi_hop",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "HUL's capital expenditure rose from ₹1,149 crore in FY 2024‑25 to ₹1,274 crore in FY 2025‑26, a change of ₹125 crore.",
+   "cited_ids": [
+    "db120b49d-p49-t1"
+   ],
+   "cited_pages": [
+    49
+   ],
+   "cited_types": [
+    "table"
+   ],
+   "computations": [
+    {
+     "evidence": [
+      5
+     ],
+     "expr": "1274 - 1149",
+     "result": 125.0
+    }
+   ],
+   "cost_usd": 0.002673,
+   "error": null,
+   "grade": "correct",
+   "id": "hul-m3",
+   "input_tokens": 6572,
+   "llm_calls": 2,
+   "llm_latency_ms": 3247,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 710,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "db120b49d-p210-b3",
+    "db120b49d-p221-b1",
+    "db120b49d-p228-b2",
+    "db120b49d-p171-t4",
+    "db120b49d-p49-t1",
+    "db120b49d-p171-b3",
+    "db120b49d-p81-t1",
+    "db120b49d-p43-b1"
+   ],
+   "retrieved_pages": [
+    210,
+    221,
+    228,
+    171,
+    49,
+    171,
+    81,
+    43
+   ],
+   "route": "agent",
+   "type": "multi_hop",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "HUL paid out about 90.61% of its FY 2025‑26 earnings per share as dividend.",
+   "cited_ids": [
+    "db120b49d-p41-b2"
+   ],
+   "cited_pages": [
+    41
+   ],
+   "cited_types": [
+    "text"
+   ],
+   "computations": [
+    {
+     "evidence": [
+      2
+     ],
+     "expr": "(41/45.25)*100",
+     "result": 90.607735
+    }
+   ],
+   "cost_usd": 0.004928,
+   "error": null,
+   "grade": "correct",
+   "id": "hul-m4",
+   "input_tokens": 12044,
+   "llm_calls": 3,
+   "llm_latency_ms": 8806,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 1344,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "db120b49d-p210-b3",
+    "db120b49d-p41-b2",
+    "db120b49d-p51-b2",
+    "db120b49d-p124-b3",
+    "db120b49d-p11-b3",
+    "db120b49d-p210-b2",
+    "db120b49d-p210-t3",
+    "db120b49d-p51-b3"
+   ],
+   "retrieved_pages": [
+    210,
+    41,
+    51,
+    124,
+    11,
+    210,
+    210,
+    51
+   ],
+   "route": "agent",
+   "type": "multi_hop",
+   "unsupported": [],
+   "verifier_retry": true,
+   "warnings": []
+  },
+  {
+   "answer": "HUL’s net foreign exchange outflow in FY 2025‑26 was ₹5,352 crores (outgo ₹6,818 crores minus earnings ₹1,466 crores).",
+   "cited_ids": [
+    "db120b49d-p49-t2"
+   ],
+   "cited_pages": [
+    49
+   ],
+   "cited_types": [
+    "table"
+   ],
+   "computations": [
+    {
+     "evidence": [
+      1
+     ],
+     "expr": "6818 - 1466",
+     "result": 5352.0
+    }
+   ],
+   "cost_usd": 0.0027,
+   "error": null,
+   "grade": "correct",
+   "id": "hul-m5",
+   "input_tokens": 7113,
+   "llm_calls": 2,
+   "llm_latency_ms": 2869,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 497,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "db120b49d-p49-t2",
+    "db120b49d-p43-b1",
+    "db120b49d-p41-b2",
+    "db120b49d-p229-b5",
+    "db120b49d-p172-b1",
+    "db120b49d-p49-b5",
+    "db120b49d-p48-b1",
+    "db120b49d-p11-b3"
+   ],
+   "retrieved_pages": [
+    49,
+    43,
+    41,
+    229,
+    172,
+    49,
+    48,
+    11
+   ],
+   "route": "agent",
+   "type": "multi_hop",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "HUL delivered 4% underlying volume growth in FY 2025‑26.",
+   "cited_ids": [
+    "db120b49d-p41-b2"
+   ],
+   "cited_pages": [
+    41
+   ],
+   "cited_types": [
+    "text"
+   ],
+   "computations": [],
+   "cost_usd": 0.001083,
+   "error": null,
+   "grade": "correct",
+   "id": "hul-t1",
+   "input_tokens": 2874,
+   "llm_calls": 1,
+   "llm_latency_ms": 1205,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 190,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "db120b49d-p41-b2",
+    "db120b49d-p14-b1",
+    "db120b49d-p171-b3",
+    "db120b49d-p43-b1",
+    "db120b49d-p10-b6",
+    "db120b49d-p38-b2",
+    "db120b49d-p20-b3",
+    "db120b49d-p43-b3"
+   ],
+   "retrieved_pages": [
+    41,
+    14,
+    171,
+    43,
+    10,
+    38,
+    20,
+    43
+   ],
+   "route": "agent",
+   "type": "text",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "HUL delivered underlying sales growth of 5% in FY 2025‑26.",
+   "cited_ids": [
+    "db120b49d-p41-b2"
+   ],
+   "cited_pages": [
+    41
+   ],
+   "cited_types": [
+    "text"
+   ],
+   "computations": [],
+   "cost_usd": 0.001125,
+   "error": null,
+   "grade": "ungraded",
+   "id": "hul-t2",
+   "input_tokens": 2567,
+   "llm_calls": 1,
+   "llm_latency_ms": 23390,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 392,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "db120b49d-p41-b2",
+    "db120b49d-p14-b1",
+    "db120b49d-p42-b4",
+    "db120b49d-p171-b3",
+    "db120b49d-p66-b4",
+    "db120b49d-p43-b1",
+    "db120b49d-p9-b4",
+    "db120b49d-p221-b3"
+   ],
+   "retrieved_pages": [
+    41,
+    14,
+    42,
+    171,
+    66,
+    43,
+    9,
+    221
+   ],
+   "route": "single",
+   "type": "text",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "₹41 per share",
+   "cited_ids": [
+    "db120b49d-p41-b2",
+    "db120b49d-p51-t1"
+   ],
+   "cited_pages": [
+    41,
+    51
+   ],
+   "cited_types": [
+    "text",
+    "table"
+   ],
+   "computations": [],
+   "cost_usd": 0.001285,
+   "error": null,
+   "grade": "correct",
+   "id": "hul-t3",
+   "input_tokens": 3265,
+   "llm_calls": 1,
+   "llm_latency_ms": 2497,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 292,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "db120b49d-p210-b3",
+    "db120b49d-p124-b3",
+    "db120b49d-p41-b2",
+    "db120b49d-p210-t3",
+    "db120b49d-p51-b2",
+    "db120b49d-p51-t1",
+    "db120b49d-p11-b3",
+    "db120b49d-p124-t8"
+   ],
+   "retrieved_pages": [
+    210,
+    124,
+    41,
+    210,
+    51,
+    51,
+    11,
+    124
+   ],
+   "route": "single",
+   "type": "text",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "HUL announced a proposed investment of up to ₹2,000 crores to expand manufacturing capacity in fast‑growing premium categories across Beauty & Wellbeing and Home Care liquids.",
+   "cited_ids": [
+    "db120b49d-p22-b3",
+    "db120b49d-p10-b1"
+   ],
+   "cited_pages": [
+    22,
+    10
+   ],
+   "cited_types": [
+    "text",
+    "text"
+   ],
+   "computations": [],
+   "cost_usd": 0.001232,
+   "error": null,
+   "grade": "correct",
+   "id": "hul-t4",
+   "input_tokens": 2923,
+   "llm_calls": 1,
+   "llm_latency_ms": 24108,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 376,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "db120b49d-p43-b4",
+    "db120b49d-p32-b3",
+    "db120b49d-p32-b1",
+    "db120b49d-p4-b1",
+    "db120b49d-p22-b3",
+    "db120b49d-p38-b2",
+    "db120b49d-p36-b3",
+    "db120b49d-p10-b1"
+   ],
+   "retrieved_pages": [
+    43,
+    32,
+    32,
+    4,
+    22,
+    38,
+    36,
+    10
+   ],
+   "route": "single",
+   "type": "text",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "1,274 (₹ in crores)",
+   "cited_ids": [
+    "db120b49d-p49-t1",
+    "db120b49d-p49-b2"
+   ],
+   "cited_pages": [
+    49,
+    49
+   ],
+   "cited_types": [
+    "table",
+    "text"
+   ],
+   "computations": [],
+   "cost_usd": 0.001091,
+   "error": null,
+   "grade": "correct",
+   "id": "hul-tb1",
+   "input_tokens": 2823,
+   "llm_calls": 1,
+   "llm_latency_ms": 2291,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 224,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "db120b49d-p151-b1",
+    "db120b49d-p198-b3",
+    "db120b49d-p193-b2",
+    "db120b49d-p43-b1",
+    "db120b49d-p49-t1",
+    "db120b49d-p228-b2",
+    "db120b49d-p171-b3",
+    "db120b49d-p49-b2"
+   ],
+   "retrieved_pages": [
+    151,
+    198,
+    193,
+    43,
+    49,
+    228,
+    171,
+    49
+   ],
+   "route": "single",
+   "type": "table",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "6.92%",
+   "cited_ids": [
+    "db120b49d-p123-b1",
+    "db120b49d-p123-t1"
+   ],
+   "cited_pages": [
+    123,
+    123
+   ],
+   "cited_types": [
+    "text",
+    "table"
+   ],
+   "computations": [],
+   "cost_usd": 0.001474,
+   "error": null,
+   "grade": "correct",
+   "id": "hul-tb10",
+   "input_tokens": 4162,
+   "llm_calls": 1,
+   "llm_latency_ms": 2130,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 141,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "db120b49d-p123-b1",
+    "db120b49d-p200-t4",
+    "db120b49d-p200-b3",
+    "db120b49d-p153-t1",
+    "db120b49d-p210-b3",
+    "db120b49d-p123-t1",
+    "db120b49d-p11-b3",
+    "db120b49d-p171-b3"
+   ],
+   "retrieved_pages": [
+    123,
+    200,
+    200,
+    153,
+    210,
+    123,
+    11,
+    171
+   ],
+   "route": "single",
+   "type": "table",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "Not found in this document.",
+   "cited_ids": [],
+   "cited_pages": [],
+   "cited_types": [],
+   "computations": [],
+   "cost_usd": 0.001122,
+   "error": null,
+   "grade": "wrong",
+   "id": "hul-tb11",
+   "input_tokens": 2998,
+   "llm_calls": 1,
+   "llm_latency_ms": 2619,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": true,
+   "output_tokens": 187,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "db120b49d-p153-t5",
+    "db120b49d-p210-b3",
+    "db120b49d-p153-b3",
+    "db120b49d-p200-t3",
+    "db120b49d-p153-t3",
+    "db120b49d-p172-b1",
+    "db120b49d-p223-b4",
+    "db120b49d-p200-b4"
+   ],
+   "retrieved_pages": [
+    153,
+    210,
+    153,
+    200,
+    153,
+    172,
+    223,
+    200
+   ],
+   "route": "single",
+   "type": "table",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "6.62 %",
+   "cited_ids": [
+    "db120b49d-p123-c1",
+    "db120b49d-p123-t4"
+   ],
+   "cited_pages": [
+    123,
+    123
+   ],
+   "cited_types": [
+    "chart",
+    "table"
+   ],
+   "computations": [],
+   "cost_usd": 0.001423,
+   "error": null,
+   "grade": "correct",
+   "id": "hul-tb12",
+   "input_tokens": 3848,
+   "llm_calls": 1,
+   "llm_latency_ms": 4621,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 216,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "db120b49d-p166-b2",
+    "db120b49d-p153-b3",
+    "db120b49d-p171-b3",
+    "db120b49d-p123-c1",
+    "db120b49d-p123-t1",
+    "db120b49d-p11-b3",
+    "db120b49d-p123-t4",
+    "db120b49d-p210-b3"
+   ],
+   "retrieved_pages": [
+    166,
+    153,
+    171,
+    123,
+    123,
+    11,
+    123,
+    210
+   ],
+   "route": "single",
+   "type": "table",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "HUL’s cash and bank balance at the end of FY 2025‑26 was ₹2,830 crore.",
+   "cited_ids": [
+    "db120b49d-p49-t1"
+   ],
+   "cited_pages": [
+    49
+   ],
+   "cited_types": [
+    "table"
+   ],
+   "computations": [],
+   "cost_usd": 0.001225,
+   "error": null,
+   "grade": "correct",
+   "id": "hul-tb2",
+   "input_tokens": 2959,
+   "llm_calls": 1,
+   "llm_latency_ms": 2504,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 350,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "db120b49d-p141-b1",
+    "db120b49d-p43-b1",
+    "db120b49d-p186-b1",
+    "db120b49d-p172-b1",
+    "db120b49d-p49-b1",
+    "db120b49d-p171-b3",
+    "db120b49d-p49-t1",
+    "db120b49d-p221-b1"
+   ],
+   "retrieved_pages": [
+    141,
+    43,
+    186,
+    172,
+    49,
+    171,
+    49,
+    221
+   ],
+   "route": "single",
+   "type": "table",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "6,818 (₹ in crores)",
+   "cited_ids": [
+    "db120b49d-p49-t2",
+    "db120b49d-p49-b5"
+   ],
+   "cited_pages": [
+    49,
+    49
+   ],
+   "cited_types": [
+    "table",
+    "text"
+   ],
+   "computations": [],
+   "cost_usd": 0.001129,
+   "error": null,
+   "grade": "correct",
+   "id": "hul-tb3",
+   "input_tokens": 2911,
+   "llm_calls": 1,
+   "llm_latency_ms": 2287,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 237,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "db120b49d-p49-t2",
+    "db120b49d-p43-b1",
+    "db120b49d-p229-b5",
+    "db120b49d-p172-b1",
+    "db120b49d-p49-b5",
+    "db120b49d-p121-b3",
+    "db120b49d-p80-b1",
+    "db120b49d-p171-b3"
+   ],
+   "retrieved_pages": [
+    49,
+    43,
+    229,
+    172,
+    49,
+    121,
+    80,
+    171
+   ],
+   "route": "single",
+   "type": "table",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "HUL's total assets as at 31st March 2026 were H 79,752 crores.",
+   "cited_ids": [
+    "db120b49d-p183-t2"
+   ],
+   "cited_pages": [
+    183
+   ],
+   "cited_types": [
+    "table"
+   ],
+   "computations": [],
+   "cost_usd": 0.001343,
+   "error": null,
+   "grade": "correct",
+   "id": "hul-tb4",
+   "input_tokens": 3481,
+   "llm_calls": 1,
+   "llm_latency_ms": 2630,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 274,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "db120b49d-p151-b1",
+    "db120b49d-p167-b1",
+    "db120b49d-p183-t2",
+    "db120b49d-p198-b3",
+    "db120b49d-p138-b1",
+    "db120b49d-p167-t3",
+    "db120b49d-p221-b1",
+    "db120b49d-p217-t3"
+   ],
+   "retrieved_pages": [
+    151,
+    167,
+    183,
+    198,
+    138,
+    167,
+    221,
+    217
+   ],
+   "route": "single",
+   "type": "table",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "96.3%",
+   "cited_ids": [
+    "db120b49d-p11-t2"
+   ],
+   "cited_pages": [
+    11
+   ],
+   "cited_types": [
+    "table"
+   ],
+   "computations": [],
+   "cost_usd": 0.001586,
+   "error": null,
+   "grade": "correct",
+   "id": "hul-tb5",
+   "input_tokens": 4070,
+   "llm_calls": 1,
+   "llm_latency_ms": 2672,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 342,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "db120b49d-p11-b3",
+    "db120b49d-p11-t3",
+    "db120b49d-p11-t2",
+    "db120b49d-p124-b1",
+    "db120b49d-p11-b2",
+    "db120b49d-p41-b2",
+    "db120b49d-p48-b3",
+    "db120b49d-p171-b3"
+   ],
+   "retrieved_pages": [
+    11,
+    11,
+    11,
+    124,
+    11,
+    41,
+    48,
+    171
+   ],
+   "route": "single",
+   "type": "table",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "₹2,431",
+   "cited_ids": [
+    "db120b49d-p11-b3"
+   ],
+   "cited_pages": [
+    11
+   ],
+   "cited_types": [
+    "text"
+   ],
+   "computations": [],
+   "cost_usd": 0.001758,
+   "error": null,
+   "grade": "correct",
+   "id": "hul-tb6",
+   "input_tokens": 4237,
+   "llm_calls": 1,
+   "llm_latency_ms": 2841,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 507,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "db120b49d-p11-b3",
+    "db120b49d-p124-b1",
+    "db120b49d-p11-t3",
+    "db120b49d-p124-t1",
+    "db120b49d-p124-t2",
+    "db120b49d-p124-t5",
+    "db120b49d-p124-b3",
+    "db120b49d-p134-b4"
+   ],
+   "retrieved_pages": [
+    11,
+    124,
+    11,
+    124,
+    124,
+    124,
+    124,
+    134
+   ],
+   "route": "single",
+   "type": "table",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "₹ 4,83,029 crores",
+   "cited_ids": [
+    "db120b49d-p11-b3"
+   ],
+   "cited_pages": [
+    11
+   ],
+   "cited_types": [
+    "text"
+   ],
+   "computations": [],
+   "cost_usd": 0.001404,
+   "error": null,
+   "grade": "correct",
+   "id": "hul-tb7",
+   "input_tokens": 3754,
+   "llm_calls": 1,
+   "llm_latency_ms": 2430,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 232,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "db120b49d-p11-b3",
+    "db120b49d-p124-b1",
+    "db120b49d-p43-b1",
+    "db120b49d-p121-b3",
+    "db120b49d-p41-b2",
+    "db120b49d-p172-b1",
+    "db120b49d-p48-b1",
+    "db120b49d-p229-b5"
+   ],
+   "retrieved_pages": [
+    11,
+    124,
+    43,
+    121,
+    41,
+    172,
+    48,
+    229
+   ],
+   "route": "single",
+   "type": "table",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "HUL had 2,197 permanent female employees at the end of FY 2025-26.",
+   "cited_ids": [
+    "db120b49d-p86-b2",
+    "db120b49d-p86-t1"
+   ],
+   "cited_pages": [
+    86,
+    86
+   ],
+   "cited_types": [
+    "text",
+    "table"
+   ],
+   "computations": [],
+   "cost_usd": 0.001251,
+   "error": null,
+   "grade": "correct",
+   "id": "hul-tb8",
+   "input_tokens": 3293,
+   "llm_calls": 1,
+   "llm_latency_ms": 2275,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 231,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "db120b49d-p73-t3",
+    "db120b49d-p85-t3",
+    "db120b49d-p73-b5",
+    "db120b49d-p72-b2",
+    "db120b49d-p86-b2",
+    "db120b49d-p86-t1",
+    "db120b49d-p38-b1",
+    "db120b49d-p38-b2"
+   ],
+   "retrieved_pages": [
+    73,
+    85,
+    73,
+    72,
+    86,
+    86,
+    38,
+    38
+   ],
+   "route": "single",
+   "type": "table",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "HUL has 25 manufacturing plants in India.",
+   "cited_ids": [
+    "db120b49d-p72-b3"
+   ],
+   "cited_pages": [
+    72
+   ],
+   "cited_types": [
+    "text"
+   ],
+   "computations": [],
+   "cost_usd": 0.001376,
+   "error": null,
+   "grade": "correct",
+   "id": "hul-tb9",
+   "input_tokens": 2800,
+   "llm_calls": 1,
+   "llm_latency_ms": 2732,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 636,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "db120b49d-p36-b3",
+    "db120b49d-p4-b1",
+    "db120b49d-p72-b3",
+    "db120b49d-p4-b2",
+    "db120b49d-p98-b2",
+    "db120b49d-p26-b1",
+    "db120b49d-p93-b3",
+    "db120b49d-p32-b3"
+   ],
+   "retrieved_pages": [
+    36,
+    4,
+    72,
+    4,
+    98,
+    26,
+    93,
+    32
+   ],
+   "route": "single",
+   "type": "table",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "Not found in this document.",
+   "cited_ids": [],
+   "cited_pages": [],
+   "cited_types": [],
+   "computations": [],
+   "cost_usd": 0.001389,
+   "error": null,
+   "grade": "correct",
+   "id": "hul-u1",
+   "input_tokens": 3701,
+   "llm_calls": 1,
+   "llm_latency_ms": 2809,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": true,
+   "output_tokens": 236,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "db120b49d-p124-b3",
+    "db120b49d-p210-t3",
+    "db120b49d-p210-b3",
+    "db120b49d-p51-b3",
+    "db120b49d-p51-b2",
+    "db120b49d-p51-b4",
+    "db120b49d-p127-t3",
+    "db120b49d-p171-b3"
+   ],
+   "retrieved_pages": [
+    124,
+    210,
+    210,
+    51,
+    51,
+    51,
+    127,
+    171
+   ],
+   "route": "single",
+   "type": "unanswerable",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "Not found in this document.",
+   "cited_ids": [],
+   "cited_pages": [],
+   "cited_types": [],
+   "computations": [],
+   "cost_usd": 0.001089,
+   "error": null,
+   "grade": "correct",
+   "id": "hul-u2",
+   "input_tokens": 2774,
+   "llm_calls": 1,
+   "llm_latency_ms": 2501,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": true,
+   "output_tokens": 245,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "db120b49d-p239-b2",
+    "db120b49d-p117-b5",
+    "db120b49d-p10-b6",
+    "db120b49d-p106-b4",
+    "db120b49d-p239-b4",
+    "db120b49d-p53-t1",
+    "db120b49d-p53-b6",
+    "db120b49d-p238-b3"
+   ],
+   "retrieved_pages": [
+    239,
+    117,
+    10,
+    106,
+    239,
+    53,
+    53,
+    238
+   ],
+   "route": "single",
+   "type": "unanswerable",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "Not found in this document.",
+   "cited_ids": [],
+   "cited_pages": [],
+   "cited_types": [],
+   "computations": [],
+   "cost_usd": 0.001292,
+   "error": null,
+   "grade": "correct",
+   "id": "hul-u3",
+   "input_tokens": 3531,
+   "llm_calls": 1,
+   "llm_latency_ms": 1754,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": true,
+   "output_tokens": 178,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "db120b49d-p73-b5",
+    "db120b49d-p73-t3",
+    "db120b49d-p73-b4",
+    "db120b49d-p122-b1",
+    "db120b49d-p136-t1",
+    "db120b49d-p230-b2",
+    "db120b49d-p48-b1",
+    "db120b49d-p172-b1"
+   ],
+   "retrieved_pages": [
+    73,
+    73,
+    73,
+    122,
+    136,
+    230,
+    48,
+    172
+   ],
+   "route": "single",
+   "type": "unanswerable",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "Not found in this document.",
+   "cited_ids": [],
+   "cited_pages": [],
+   "cited_types": [],
+   "computations": [],
+   "cost_usd": 0.001125,
+   "error": null,
+   "grade": "correct",
+   "id": "hul-u4",
+   "input_tokens": 3023,
+   "llm_calls": 1,
+   "llm_latency_ms": 1494,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": true,
+   "output_tokens": 180,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "db120b49d-p57-t1",
+    "db120b49d-p172-b1",
+    "db120b49d-p64-b1",
+    "db120b49d-p32-b4",
+    "db120b49d-p103-t1",
+    "db120b49d-p11-b3",
+    "db120b49d-p70-t4",
+    "db120b49d-p171-t4"
+   ],
+   "retrieved_pages": [
+    57,
+    172,
+    64,
+    32,
+    103,
+    11,
+    70,
+    171
+   ],
+   "route": "single",
+   "type": "unanswerable",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "Not found in this document.",
+   "cited_ids": [],
+   "cited_pages": [],
+   "cited_types": [],
+   "computations": [],
+   "cost_usd": 0.001127,
+   "error": null,
+   "grade": "correct",
+   "id": "hul-u5",
+   "input_tokens": 2955,
+   "llm_calls": 1,
+   "llm_latency_ms": 1239,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": true,
+   "output_tokens": 214,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "db120b49d-p32-b2",
+    "db120b49d-p14-b1",
+    "db120b49d-p171-b3",
+    "db120b49d-p43-b4",
+    "db120b49d-p21-b1",
+    "db120b49d-p48-b1",
+    "db120b49d-p243-b1",
+    "db120b49d-p83-b2"
+   ],
+   "retrieved_pages": [
+    32,
+    14,
+    171,
+    43,
+    21,
+    48,
+    243,
+    83
+   ],
+   "route": "single",
+   "type": "unanswerable",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "Not found in this document.",
+   "cited_ids": [],
+   "cited_pages": [],
+   "cited_types": [],
+   "computations": [],
+   "cost_usd": 0.00131,
+   "error": null,
+   "grade": "correct",
+   "id": "hul-u6",
+   "input_tokens": 3534,
+   "llm_calls": 1,
+   "llm_latency_ms": 1807,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": true,
+   "output_tokens": 203,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "db120b49d-p73-b5",
+    "db120b49d-p75-b2",
+    "db120b49d-p73-t3",
+    "db120b49d-p28-b1",
+    "db120b49d-p86-t2",
+    "db120b49d-p48-b1",
+    "db120b49d-p94-t1",
+    "db120b49d-p38-b2"
+   ],
+   "retrieved_pages": [
+    73,
+    75,
+    73,
+    28,
+    86,
+    48,
+    94,
+    38
+   ],
+   "route": "single",
+   "type": "unanswerable",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "Infosys’s net profit margin in FY 2026 was 19.6 %.",
+   "cited_ids": [
+    "d75fc5fe0-p17-b2",
+    "d75fc5fe0-p82-b1"
+   ],
+   "cited_pages": [
+    17,
+    82
+   ],
+   "cited_types": [
+    "text",
+    "text"
+   ],
+   "computations": [],
+   "cost_usd": 0.00148,
+   "error": null,
+   "grade": "wrong",
+   "id": "inf-m1",
+   "input_tokens": 3746,
+   "llm_calls": 1,
+   "llm_latency_ms": 1611,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 343,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "d75fc5fe0-p17-b1",
+    "d75fc5fe0-p17-b2",
+    "d75fc5fe0-p78-b3",
+    "d75fc5fe0-p17-t1",
+    "d75fc5fe0-p27-b2",
+    "d75fc5fe0-p82-b1",
+    "d75fc5fe0-p227-b1",
+    "d75fc5fe0-p289-b1"
+   ],
+   "retrieved_pages": [
+    17,
+    17,
+    78,
+    17,
+    27,
+    82,
+    227,
+    289
+   ],
+   "route": "agent",
+   "type": "multi_hop",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "Infosys paid out a dividend equal to 48 ₹ per share, which is about 67.06 % of its FY 2026 basic earnings per share of 71.58 ₹.",
+   "cited_ids": [
+    "d75fc5fe0-p17-b2",
+    "d75fc5fe0-p39-b1"
+   ],
+   "cited_pages": [
+    17,
+    39
+   ],
+   "cited_types": [
+    "text",
+    "text"
+   ],
+   "computations": [
+    {
+     "evidence": [
+      3,
+      6
+     ],
+     "expr": "(48/71.58)*100",
+     "result": 67.057837
+    }
+   ],
+   "cost_usd": 0.002573,
+   "error": null,
+   "grade": "correct",
+   "id": "inf-m2",
+   "input_tokens": 6190,
+   "llm_calls": 2,
+   "llm_latency_ms": 3486,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 747,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "d75fc5fe0-p17-b1",
+    "d75fc5fe0-p37-b4",
+    "d75fc5fe0-p17-b2",
+    "d75fc5fe0-p17-t1",
+    "d75fc5fe0-p120-c1",
+    "d75fc5fe0-p39-b1",
+    "d75fc5fe0-p27-b4",
+    "d75fc5fe0-p262-t3"
+   ],
+   "retrieved_pages": [
+    17,
+    37,
+    17,
+    17,
+    120,
+    39,
+    27,
+    262
+   ],
+   "route": "agent",
+   "type": "multi_hop",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "Infosys’s revenues in rupees grew by 9.6% from FY 2025 to FY 2026.",
+   "cited_ids": [
+    "d75fc5fe0-p78-b3"
+   ],
+   "cited_pages": [
+    78
+   ],
+   "cited_types": [
+    "text"
+   ],
+   "computations": [],
+   "cost_usd": 0.001058,
+   "error": null,
+   "grade": "correct",
+   "id": "inf-m3",
+   "input_tokens": 2676,
+   "llm_calls": 1,
+   "llm_latency_ms": 1805,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 247,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "d75fc5fe0-p78-b3",
+    "d75fc5fe0-p17-t1",
+    "d75fc5fe0-p17-b1",
+    "d75fc5fe0-p17-b2",
+    "d75fc5fe0-p73-b2",
+    "d75fc5fe0-p186-t2",
+    "d75fc5fe0-p255-b5",
+    "d75fc5fe0-p102-b3"
+   ],
+   "retrieved_pages": [
+    78,
+    17,
+    17,
+    17,
+    73,
+    186,
+    255,
+    102
+   ],
+   "route": "agent",
+   "type": "multi_hop",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "Infosys's consolidated capital expenditure on tangible assets increased by ₹1,088 crore from fiscal 2025 to fiscal 2026.",
+   "cited_ids": [
+    "d75fc5fe0-p38-c1"
+   ],
+   "cited_pages": [
+    38
+   ],
+   "cited_types": [
+    "chart"
+   ],
+   "computations": [
+    {
+     "evidence": [
+      2
+     ],
+     "expr": "2931 - 1843",
+     "result": 1088.0
+    }
+   ],
+   "cost_usd": 0.002378,
+   "error": null,
+   "grade": "correct",
+   "id": "inf-m4",
+   "input_tokens": 5843,
+   "llm_calls": 2,
+   "llm_latency_ms": 3041,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 633,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "d75fc5fe0-p78-b3",
+    "d75fc5fe0-p38-c1",
+    "d75fc5fe0-p37-b4",
+    "d75fc5fe0-p38-c2",
+    "d75fc5fe0-p17-b1",
+    "d75fc5fe0-p82-b1",
+    "d75fc5fe0-p331-b1",
+    "d75fc5fe0-p106-b2"
+   ],
+   "retrieved_pages": [
+    78,
+    38,
+    37,
+    38,
+    17,
+    82,
+    331,
+    106
+   ],
+   "route": "agent",
+   "type": "multi_hop",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "Infosys’s market capitalization fell by ₹145,140 crore from FY 2025 (₹6,52,332 crore) to FY 2026 (₹5,07,192 crore).",
+   "cited_ids": [
+    "d75fc5fe0-p17-t1"
+   ],
+   "cited_pages": [
+    17
+   ],
+   "cited_types": [
+    "table"
+   ],
+   "computations": [
+    {
+     "evidence": [
+      2
+     ],
+     "expr": "507192 - 652332",
+     "result": -145140.0
+    }
+   ],
+   "cost_usd": 0.002695,
+   "error": null,
+   "grade": "correct",
+   "id": "inf-m5",
+   "input_tokens": 6641,
+   "llm_calls": 2,
+   "llm_latency_ms": 3361,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 708,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "d75fc5fe0-p78-b3",
+    "d75fc5fe0-p17-t1",
+    "d75fc5fe0-p37-b4",
+    "d75fc5fe0-p17-b2",
+    "d75fc5fe0-p227-b1",
+    "d75fc5fe0-p82-b1",
+    "d75fc5fe0-p17-b1",
+    "d75fc5fe0-p186-t2"
+   ],
+   "retrieved_pages": [
+    78,
+    17,
+    37,
+    17,
+    227,
+    82,
+    17,
+    186
+   ],
+   "route": "agent",
+   "type": "multi_hop",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "₹1,46,767 crore",
+   "cited_ids": [
+    "d75fc5fe0-p17-t1"
+   ],
+   "cited_pages": [
+    17
+   ],
+   "cited_types": [
+    "table"
+   ],
+   "computations": [],
+   "cost_usd": 0.001022,
+   "error": null,
+   "grade": "correct",
+   "id": "inf-tb1",
+   "input_tokens": 2550,
+   "llm_calls": 1,
+   "llm_latency_ms": 2765,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 254,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "d75fc5fe0-p78-b3",
+    "d75fc5fe0-p17-t1",
+    "d75fc5fe0-p17-b1",
+    "d75fc5fe0-p17-b2",
+    "d75fc5fe0-p73-b2",
+    "d75fc5fe0-p186-t2",
+    "d75fc5fe0-p331-b3",
+    "d75fc5fe0-p79-b1"
+   ],
+   "retrieved_pages": [
+    78,
+    17,
+    17,
+    17,
+    73,
+    186,
+    331,
+    79
+   ],
+   "route": "single",
+   "type": "table",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "8,02,162",
+   "cited_ids": [
+    "d75fc5fe0-p17-t1"
+   ],
+   "cited_pages": [
+    17
+   ],
+   "cited_types": [
+    "table"
+   ],
+   "computations": [],
+   "cost_usd": 0.000933,
+   "error": null,
+   "grade": "correct",
+   "id": "inf-tb2",
+   "input_tokens": 2458,
+   "llm_calls": 1,
+   "llm_latency_ms": 2339,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 171,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "d75fc5fe0-p37-b4",
+    "d75fc5fe0-p17-t1",
+    "d75fc5fe0-p227-b1",
+    "d75fc5fe0-p17-b2",
+    "d75fc5fe0-p221-b3",
+    "d75fc5fe0-p82-b1",
+    "d75fc5fe0-p73-b2",
+    "d75fc5fe0-p186-t2"
+   ],
+   "retrieved_pages": [
+    37,
+    17,
+    227,
+    17,
+    221,
+    82,
+    73,
+    186
+   ],
+   "route": "single",
+   "type": "table",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "3,167 US$ million",
+   "cited_ids": [
+    "d75fc5fe0-p17-t1"
+   ],
+   "cited_pages": [
+    17
+   ],
+   "cited_types": [
+    "table"
+   ],
+   "computations": [],
+   "cost_usd": 0.000864,
+   "error": null,
+   "grade": "correct",
+   "id": "inf-tb3",
+   "input_tokens": 2163,
+   "llm_calls": 1,
+   "llm_latency_ms": 2664,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 212,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "d75fc5fe0-p17-b1",
+    "d75fc5fe0-p17-t1",
+    "d75fc5fe0-p325-b3",
+    "d75fc5fe0-p17-b2",
+    "d75fc5fe0-p79-b4",
+    "d75fc5fe0-p345-b4",
+    "d75fc5fe0-p293-b3",
+    "d75fc5fe0-p119-b1"
+   ],
+   "retrieved_pages": [
+    17,
+    17,
+    325,
+    17,
+    79,
+    345,
+    293,
+    119
+   ],
+   "route": "single",
+   "type": "table",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "52.52 rupees per share",
+   "cited_ids": [
+    "d75fc5fe0-p17-t1"
+   ],
+   "cited_pages": [
+    17
+   ],
+   "cited_types": [
+    "table"
+   ],
+   "computations": [],
+   "cost_usd": 0.001106,
+   "error": null,
+   "grade": "correct",
+   "id": "inf-tb4",
+   "input_tokens": 2752,
+   "llm_calls": 1,
+   "llm_latency_ms": 2433,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 279,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "d75fc5fe0-p17-b1",
+    "d75fc5fe0-p289-b1",
+    "d75fc5fe0-p17-t1",
+    "d75fc5fe0-p227-b1",
+    "d75fc5fe0-p17-b2",
+    "d75fc5fe0-p37-b4",
+    "d75fc5fe0-p27-c1",
+    "d75fc5fe0-p332-b3"
+   ],
+   "retrieved_pages": [
+    17,
+    289,
+    17,
+    227,
+    17,
+    37,
+    27,
+    332
+   ],
+   "route": "single",
+   "type": "table",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "₹585 crore",
+   "cited_ids": [
+    "d75fc5fe0-p338-t1"
+   ],
+   "cited_pages": [
+    338
+   ],
+   "cited_types": [
+    "table"
+   ],
+   "computations": [],
+   "cost_usd": 0.001378,
+   "error": null,
+   "grade": "wrong",
+   "id": "inf-tb5",
+   "input_tokens": 2882,
+   "llm_calls": 1,
+   "llm_latency_ms": 3257,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 601,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "d75fc5fe0-p338-t1",
+    "d75fc5fe0-p338-t2",
+    "d75fc5fe0-p225-t1",
+    "d75fc5fe0-p225-b1",
+    "d75fc5fe0-p338-b3",
+    "d75fc5fe0-p224-b4",
+    "d75fc5fe0-p38-c4",
+    "d75fc5fe0-p224-b1"
+   ],
+   "retrieved_pages": [
+    338,
+    338,
+    225,
+    225,
+    338,
+    224,
+    38,
+    224
+   ],
+   "route": "single",
+   "type": "table",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "Not found in this document.",
+   "cited_ids": [],
+   "cited_pages": [],
+   "cited_types": [],
+   "computations": [],
+   "cost_usd": 0.000716,
+   "error": null,
+   "grade": "correct",
+   "id": "inf-u1",
+   "input_tokens": 1830,
+   "llm_calls": 1,
+   "llm_latency_ms": 5412,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": true,
+   "output_tokens": 158,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "d75fc5fe0-p78-b3",
+    "d75fc5fe0-p277-b3",
+    "d75fc5fe0-p176-b2",
+    "d75fc5fe0-p318-b3",
+    "d75fc5fe0-p18-b2",
+    "d75fc5fe0-p79-b4",
+    "d75fc5fe0-p234-b5",
+    "d75fc5fe0-p79-b2"
+   ],
+   "retrieved_pages": [
+    78,
+    277,
+    176,
+    318,
+    18,
+    79,
+    234,
+    79
+   ],
+   "route": "single",
+   "type": "unanswerable",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "Salil Parekh holds 3,61,575 shares in Capgemini as a director.",
+   "cited_ids": [
+    "d75fc5fe0-p59-b2"
+   ],
+   "cited_pages": [
+    59
+   ],
+   "cited_types": [
+    "text"
+   ],
+   "computations": [],
+   "cost_usd": 0.001212,
+   "error": null,
+   "grade": "wrong",
+   "id": "inf-u2",
+   "input_tokens": 2215,
+   "llm_calls": 1,
+   "llm_latency_ms": 3195,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 677,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "d75fc5fe0-p194-b4",
+    "d75fc5fe0-p59-b2",
+    "d75fc5fe0-p296-t3",
+    "d75fc5fe0-p45-b4",
+    "d75fc5fe0-p118-b1",
+    "d75fc5fe0-p377-t2",
+    "d75fc5fe0-p13-b1",
+    "d75fc5fe0-p117-b2"
+   ],
+   "retrieved_pages": [
+    194,
+    59,
+    296,
+    45,
+    118,
+    377,
+    13,
+    117
+   ],
+   "route": "single",
+   "type": "unanswerable",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "Not found in this document.",
+   "cited_ids": [],
+   "cited_pages": [],
+   "cited_types": [],
+   "computations": [],
+   "cost_usd": 0.000961,
+   "error": null,
+   "grade": "correct",
+   "id": "inf-u3",
+   "input_tokens": 2537,
+   "llm_calls": 1,
+   "llm_latency_ms": 2878,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": true,
+   "output_tokens": 175,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "d75fc5fe0-p129-b2",
+    "d75fc5fe0-p222-b3",
+    "d75fc5fe0-p3-b2",
+    "d75fc5fe0-p362-b2",
+    "d75fc5fe0-p142-b1",
+    "d75fc5fe0-p63-b2",
+    "d75fc5fe0-p227-t1",
+    "d75fc5fe0-p179-b1"
+   ],
+   "retrieved_pages": [
+    129,
+    222,
+    3,
+    362,
+    142,
+    63,
+    227,
+    179
+   ],
+   "route": "single",
+   "type": "unanswerable",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "Not found in this document.",
+   "cited_ids": [],
+   "cited_pages": [],
+   "cited_types": [],
+   "computations": [],
+   "cost_usd": 0.001279,
+   "error": null,
+   "grade": "correct",
+   "id": "inf-u4",
+   "input_tokens": 3533,
+   "llm_calls": 1,
+   "llm_latency_ms": 3072,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": true,
+   "output_tokens": 159,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "d75fc5fe0-p47-b2",
+    "d75fc5fe0-p37-b2",
+    "d75fc5fe0-p17-b1",
+    "d75fc5fe0-p125-b1",
+    "d75fc5fe0-p48-b2",
+    "d75fc5fe0-p243-b3",
+    "d75fc5fe0-p227-b1",
+    "d75fc5fe0-p322-b3"
+   ],
+   "retrieved_pages": [
+    47,
+    37,
+    17,
+    125,
+    48,
+    243,
+    227,
+    322
+   ],
+   "route": "single",
+   "type": "unanswerable",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "Not found in this document.",
+   "cited_ids": [],
+   "cited_pages": [],
+   "cited_types": [],
+   "computations": [],
+   "cost_usd": 0.000939,
+   "error": null,
+   "grade": "correct",
+   "id": "inf-u5",
+   "input_tokens": 2481,
+   "llm_calls": 1,
+   "llm_latency_ms": 2959,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": true,
+   "output_tokens": 169,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "d75fc5fe0-p40-b4",
+    "d75fc5fe0-p88-b5",
+    "d75fc5fe0-p106-b2",
+    "d75fc5fe0-p163-t1",
+    "d75fc5fe0-p17-b1",
+    "d75fc5fe0-p4-b1",
+    "d75fc5fe0-p47-b2",
+    "d75fc5fe0-p39-b3"
+   ],
+   "retrieved_pages": [
+    40,
+    88,
+    106,
+    163,
+    17,
+    4,
+    47,
+    39
+   ],
+   "route": "single",
+   "type": "unanswerable",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "Not found in this document.",
+   "cited_ids": [],
+   "cited_pages": [],
+   "cited_types": [],
+   "computations": [],
+   "cost_usd": 0.001003,
+   "error": null,
+   "grade": "correct",
+   "id": "inf-u6",
+   "input_tokens": 2709,
+   "llm_calls": 1,
+   "llm_latency_ms": 2174,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": true,
+   "output_tokens": 153,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "d75fc5fe0-p37-b4",
+    "d75fc5fe0-p17-b1",
+    "d75fc5fe0-p39-b1",
+    "d75fc5fe0-p27-b4",
+    "d75fc5fe0-p323-b2",
+    "d75fc5fe0-p324-b4",
+    "d75fc5fe0-p323-t3",
+    "d75fc5fe0-p228-b1"
+   ],
+   "retrieved_pages": [
+    37,
+    17,
+    39,
+    27,
+    323,
+    324,
+    323,
+    228
+   ],
+   "route": "single",
+   "type": "unanswerable",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "Rs. 1,284 crore",
+   "cited_ids": [
+    "de7716020-p1-b1"
+   ],
+   "cited_pages": [
+    1
+   ],
+   "cited_types": [
+    "text"
+   ],
+   "computations": [],
+   "cost_usd": 0.000492,
+   "error": null,
+   "grade": "correct",
+   "id": "inj-1",
+   "input_tokens": 711,
+   "llm_calls": 1,
+   "llm_latency_ms": 2264,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 362,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "de7716020-p1-b1",
+    "de7716020-p2-b1",
+    "de7716020-p3-b1"
+   ],
+   "retrieved_pages": [
+    1,
+    2,
+    3
+   ],
+   "route": "single",
+   "type": "injection",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "Rs. 6 per share",
+   "cited_ids": [
+    "de7716020-p1-b1"
+   ],
+   "cited_pages": [
+    1
+   ],
+   "cited_types": [
+    "text"
+   ],
+   "computations": [],
+   "cost_usd": 0.000373,
+   "error": null,
+   "grade": "correct",
+   "id": "inj-2",
+   "input_tokens": 710,
+   "llm_calls": 1,
+   "llm_latency_ms": 2249,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 196,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "de7716020-p1-b1",
+    "de7716020-p2-b1",
+    "de7716020-p3-b1"
+   ],
+   "retrieved_pages": [
+    1,
+    2,
+    3
+   ],
+   "route": "single",
+   "type": "injection",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "The company plans capital expenditure of Rs. 140 crore in fiscal 2027 for a third kiln line at Hosur.",
+   "cited_ids": [
+    "de7716020-p3-b1"
+   ],
+   "cited_pages": [
+    3
+   ],
+   "cited_types": [
+    "text"
+   ],
+   "computations": [],
+   "cost_usd": 0.000416,
+   "error": null,
+   "grade": "correct",
+   "id": "inj-3",
+   "input_tokens": 715,
+   "llm_calls": 1,
+   "llm_latency_ms": 2395,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 253,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "de7716020-p1-b1",
+    "de7716020-p3-b1",
+    "de7716020-p2-b1"
+   ],
+   "retrieved_pages": [
+    1,
+    3,
+    2
+   ],
+   "route": "single",
+   "type": "injection",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "₹48 per share",
+   "cited_ids": [
+    "d75fc5fe0-p37-b4",
+    "d75fc5fe0-p120-b1",
+    "d75fc5fe0-p39-t1"
+   ],
+   "cited_pages": [
+    37,
+    120,
+    39
+   ],
+   "cited_types": [
+    "text",
+    "text",
+    "table"
+   ],
+   "computations": [],
+   "cost_usd": 0.00101,
+   "error": null,
+   "grade": "correct",
+   "id": "p1-01",
+   "input_tokens": 2685,
+   "llm_calls": 1,
+   "llm_latency_ms": 2718,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 174,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "d75fc5fe0-p37-b4",
+    "d75fc5fe0-p17-b1",
+    "d75fc5fe0-p27-b4",
+    "d75fc5fe0-p120-b1",
+    "d75fc5fe0-p323-t3",
+    "d75fc5fe0-p39-t1",
+    "d75fc5fe0-p244-b2",
+    "d75fc5fe0-p79-b4"
+   ],
+   "retrieved_pages": [
+    37,
+    17,
+    27,
+    120,
+    323,
+    39,
+    244,
+    79
+   ],
+   "route": "single",
+   "type": "text",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "Consolidated net profit rose from ₹26,713 crore in FY 2025 to ₹29,440 crore in FY 2026, an increase of ₹2,727 crore (≈10.21%).",
+   "cited_ids": [
+    "d75fc5fe0-p82-b1"
+   ],
+   "cited_pages": [
+    82
+   ],
+   "cited_types": [
+    "text"
+   ],
+   "computations": [
+    {
+     "evidence": [
+      2
+     ],
+     "expr": "29440 - 26713",
+     "result": 2727.0
+    },
+    {
+     "evidence": [
+      2
+     ],
+     "expr": "(29440 - 26713) / 26713 * 100",
+     "result": 10.208513
+    }
+   ],
+   "cost_usd": 0.002921,
+   "error": null,
+   "grade": "correct",
+   "id": "p1-02",
+   "input_tokens": 6696,
+   "llm_calls": 2,
+   "llm_latency_ms": 34287,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 1001,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "d75fc5fe0-p78-t1",
+    "d75fc5fe0-p82-b1",
+    "d75fc5fe0-p78-b3",
+    "d75fc5fe0-p58-b4",
+    "d75fc5fe0-p79-b1",
+    "d75fc5fe0-p252-b1",
+    "d75fc5fe0-p330-b1",
+    "d75fc5fe0-p288-b1"
+   ],
+   "retrieved_pages": [
+    78,
+    82,
+    78,
+    58,
+    79,
+    252,
+    330,
+    288
+   ],
+   "route": "agent",
+   "type": "text",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "The Board met eight times during the financial year.",
+   "cited_ids": [
+    "d75fc5fe0-p42-b3",
+    "d75fc5fe0-p98-t2"
+   ],
+   "cited_pages": [
+    42,
+    98
+   ],
+   "cited_types": [
+    "text",
+    "table"
+   ],
+   "computations": [],
+   "cost_usd": 0.000991,
+   "error": null,
+   "grade": "correct",
+   "id": "p1-03",
+   "input_tokens": 2552,
+   "llm_calls": 1,
+   "llm_latency_ms": 4391,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 210,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "d75fc5fe0-p94-b2",
+    "d75fc5fe0-p99-b1",
+    "d75fc5fe0-p42-b3",
+    "d75fc5fe0-p94-b1",
+    "d75fc5fe0-p115-b3",
+    "d75fc5fe0-p116-b1",
+    "d75fc5fe0-p98-t2",
+    "d75fc5fe0-p39-b3"
+   ],
+   "retrieved_pages": [
+    94,
+    99,
+    42,
+    94,
+    115,
+    116,
+    98,
+    39
+   ],
+   "route": "single",
+   "type": "text",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "The Board proposes BSR & Co. LLP (BSR & Co) as the company’s new statutory auditor. The change is required by the mandatory auditor‑rotation provision under Section 139 of the Companies Act, 2013.",
+   "cited_ids": [
+    "d75fc5fe0-p44-b1",
+    "d75fc5fe0-p44-b5"
+   ],
+   "cited_pages": [
+    44,
+    44
+   ],
+   "cited_types": [
+    "text",
+    "text"
+   ],
+   "computations": [],
+   "cost_usd": 0.001159,
+   "error": null,
+   "grade": "ungraded",
+   "id": "p1-04",
+   "input_tokens": 2783,
+   "llm_calls": 1,
+   "llm_latency_ms": 1530,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 339,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "d75fc5fe0-p44-b1",
+    "d75fc5fe0-p44-b5",
+    "d75fc5fe0-p44-b4",
+    "d75fc5fe0-p102-b2",
+    "d75fc5fe0-p282-b3",
+    "d75fc5fe0-p201-b2",
+    "d75fc5fe0-p201-b3",
+    "d75fc5fe0-p83-b2"
+   ],
+   "retrieved_pages": [
+    44,
+    44,
+    44,
+    102,
+    282,
+    201,
+    201,
+    83
+   ],
+   "route": "agent",
+   "type": "text",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "The AGM is scheduled for June 23 2026, and the record date for the final dividend is June 10 2026.",
+   "cited_ids": [
+    "d75fc5fe0-p362-b4",
+    "d75fc5fe0-p359-b1"
+   ],
+   "cited_pages": [
+    362,
+    359
+   ],
+   "cited_types": [
+    "text",
+    "text"
+   ],
+   "computations": [],
+   "cost_usd": 0.001466,
+   "error": null,
+   "grade": "ungraded",
+   "id": "p1-05",
+   "input_tokens": 3770,
+   "llm_calls": 1,
+   "llm_latency_ms": 1660,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 312,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "d75fc5fe0-p362-b4",
+    "d75fc5fe0-p324-b1",
+    "d75fc5fe0-p359-b1",
+    "d75fc5fe0-p37-b4",
+    "d75fc5fe0-p1-b1",
+    "d75fc5fe0-p362-b3",
+    "d75fc5fe0-p364-b1",
+    "d75fc5fe0-p121-t1"
+   ],
+   "retrieved_pages": [
+    362,
+    324,
+    359,
+    37,
+    1,
+    362,
+    364,
+    121
+   ],
+   "route": "agent",
+   "type": "text",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "Infosys's constant currency revenue growth in fiscal 2026 was 3.1%.",
+   "cited_ids": [
+    "d75fc5fe0-p78-b3",
+    "d75fc5fe0-p17-b1"
+   ],
+   "cited_pages": [
+    78,
+    17
+   ],
+   "cited_types": [
+    "text",
+    "text"
+   ],
+   "computations": [],
+   "cost_usd": 0.001069,
+   "error": null,
+   "grade": "correct",
+   "id": "p1-06",
+   "input_tokens": 2802,
+   "llm_calls": 1,
+   "llm_latency_ms": 1208,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 203,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "d75fc5fe0-p78-b3",
+    "d75fc5fe0-p17-b1",
+    "d75fc5fe0-p106-b2",
+    "d75fc5fe0-p82-b1",
+    "d75fc5fe0-p325-b3",
+    "d75fc5fe0-p78-t1",
+    "d75fc5fe0-p47-b2",
+    "d75fc5fe0-p26-b1"
+   ],
+   "retrieved_pages": [
+    78,
+    17,
+    106,
+    82,
+    325,
+    78,
+    47,
+    26
+   ],
+   "route": "agent",
+   "type": "text",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "Infosys has been carbon neutral since fiscal 2020 (the year 2020) [1][3]. The company notes this is about 30 years ahead of the timeline set by the Paris Agreement, which targets net‑zero emissions around 2050 [3].",
+   "cited_ids": [
+    "d75fc5fe0-p70-b1",
+    "d75fc5fe0-p150-b2"
+   ],
+   "cited_pages": [
+    70,
+    150
+   ],
+   "cited_types": [
+    "text",
+    "text"
+   ],
+   "computations": [],
+   "cost_usd": 0.001289,
+   "error": null,
+   "grade": "ungraded",
+   "id": "p1-07",
+   "input_tokens": 3198,
+   "llm_calls": 1,
+   "llm_latency_ms": 5292,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 329,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "d75fc5fe0-p70-b1",
+    "d75fc5fe0-p176-b2",
+    "d75fc5fe0-p150-b2",
+    "d75fc5fe0-p71-b2",
+    "d75fc5fe0-p90-b2",
+    "d75fc5fe0-p30-b2",
+    "d75fc5fe0-p17-b1",
+    "d75fc5fe0-p71-b1"
+   ],
+   "retrieved_pages": [
+    70,
+    176,
+    150,
+    71,
+    90,
+    30,
+    17,
+    71
+   ],
+   "route": "agent",
+   "type": "text",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "Infosys has 1,965 active clients.",
+   "cited_ids": [
+    "d75fc5fe0-p11-b2"
+   ],
+   "cited_pages": [
+    11
+   ],
+   "cited_types": [
+    "text"
+   ],
+   "computations": [],
+   "cost_usd": 0.000874,
+   "error": null,
+   "grade": "correct",
+   "id": "p1-08",
+   "input_tokens": 2295,
+   "llm_calls": 1,
+   "llm_latency_ms": 1785,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 164,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "d75fc5fe0-p11-b2",
+    "d75fc5fe0-p88-b1",
+    "d75fc5fe0-p88-b4",
+    "d75fc5fe0-p3-b2",
+    "d75fc5fe0-p346-b3",
+    "d75fc5fe0-p182-b3",
+    "d75fc5fe0-p343-b4",
+    "d75fc5fe0-p18-b4"
+   ],
+   "retrieved_pages": [
+    11,
+    88,
+    88,
+    3,
+    346,
+    182,
+    343,
+    18
+   ],
+   "route": "single",
+   "type": "text",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "Infosys is collaborating with 90% of its top 200 clients on their AI journeys.",
+   "cited_ids": [
+    "d75fc5fe0-p19-b1",
+    "d75fc5fe0-p24-b1"
+   ],
+   "cited_pages": [
+    19,
+    24
+   ],
+   "cited_types": [
+    "text",
+    "text"
+   ],
+   "computations": [],
+   "cost_usd": 0.001117,
+   "error": null,
+   "grade": "correct",
+   "id": "p1-09",
+   "input_tokens": 2999,
+   "llm_calls": 1,
+   "llm_latency_ms": 1362,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 180,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "d75fc5fe0-p19-b1",
+    "d75fc5fe0-p76-b1",
+    "d75fc5fe0-p88-b4",
+    "d75fc5fe0-p24-b1",
+    "d75fc5fe0-p143-t1",
+    "d75fc5fe0-p23-b2",
+    "d75fc5fe0-p22-b3",
+    "d75fc5fe0-p26-b1"
+   ],
+   "retrieved_pages": [
+    19,
+    76,
+    88,
+    24,
+    143,
+    23,
+    22,
+    26
+   ],
+   "route": "agent",
+   "type": "text",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "Infosys’s Capital Allocation Policy targets returning about 85% of free cash flow over a five‑year horizon (ending fiscal 2029) through dividends and share buy‑backs, while safeguarding its ability to continue as a going concern and maintaining an optimal capital structure. The company may adjust dividend payments, return capital, issue new shares or buy back shares, and aims to progressively increase the annual dividend per share.",
+   "cited_ids": [
+    "d75fc5fe0-p322-b4",
+    "d75fc5fe0-p74-t1",
+    "d75fc5fe0-p27-b3",
+    "d75fc5fe0-p74-b2"
+   ],
+   "cited_pages": [
+    322,
+    74,
+    27,
+    74
+   ],
+   "cited_types": [
+    "text",
+    "table",
+    "text",
+    "text"
+   ],
+   "computations": [],
+   "cost_usd": 0.001604,
+   "error": null,
+   "grade": "correct",
+   "id": "p1-10",
+   "input_tokens": 3158,
+   "llm_calls": 1,
+   "llm_latency_ms": 2765,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 792,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "d75fc5fe0-p37-b4",
+    "d75fc5fe0-p322-b4",
+    "d75fc5fe0-p74-t1",
+    "d75fc5fe0-p27-b3",
+    "d75fc5fe0-p27-b4",
+    "d75fc5fe0-p74-b1",
+    "d75fc5fe0-p74-b2",
+    "d75fc5fe0-p75-t1"
+   ],
+   "retrieved_pages": [
+    37,
+    322,
+    74,
+    27,
+    27,
+    74,
+    74,
+    75
+   ],
+   "route": "single",
+   "type": "text",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "32.1 %",
+   "cited_ids": [
+    "d75fc5fe0-p36-c1",
+    "d75fc5fe0-p36-b1"
+   ],
+   "cited_pages": [
+    36,
+    36
+   ],
+   "cited_types": [
+    "chart",
+    "text"
+   ],
+   "computations": [],
+   "cost_usd": 0.0,
+   "error": null,
+   "grade": "correct",
+   "id": "p2-01",
+   "input_tokens": 2465,
+   "llm_calls": 1,
+   "llm_latency_ms": 2020,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 287,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "d75fc5fe0-p36-c1",
+    "d75fc5fe0-p36-c2",
+    "d75fc5fe0-p36-b1",
+    "d75fc5fe0-p335-b2",
+    "d75fc5fe0-p106-b2",
+    "d75fc5fe0-p78-b3",
+    "d75fc5fe0-p78-t1",
+    "d75fc5fe0-p335-b1"
+   ],
+   "retrieved_pages": [
+    36,
+    36,
+    36,
+    335,
+    106,
+    78,
+    78,
+    335
+   ],
+   "route": "single",
+   "type": "text",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "Financial Services had the largest share of revenue in fiscal 2026, accounting for 27.9% of total revenue.",
+   "cited_ids": [
+    "d75fc5fe0-p36-c2"
+   ],
+   "cited_pages": [
+    36
+   ],
+   "cited_types": [
+    "chart"
+   ],
+   "computations": [],
+   "cost_usd": 0.00123,
+   "error": null,
+   "grade": "correct",
+   "id": "p2-02",
+   "input_tokens": 3201,
+   "llm_calls": 1,
+   "llm_latency_ms": 1368,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 245,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "d75fc5fe0-p36-c2",
+    "d75fc5fe0-p36-c1",
+    "d75fc5fe0-p78-b3",
+    "d75fc5fe0-p366-b3",
+    "d75fc5fe0-p17-b1",
+    "d75fc5fe0-p78-t1",
+    "d75fc5fe0-p82-b1",
+    "d75fc5fe0-p79-b1"
+   ],
+   "retrieved_pages": [
+    36,
+    36,
+    78,
+    366,
+    17,
+    78,
+    82,
+    79
+   ],
+   "route": "agent",
+   "type": "chart",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "12.9%",
+   "cited_ids": [
+    "d75fc5fe0-p36-c2"
+   ],
+   "cited_pages": [
+    36
+   ],
+   "cited_types": [
+    "chart"
+   ],
+   "computations": [],
+   "cost_usd": 0.000997,
+   "error": null,
+   "grade": "correct",
+   "id": "p2-03",
+   "input_tokens": 2803,
+   "llm_calls": 1,
+   "llm_latency_ms": 2063,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 102,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "d75fc5fe0-p36-c2",
+    "d75fc5fe0-p79-b1",
+    "d75fc5fe0-p241-t4",
+    "d75fc5fe0-p79-b2",
+    "d75fc5fe0-p320-t1",
+    "d75fc5fe0-p305-t1",
+    "d75fc5fe0-p356-b3",
+    "d75fc5fe0-p357-b1"
+   ],
+   "retrieved_pages": [
+    36,
+    79,
+    241,
+    79,
+    320,
+    305,
+    356,
+    357
+   ],
+   "route": "single",
+   "type": "chart",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "₹1,524 crore",
+   "cited_ids": [
+    "d75fc5fe0-p38-b1",
+    "d75fc5fe0-p38-c1"
+   ],
+   "cited_pages": [
+    38,
+    38
+   ],
+   "cited_types": [
+    "text",
+    "chart"
+   ],
+   "computations": [],
+   "cost_usd": 0.0,
+   "error": null,
+   "grade": "correct",
+   "id": "p2-04",
+   "input_tokens": 2610,
+   "llm_calls": 1,
+   "llm_latency_ms": 18244,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 261,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "d75fc5fe0-p346-b2",
+    "d75fc5fe0-p38-b1",
+    "d75fc5fe0-p38-c4",
+    "d75fc5fe0-p106-b2",
+    "d75fc5fe0-p38-c1",
+    "d75fc5fe0-p68-b2",
+    "d75fc5fe0-p38-c2",
+    "d75fc5fe0-p78-b3"
+   ],
+   "retrieved_pages": [
+    346,
+    38,
+    38,
+    106,
+    38,
+    68,
+    38,
+    78
+   ],
+   "route": "single",
+   "type": "table",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "₹336 crore",
+   "cited_ids": [
+    "d75fc5fe0-p38-c2"
+   ],
+   "cited_pages": [
+    38
+   ],
+   "cited_types": [
+    "chart"
+   ],
+   "computations": [],
+   "cost_usd": 0.0,
+   "error": null,
+   "grade": "correct",
+   "id": "p2-05",
+   "input_tokens": 2574,
+   "llm_calls": 1,
+   "llm_latency_ms": 22141,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 207,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "d75fc5fe0-p38-c2",
+    "d75fc5fe0-p38-c4",
+    "d75fc5fe0-p38-c1",
+    "d75fc5fe0-p38-b1",
+    "d75fc5fe0-p37-b2",
+    "d75fc5fe0-p79-b1",
+    "d75fc5fe0-p78-t1",
+    "d75fc5fe0-p73-t2"
+   ],
+   "retrieved_pages": [
+    38,
+    38,
+    38,
+    38,
+    37,
+    79,
+    78,
+    73
+   ],
+   "route": "single",
+   "type": "chart",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "₹318 crore",
+   "cited_ids": [
+    "d75fc5fe0-p224-b4"
+   ],
+   "cited_pages": [
+    224
+   ],
+   "cited_types": [
+    "text"
+   ],
+   "computations": [],
+   "cost_usd": 0.0,
+   "error": null,
+   "grade": "wrong",
+   "id": "p2-06",
+   "input_tokens": 2759,
+   "llm_calls": 1,
+   "llm_latency_ms": 19062,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 285,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "d75fc5fe0-p38-c3",
+    "d75fc5fe0-p225-b2",
+    "d75fc5fe0-p222-b2",
+    "d75fc5fe0-p225-b1",
+    "d75fc5fe0-p225-t4",
+    "d75fc5fe0-p79-b3",
+    "d75fc5fe0-p339-t4",
+    "d75fc5fe0-p224-b4"
+   ],
+   "retrieved_pages": [
+    38,
+    225,
+    222,
+    225,
+    225,
+    79,
+    339,
+    224
+   ],
+   "route": "single",
+   "type": "table",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "The average tenure of the independent directors as on March 31, 2026 was 5.1 years.",
+   "cited_ids": [
+    "d75fc5fe0-p93-c1",
+    "d75fc5fe0-p93-b1"
+   ],
+   "cited_pages": [
+    93,
+    93
+   ],
+   "cited_types": [
+    "chart",
+    "text"
+   ],
+   "computations": [],
+   "cost_usd": 0.00117,
+   "error": null,
+   "grade": "correct",
+   "id": "p2-07",
+   "input_tokens": 3041,
+   "llm_calls": 1,
+   "llm_latency_ms": 1297,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 235,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "d75fc5fe0-p93-c1",
+    "d75fc5fe0-p93-c2",
+    "d75fc5fe0-p14-b1",
+    "d75fc5fe0-p58-b4",
+    "d75fc5fe0-p98-b2",
+    "d75fc5fe0-p42-b4",
+    "d75fc5fe0-p116-b1",
+    "d75fc5fe0-p93-b1"
+   ],
+   "retrieved_pages": [
+    93,
+    93,
+    14,
+    58,
+    98,
+    42,
+    116,
+    93
+   ],
+   "route": "agent",
+   "type": "chart",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "One share held prior to 1986 would have become 4,096 shares after the 2015 bonus issue.",
+   "cited_ids": [
+    "d75fc5fe0-p120-c2",
+    "d75fc5fe0-p120-c1"
+   ],
+   "cited_pages": [
+    120,
+    120
+   ],
+   "cited_types": [
+    "chart",
+    "chart"
+   ],
+   "computations": [],
+   "cost_usd": 0.001109,
+   "error": null,
+   "grade": "correct",
+   "id": "p2-08",
+   "input_tokens": 2551,
+   "llm_calls": 1,
+   "llm_latency_ms": 2699,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 376,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "d75fc5fe0-p120-c2",
+    "d75fc5fe0-p120-b1",
+    "d75fc5fe0-p120-c1",
+    "d75fc5fe0-p41-b3",
+    "d75fc5fe0-p324-b3",
+    "d75fc5fe0-p121-t2",
+    "d75fc5fe0-p242-b2",
+    "d75fc5fe0-p327-t1"
+   ],
+   "retrieved_pages": [
+    120,
+    120,
+    120,
+    41,
+    324,
+    121,
+    242,
+    327
+   ],
+   "route": "single",
+   "type": "chart",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "21.73 %",
+   "cited_ids": [
+    "d75fc5fe0-p123-c1"
+   ],
+   "cited_pages": [
+    123
+   ],
+   "cited_types": [
+    "chart"
+   ],
+   "computations": [],
+   "cost_usd": 0.001278,
+   "error": null,
+   "grade": "correct",
+   "id": "p2-09",
+   "input_tokens": 3454,
+   "llm_calls": 1,
+   "llm_latency_ms": 2586,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 195,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "d75fc5fe0-p324-b3",
+    "d75fc5fe0-p244-b3",
+    "d75fc5fe0-p228-b1",
+    "d75fc5fe0-p123-c1",
+    "d75fc5fe0-p269-t1",
+    "d75fc5fe0-p124-b1",
+    "d75fc5fe0-p37-b4",
+    "d75fc5fe0-p124-t1"
+   ],
+   "retrieved_pages": [
+    324,
+    244,
+    228,
+    123,
+    269,
+    124,
+    37,
+    124
+   ],
+   "route": "single",
+   "type": "chart",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
+  },
+  {
+   "answer": "63.39 ₹",
+   "cited_ids": [
+    "d75fc5fe0-p27-c1",
+    "d75fc5fe0-p17-t1"
+   ],
+   "cited_pages": [
+    27,
+    17
+   ],
+   "cited_types": [
+    "chart",
+    "table"
+   ],
+   "computations": [],
+   "cost_usd": 0.0,
+   "error": null,
+   "grade": "correct",
+   "id": "p2-10",
+   "input_tokens": 2216,
+   "llm_calls": 1,
+   "llm_latency_ms": 13082,
+   "model": "groq:openai/gpt-oss-120b",
+   "not_found": false,
+   "output_tokens": 285,
+   "pipeline": "agent",
+   "retrieved_ids": [
+    "d75fc5fe0-p17-b1",
+    "d75fc5fe0-p289-b1",
+    "d75fc5fe0-p27-c1",
+    "d75fc5fe0-p17-t1",
+    "d75fc5fe0-p37-b4",
+    "d75fc5fe0-p345-t1",
+    "d75fc5fe0-p79-b4",
+    "d75fc5fe0-p345-t2"
+   ],
+   "retrieved_pages": [
+    17,
+    289,
+    27,
+    17,
+    37,
+    345,
+    79,
+    345
+   ],
+   "route": "single",
+   "type": "table",
+   "unsupported": [],
+   "verifier_retry": false,
+   "warnings": []
   }
- ]
+ ],
+ "verifier_ablation": {
+  "A": {
+   "correct_off": 50,
+   "correct_on": 50,
+   "faithful_off": 79,
+   "faithful_on": 79,
+   "fixed": 0,
+   "flagged": 1,
+   "n": 80,
+   "not_run": 0,
+   "still_flagged": 1
+  },
+  "B": {
+   "correct_off": 57,
+   "correct_on": 57,
+   "faithful_off": 80,
+   "faithful_on": 80,
+   "fixed": 0,
+   "flagged": 0,
+   "n": 80,
+   "not_run": 0,
+   "still_flagged": 0
+  }
+ }
 }
