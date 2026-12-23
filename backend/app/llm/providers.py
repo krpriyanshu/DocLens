@@ -68,6 +68,10 @@ def http_error(
     if status == 429 and "request too large" in text.lower():
         # Bigger than the per-minute allowance itself: waiting cannot help, and it is not a quota.
         return ProviderError(f"{provider} request too large: {text[:300]}", 413, False)
+    if status == 400 and "json_validate_failed" in text:
+        # Groq's JSON mode now and then rejects gpt-oss's own (empty) reply; the same request
+        # usually works when sent again. Nothing is repaired: the reply is discarded.
+        return ProviderError(f"{provider} {status}: {text[:300]}", status, True)
     retry_after, daily = rate_limit_info(text, retry_after_header) if status == 429 else (None, False)
     return ProviderError(f"{provider} {status}: {text[:300]}", status, _retryable(status), retry_after, daily)
 

@@ -61,6 +61,14 @@ def test_long_rate_limit_tries_next_model_and_reports_rate_limited(isolated) -> 
         raise AssertionError("expected QuotaExhaustedError")
 
 
+def test_rejected_json_reply_is_requested_again(isolated) -> None:
+    rejected = http_error("groq", 400, '{"error":{"code":"json_validate_failed","failed_generation":""}}')
+    assert rejected.retryable and not http_error("groq", 400, "bad request").retryable
+    provider = FakeProvider([rejected, ok_json({"a": 1})])
+    client = LLMClient(isolated, providers={"fake": provider}, sleep=lambda s: None)
+    assert client.answer("sys", "q").json() == {"a": 1} and len(provider.calls) == 2
+
+
 def test_live_calls_are_spaced_but_cache_hits_are_not(isolated) -> None:
     sleeps: list[float] = []
     provider = FakeProvider(default=ok_json({"a": 1}))

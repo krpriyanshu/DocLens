@@ -95,12 +95,12 @@ class _Run:
         try:
             step = AgentStep.model_validate_json(response.text)
             detail["plan"] = step.plan
-            if step.final is not None and not step.tools:
+            if step.final is not None and not step.actions:
                 final = step.final
-            elif step.tools and step.final is None:
+            elif step.actions and step.final is None:
                 pending = step
             else:
-                notes = notes + ["Your reply must hold either tool calls or a final answer, not both."]
+                notes = notes + ["Your reply must hold either actions or a final answer, not both."]
         except ValidationError as exc:
             # Valid JSON in the wrong shape is reported back, never repaired; it costs a step.
             where = ".".join(str(p) for p in exc.errors()[0]["loc"])
@@ -111,9 +111,9 @@ class _Run:
 
     def tools(self, state: AgentState) -> AgentState:
         notes = list(state["notes"])
-        for call in state["pending"].tools:  # type: ignore[union-attr]
-            text = call.model_dump_json(exclude={"tool"})
-            notes.append(self._tool(call.tool, text, lambda c=call: self.box.run(c)))
+        for call in state["pending"].actions:  # type: ignore[union-attr]
+            text = call.model_dump_json(exclude={"action"})
+            notes.append(self._tool(call.action, text, lambda c=call: self.box.run(c)))
         return {"notes": notes, "pending": None}
 
     def verify(self, state: AgentState) -> AgentState:

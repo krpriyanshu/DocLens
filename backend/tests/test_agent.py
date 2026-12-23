@@ -18,13 +18,13 @@ QUESTION = "How much did Retail revenue change from FY2025 to FY2026?"
 
 
 def tools(*calls: dict) -> dict:
-    return {"plan": "p", "tools": list(calls), "final": None}
+    return {"plan": "p", "actions": list(calls), "final": None}
 
 
 def final(answer: str, citations: list[int], not_found: bool = False) -> dict:
     return {
         "plan": "",
-        "tools": [],
+        "actions": [],
         "final": {"answer": answer, "citations": citations, "not_found": not_found},
     }
 
@@ -50,7 +50,7 @@ def table_number(settings, doc_id: str) -> int:
 
 
 def growth(t: int) -> dict:
-    return {"tool": "compute", "expr": "b - a",
+    return {"action": "compute", "expr": "b - a",
             "inputs": {"b": {"value": "95", "evidence": t}, "a": {"value": "80", "evidence": t}}}  # fmt: skip
 
 
@@ -58,7 +58,7 @@ def test_compute_then_answer(isolated, doc_id) -> None:
     t = table_number(isolated, doc_id)
     out, provider = ask(
         isolated, doc_id,
-        [tools(growth(t)), tools({"tool": "compute", "expr": "c1 / a * 100", "inputs": {"a": {"value": "80", "evidence": t}}}),
+        [tools(growth(t)), tools({"action": "compute", "expr": "c1 / a * 100", "inputs": {"a": {"value": "80", "evidence": t}}}),
          final("Retail rose by 15, or 18.8%, from 80 to 95.", [])],
     )  # fmt: skip
     assert out.verified and out.warnings == []
@@ -99,9 +99,9 @@ def test_retry_may_compute_what_the_model_skipped(isolated, doc_id) -> None:
 def test_search_adds_evidence_and_bad_calls_are_explained(isolated, doc_id) -> None:
     out, provider = ask(
         isolated, doc_id,
-        [tools({"tool": "compute", "expr": "a * 2", "inputs": {"a": {"value": "777", "evidence": 1}}}),
-         tools({"tool": "teleport"}),
-         tools({"tool": "search_document", "query": "employee headcount"}, {"tool": "get_evidence", "evidence": [1]}),
+        [tools({"action": "compute", "expr": "a * 2", "inputs": {"a": {"value": "777", "evidence": 1}}}),
+         tools({"action": "teleport"}),
+         tools({"action": "search_document", "query": "employee headcount"}, {"action": "get_evidence", "evidence": [1]}),
          final("", [], not_found=True)],
     )  # fmt: skip
     assert "777 does not appear in evidence [1]" in provider.calls[1]["prompt"]
@@ -111,7 +111,7 @@ def test_search_adds_evidence_and_bad_calls_are_explained(isolated, doc_id) -> N
 
 
 def test_step_limit(isolated, doc_id) -> None:
-    script = [tools({"tool": "search_document", "query": f"query {i}"}) for i in range(10)]
+    script = [tools({"action": "search_document", "query": f"query {i}"}) for i in range(10)]
     out, provider = ask(isolated, doc_id, script)
     assert len(provider.calls) == isolated.agent_max_steps == 6
     assert "last reply" in provider.calls[5]["prompt"] and "last reply" not in provider.calls[4]["prompt"]
