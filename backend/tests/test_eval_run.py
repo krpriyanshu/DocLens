@@ -44,7 +44,7 @@ def test_second_offline_run_is_free_and_identical(isolated, text_pdf: Path, tmp_
                 llm,
                 QUESTIONS,
                 {"fixture": doc_id},
-                ["A", "B"],
+                ["A", "B", "agent"],
                 offline,
                 100,
                 [],
@@ -65,6 +65,8 @@ def test_second_offline_run_is_free_and_identical(isolated, text_pdf: Path, tmp_
     b = results["pipelines"]["B"]
     assert b["unanswerable"]["not_found_accuracy"]["k"] == 0  # the fake answered it: counted as a miss
     assert b["text"]["ungraded"] == 1  # text answers wait for a hand grade
+    assert results["verifier_ablation"]["B"]["flagged"] == 0
+    assert results["pipelines"]["agent"]["text"]["questions"] == 1
     assert set(results["retrieval_ablation"]) == {"vector", "bm25", "hybrid"}
 
 

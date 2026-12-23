@@ -59,3 +59,15 @@ def test_long_rate_limit_tries_next_model_and_reports_rate_limited(isolated) -> 
         assert "rate-limited" in str(exc)
     else:
         raise AssertionError("expected QuotaExhaustedError")
+
+
+def test_live_calls_are_spaced_but_cache_hits_are_not(isolated) -> None:
+    sleeps: list[float] = []
+    provider = FakeProvider(default=ok_json({"a": 1}))
+    client = LLMClient(isolated, providers={"fake": provider}, sleep=sleeps.append, min_interval_s=30)
+    client.answer("sys", "one")
+    assert sleeps == []  # nothing to wait for yet
+    client.answer("sys", "one")  # cached
+    assert sleeps == []
+    client.answer("sys", "two")
+    assert len(sleeps) == 1 and 29 < sleeps[0] <= 30

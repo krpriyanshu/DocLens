@@ -81,6 +81,7 @@ class LLMClient:
         counter: QuotaCounter | None = None,
         cache: DiskCache | None = None,
         sleep: Callable[[float], None] = time.sleep,
+        min_interval_s: float = 0.0,
     ) -> None:
         self.settings = settings
         self.providers: dict[str, Provider] = providers or {
@@ -93,6 +94,8 @@ class LLMClient:
         self.cache = cache or DiskCache(settings.cache_dir)
         self.pricing = load_pricing(settings.pricing_path)
         self._sleep = sleep
+        self._min_interval_s = min_interval_s  # pause between live calls (benchmark runs)
+        self._last_live: float | None = None
         self.api_calls = 0  # live provider requests made by this client (cache hits excluded)
 
     # ---- public API ----
@@ -145,6 +148,7 @@ class LLMClient:
             if self.counter.used(ref.key) >= limit:
                 failures.append((f"{ref.key}: daily limit {limit} reached", "quota"))
                 continue
+            self._pace()  # before the clock starts, so latency never includes the pause
             started = time.perf_counter()
             try:
                 raw = self._call_with_retries(provider, ref, limit, system, prompt, images, config)
@@ -158,6 +162,8 @@ class LLMClient:
                 failures.append((f"{ref.key}: {exc}", reason))
                 log.warning("llm %s failed, trying next model: %s", ref.key, exc)
                 continue
+            finally:
+                self._last_live = time.monotonic()
             latency_ms = int((time.perf_counter() - started) * 1000)
             response = self._finish(ref, raw, latency_ms, json_mode)
             self.cache.put(keys[ref], {k: v for k, v in asdict(response).items() if k != "cached"})
@@ -180,6 +186,12 @@ class LLMClient:
         raise ProviderFailedError("Every configured model failed: " + "; ".join(m for m, _ in failures))
 
     # ---- internals ----
+    def _pace(self) -> None:
+        if self._last_live is not None:
+            wait = self._min_interval_s - (time.monotonic() - self._last_live)
+            if wait > 0:
+                self._sleep(wait)
+
     def _call_with_retries(
         self,
         provider: Provider,

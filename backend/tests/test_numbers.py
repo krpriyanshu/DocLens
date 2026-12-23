@@ -27,3 +27,14 @@ def test_unsupported_numbers() -> None:
     assert unsupported_numbers("Retail was 14.2% [1].", evidence) == ["14.2"]
     assert unsupported_numbers("The increase was 0.6 points.", evidence, computed=[0.6]) == []
     assert same_value(-546, 546)
+
+
+def test_financial_year_spans_are_labels_not_numbers() -> None:
+    assert values("₹40 in FY 2025-26, ₹39 in 2024‑25 and 5 in 2023/24") == [40, 39, 5]
+    assert values("a range of 2,025-26") == [2025, 26]  # not a year
+
+
+def test_only_computed_results_may_be_rounded() -> None:
+    assert unsupported_numbers("up 16.5%", [], computed=[16.479]) == []
+    assert unsupported_numbers("up 16.4%", [], computed=[16.479]) == ["16.4"]
+    assert unsupported_numbers("up 16.5%", ["16.479"]) == ["16.5"]

@@ -76,6 +76,12 @@ class Settings(BaseSettings):
     final_k: int = 8
     rrf_k: int = 60
 
+    # Agent
+    agent_max_steps: int = 6  # LLM calls per question, plus two if the verifier asks for a retry
+    agent_search_k: int = 4  # new blocks added per extra search
+    # Evidence shown per call: Groq free allows 8K tokens/minute, so a prompt must stay well under it.
+    agent_evidence_chars: int = 14000
+
     # Ingestion
     max_upload_mb: int = 40
     max_pages: int = 300

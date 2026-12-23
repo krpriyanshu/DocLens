@@ -5,6 +5,7 @@ from __future__ import annotations
 from fastapi import APIRouter, Depends, HTTPException
 from sqlmodel import Session
 
+from app.agent.graph import run_agent
 from app.answer.pipelines import PipelineNotAvailable, run_single_shot
 from app.answer.schema import QueryRequest, QueryResponse
 from app.config import Settings, get_settings
@@ -35,6 +36,8 @@ def query(
     if doc.status != DocStatus.READY:
         raise HTTPException(409, f"The document is not ready yet (status: {doc.status}).")
     try:
+        if req.pipeline == "agent":
+            return run_agent(session, settings, llm, doc.id, req.question)
         return run_single_shot(session, settings, llm, doc.id, req.question, req.pipeline)
     except PipelineNotAvailable as exc:
         raise HTTPException(400, str(exc)) from exc

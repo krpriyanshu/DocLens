@@ -92,6 +92,7 @@ def _markdown(results: dict) -> str:
     lines += ["", "## Retrieval ablation (recall@5, all block types)", "", "| Mode | recall@5 |", "|---|---|"]
     for mode, rate in results["retrieval_ablation"].items():
         lines.append(f"| {mode} | {_pct(rate)} |")
+    lines += _agent_and_verifier(results)
     lines += [
         "",
         "## Error causes (wrong or partly correct answers)",
@@ -112,9 +113,44 @@ def _markdown(results: dict) -> str:
     return "\n".join(lines)
 
 
+def _agent_and_verifier(results: dict) -> list[str]:
+    lines = [
+        "", "## Single-shot vs agent on the multi-hop questions", "",
+        "A and B are told not to calculate (the LLM never does arithmetic); the agent calculates with `compute`.", "",
+        "| Pipeline | Correct | LLM calls per question | Latency p50 | Tokens per question | List price, total |",
+        "|---|---|---|---|---|---|",
+    ]  # fmt: skip
+    for p, m in results["multi_hop"].items():
+        lo, hi = wilson(m["correct"], m["n"])[1:]
+        lines.append(
+            f"| {p} | {m['correct']}/{m['n']} ({lo * 100:.0f}–{hi * 100:.0f}) | {m['llm_calls_mean']} "
+            f"| {m['latency_p50_ms']:.0f} ms | {m['tokens_mean']} | ${m['cost_usd']:.4f} |"
+        )
+    lines += [
+        "", "## Verifier off vs on (one retry for flagged answers)", "",
+        "| Pipeline | Flagged | Fixed by the retry | Still flagged | Faithful off → on | Correct off → on | Not run |",
+        "|---|---|---|---|---|---|---|",
+    ]  # fmt: skip
+    for p, v in results["verifier_ablation"].items():
+        lines.append(
+            f"| {p} | {v['flagged']}/{v['n']} | {v['fixed']} | {v['still_flagged']} "
+            f"| {v['faithful_off']} → {v['faithful_on']} | {v['correct_off']} → {v['correct_on']} | {v['not_run']} |"
+        )
+    agent = [r for r in results["rows"] if r["pipeline"] == "agent" and not r.get("error")]
+    if agent:
+        routed = sum(r["route"] == "agent" for r in agent)
+        retried = sum(r["verifier_retry"] for r in agent)
+        lines += [
+            "",
+            f"Agent pipeline: the router sent {routed} of {len(agent)} questions to the agent and the rest to "
+            f"pipeline B; the verifier asked the agent for a retry on {retried}.",
+        ]
+    return lines
+
+
 def write_outputs(
     results_dir: Path, md_path: Path, questions: list[dict], rows: list[dict], grades_list: list[dict],
-    ablation: dict[str, dict[str, int]], config: dict,
+    ablation: dict[str, dict[str, int]], config: dict, extra: dict[str, dict],
 ) -> list[Path]:  # fmt: skip
     grades = grades_index(grades_list)
     pipelines = sorted({r["pipeline"] for r in rows})
@@ -132,6 +168,7 @@ def write_outputs(
             }
             for m, v in ablation.items()
         },  # fmt: skip
+        **extra,
         "errors": error_table(questions, rows, grades),
         "rows": sorted(
             [r | {"grade": grade(next(q for q in questions if q["id"] == r["id"]), r, grades)} for r in rows],

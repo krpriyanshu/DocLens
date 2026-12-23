@@ -39,6 +39,7 @@ class Citation(BaseModel):
 class Computation(BaseModel):
     expr: str
     result: float
+    evidence: list[int] = Field(default_factory=list)  # citation numbers of its inputs
 
 
 class TraceStep(BaseModel):

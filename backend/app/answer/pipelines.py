@@ -5,38 +5,45 @@ from __future__ import annotations
 import time
 
 from pydantic import ValidationError
-from sqlmodel import Session, select
+from sqlmodel import Session
 
-from app.answer.schema import Citation, LLMAnswer, QueryResponse, TraceStep, Usage
+from app.answer.evidence import build_citations, load_blocks, log_query
+from app.answer.schema import LLMAnswer, QueryResponse, TraceStep, Usage
 from app.config import Settings
-from app.db import EvidenceBlock, Page, QueryLog
-from app.llm.client import LLMClient, MalformedResponseError
+from app.llm.client import LLMClient, LLMError, LLMResponse, MalformedResponseError
 from app.llm.prompts import ANSWER_SYSTEM, EvidenceItem, build_answer_prompt
 from app.retrieval.hybrid import retrieve
+from app.verify.verifier import retry_note, verify_answer
 
 NOT_FOUND_TEXT = "Not found in this document."
 PIPELINE_TYPES: dict[str, list[str]] = {
     "A": ["text"],
     "B": ["text", "table", "chart"],
 }
-SNIPPET_CHARS = 280
 
 
 class PipelineNotAvailable(ValueError):
     pass
 
 
-def _load_blocks(session: Session, ids: list[str]) -> list[EvidenceBlock]:
-    if not ids:
-        return []
-    rows = session.exec(select(EvidenceBlock).where(EvidenceBlock.id.in_(ids))).all()  # type: ignore[attr-defined]
-    by_id = {r.id: r for r in rows}
-    return [by_id[i] for i in ids if i in by_id]
+def total_usage(responses: list[LLMResponse], started: float) -> Usage:
+    """Sum over the calls made for one question."""
+    last = responses[-1]
+    return Usage(
+        latency_ms=int((time.perf_counter() - started) * 1000),
+        input_tokens=sum(r.input_tokens for r in responses),
+        output_tokens=sum(r.output_tokens for r in responses),
+        cost_usd=round(sum(r.cost_usd for r in responses), 6),
+        model=f"{last.provider}:{last.model}",
+        cached=all(r.cached for r in responses),
+    )
 
 
-def _page_sizes(session: Session, document_id: str) -> dict[int, list[float]]:
-    rows = session.exec(select(Page).where(Page.document_id == document_id)).all()
-    return {p.page_no: [p.width_pt, p.height_pt] for p in rows}
+def _parse(response: LLMResponse) -> LLMAnswer:
+    try:
+        return LLMAnswer.model_validate_json(response.text)
+    except ValidationError as exc:
+        raise MalformedResponseError("The model's JSON did not match the answer schema.") from exc
 
 
 def run_single_shot(
@@ -48,8 +55,14 @@ def run_single_shot(
     pipeline: str,
     offline: bool = False,
     log: bool = True,
+    retry: bool = True,
+    strict_retry: bool = False,
 ) -> QueryResponse:
-    """Answer in one LLM call. `offline` allows cache hits only; `log` writes a QueryLog row."""
+    """Retrieve, answer, verify; one retry when the checks fail, then warnings.
+
+    `offline` allows cache hits only; `log` writes a QueryLog row. A retry that cannot run
+    (e.g. no quota) keeps the first answer and its warnings, unless `strict_retry` is set.
+    """
     if pipeline not in PIPELINE_TYPES:
         raise PipelineNotAvailable(f"Pipeline {pipeline} is not built yet.")
     started = time.perf_counter()
@@ -57,7 +70,7 @@ def run_single_shot(
 
     t0 = time.perf_counter()
     result = retrieve(session, settings, document_id, question, PIPELINE_TYPES[pipeline])
-    blocks = _load_blocks(session, result.ids)
+    blocks = dict(enumerate(load_blocks(session, result.ids), start=1))
     trace.append(
         TraceStep(
             step="retrieve",
@@ -66,79 +79,41 @@ def run_single_shot(
             detail={"ids": result.ids, "vector": result.vector_ids[:8], "bm25": result.bm25_ids[:8]},
         )
     )
-
-    evidence = [EvidenceItem(i + 1, b.page_no, b.type, b.text) for i, b in enumerate(blocks)]
-    response = llm.answer(ANSWER_SYSTEM, build_answer_prompt(question, evidence), offline=offline)
-    trace.append(
-        TraceStep(
-            step="answer", ms=response.latency_ms, detail={"model": response.model, "cached": response.cached}
-        )
+    texts = {n: b.text for n, b in blocks.items()}
+    prompt = build_answer_prompt(
+        question, [EvidenceItem(n, b.page_no, b.type, b.text) for n, b in blocks.items()]
     )
-    try:
-        parsed = LLMAnswer.model_validate_json(response.text)
-    except ValidationError as exc:
-        raise MalformedResponseError("The model's JSON did not match the answer schema.") from exc
+    responses: list[LLMResponse] = []
 
-    warnings: list[str] = []
-    sizes = _page_sizes(session, document_id)
-    citations: list[Citation] = []
-    seen: set[int] = set()
-    if not parsed.not_found:
-        for n in parsed.citations:
-            if n in seen:
-                continue
-            seen.add(n)
-            if not 1 <= n <= len(blocks):
-                warnings.append(f"The answer cites evidence [{n}], which does not exist.")
-                continue
-            block = blocks[n - 1]
-            citations.append(
-                Citation(
-                    n=n,
-                    evidence_id=block.id,
-                    page=block.page_no,
-                    type=block.type,
-                    bboxes=block.bboxes,
-                    page_size=sizes.get(block.page_no, [0.0, 0.0]),
-                    snippet=block.text[:SNIPPET_CHARS],
-                )
-            )
-        if not citations:
-            warnings.append("The answer has no valid citations.")
+    def ask(text: str) -> tuple[LLMAnswer, list[str]]:
+        response = llm.answer(ANSWER_SYSTEM, text, offline=offline)
+        parsed = _parse(response)
+        problems = verify_answer(parsed.answer, parsed.not_found, parsed.citations, texts)
+        responses.append(response)
+        detail = {"model": response.model, "cached": response.cached, "problems": problems}
+        trace.append(TraceStep(step="answer", ms=response.latency_ms, detail=detail))
+        return parsed, problems
 
-    answer_text = NOT_FOUND_TEXT if parsed.not_found else parsed.answer
-    latency_ms = int((time.perf_counter() - started) * 1000)
+    parsed, problems = ask(prompt)
+    if problems and retry:
+        try:
+            parsed, problems = ask(prompt + retry_note(problems))
+        except LLMError:
+            if strict_retry:
+                raise
+
+    if parsed.not_found:
+        problems = []  # the fixed text below replaces whatever the model wrote
     out = QueryResponse(
-        answer=answer_text,
+        answer=NOT_FOUND_TEXT if parsed.not_found else parsed.answer,
         not_found=parsed.not_found,
-        citations=citations,
-        verified=not warnings,
-        warnings=warnings,
+        citations=[] if parsed.not_found else build_citations(session, document_id, parsed.citations, blocks),
+        verified=not problems,
+        warnings=problems,
         trace=trace,
-        usage=Usage(
-            latency_ms=latency_ms,
-            input_tokens=response.input_tokens,
-            output_tokens=response.output_tokens,
-            cost_usd=response.cost_usd,
-            model=f"{response.provider}:{response.model}",
-            cached=response.cached,
-        ),
+        usage=total_usage(responses, started),
         retrieved_ids=result.ids,
     )
-    if not log:
-        return out
-    session.add(
-        QueryLog(
-            document_id=document_id,
-            question=question,
-            pipeline=pipeline,
-            answer_json=out.model_dump(),
-            latency_ms=latency_ms,
-            input_tokens=response.input_tokens,
-            output_tokens=response.output_tokens,
-            cost_usd=response.cost_usd,
-            verified=out.verified,
-        )
-    )
-    session.commit()
+    if log:
+        log_query(session, document_id, question, pipeline, out)
     return out

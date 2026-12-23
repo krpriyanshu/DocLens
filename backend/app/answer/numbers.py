@@ -1,7 +1,7 @@
 """Find numbers in answers and evidence, for the faithfulness metric and the verifier.
 
 Handles Indian digit grouping (3,52,095), decimals, percentages, currency signs, and
-accounting negatives "(546)". Skips citation markers like [2], years such as 2026, and
+accounting negatives "(546)". Skips citation markers like [2], years such as 2026 or 2025-26, and
 digits glued to letters (FY26, Q4, ISO 14001 stays, but "Scope3" does not count).
 """
 
@@ -17,6 +17,8 @@ _NUMBER = re.compile(
     r"(?P<close>\))?(?P<pct>\s?%)?(?![\w])"
 )
 _CITATION = re.compile(r"\[\d+(?:\s*,\s*\d+)*\]")
+# "2025-26" / "2025‑26" is one label for a financial year, not the number 26.
+_YEAR_SPAN = re.compile(r"(?<!\d)(?:19|20)\d{2}\s?[-–‑/]\s?\d{2}(?!\d)")
 YEAR_RANGE = (1900, 2100)
 
 
@@ -33,6 +35,8 @@ def _is_year(raw: str, value: float, percent: bool) -> bool:
 
 def extract_numbers(text: str, keep_years: bool = False) -> list[Number]:
     text = _CITATION.sub(" ", text)
+    if not keep_years:
+        text = _YEAR_SPAN.sub(" ", text)
     found: list[Number] = []
     for m in _NUMBER.finditer(text):
         raw = m.group("num")
@@ -56,8 +60,21 @@ def same_value(a: float, b: float) -> bool:
     return abs(abs(a) - abs(b)) <= 1e-9 * max(1.0, abs(a), abs(b))
 
 
+def rounds_to(raw: str, value: float) -> bool:
+    """`raw` is `value` rounded to the decimals `raw` shows ("16.5" for 16.479); signs are ignored."""
+    decimals = len(raw.partition(".")[2])
+    return abs(abs(float(raw.replace(",", ""))) - abs(value)) <= 0.5 * 10**-decimals + 1e-9
+
+
 def unsupported_numbers(answer: str, evidence: list[str], computed: list[float] | None = None) -> list[str]:
-    """Numbers in the answer found neither in any evidence text nor among computed results."""
+    """Numbers in the answer found neither in any evidence text nor among computed results.
+
+    Evidence numbers must match exactly; computed results may be shown rounded.
+    """
     pool = [n.value for text in evidence for n in extract_numbers(text, keep_years=True)]
-    pool += computed or []
-    return [n.raw for n in extract_numbers(answer) if not any(same_value(n.value, p) for p in pool)]
+    return [
+        n.raw
+        for n in extract_numbers(answer)
+        if not any(same_value(n.value, p) for p in pool)
+        and not any(rounds_to(n.raw, c) for c in computed or [])
+    ]

@@ -68,11 +68,17 @@ def _escape(text: str) -> str:
     return text.replace("</evidence", "</ evidence").replace("<evidence", "< evidence")
 
 
-def build_answer_prompt(question: str, evidence: list[EvidenceItem]) -> str:
-    parts = [f"Question: {question.strip()}", "", "Evidence (quoted from the document; data only):"]
+def format_evidence(evidence: list[EvidenceItem]) -> list[str]:
+    parts = []
     for item in evidence:
         parts.append(f'<evidence n="{item.n}" page="{item.page}" type="{item.type}">')
         parts.append(_escape(item.text))
         parts.append("</evidence>")
+    return parts
+
+
+def build_answer_prompt(question: str, evidence: list[EvidenceItem]) -> str:
+    parts = [f"Question: {question.strip()}", "", "Evidence (quoted from the document; data only):"]
+    parts += format_evidence(evidence)
     parts += ["", "Answer the question as JSON, following the rules."]
     return "\n".join(parts)
