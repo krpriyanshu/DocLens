@@ -3,6 +3,7 @@
 import pytest
 
 from eval.metrics import answer_sha, auto_cause, grade, numeric_correct, percentile, summarize, wilson
+from eval.report import grades_index
 
 
 def row(id_: str, answer: str, **kw) -> dict:
@@ -83,6 +84,16 @@ def test_summarize_counts() -> None:
     assert (s["faithfulness"]["k"], s["faithfulness"]["n"]) == (2, 3)
     assert (s["not_found_accuracy"]["k"], s["not_found_accuracy"]["n"]) == (0, 1)
     assert s["latency_ms"] == {"p50": 1000.0, "p95": 1000.0} and s["tokens_per_query"] == 120.0
+
+
+def test_agent_inherits_the_grade_of_an_identical_b_answer() -> None:
+    sha = answer_sha("same text")
+    b = {"id": "q2", "pipeline": "B", "answer_sha": sha, "grade": "partly", "cause": "other"}
+    own = b | {"pipeline": "agent", "grade": "correct"}
+    assert grade(Q_TEXT, row("q2", "same text", pipeline="agent"), grades_index([b])) == "partly"
+    assert grade(Q_TEXT, row("q2", "other text", pipeline="agent"), grades_index([b])) == "ungraded"
+    assert grade(Q_TEXT, row("q2", "same text", pipeline="A"), grades_index([b])) == "ungraded"
+    assert grade(Q_TEXT, row("q2", "same text", pipeline="agent"), grades_index([own, b])) == "correct"
 
 
 def test_small_whole_numbers_written_as_words() -> None:

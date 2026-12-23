@@ -16,7 +16,10 @@ CAUSES = [
 
 
 def grades_index(grades: list[dict]) -> dict[tuple[str, str, str], dict]:
-    return {(g["id"], g["pipeline"], g["answer_sha"]): g for g in grades}
+    """Hand grades by question, pipeline and answer. The agent inherits B's grade for an identical answer."""
+    index = {(g["id"], g["pipeline"], g["answer_sha"]): g for g in grades}
+    inherited = {(i, "agent", sha): g for (i, p, sha), g in index.items() if p == "B"}
+    return inherited | index
 
 
 def error_table(questions: list[dict], rows: list[dict], grades: dict) -> dict[str, dict[str, int]]:

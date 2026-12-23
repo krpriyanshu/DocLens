@@ -31,7 +31,10 @@ def main() -> None:
     rows = json.loads((RESULTS_DIR / "results.json").read_text(encoding="utf-8"))["rows"]
     grades = grades_index(load_jsonl(GRADES))
     todo = []
+    from_b = {(r["id"], r["answer"]) for r in rows if r["pipeline"] == "B" and not r.get("error")}
     for r in rows:
+        if r["pipeline"] == "agent" and (r["id"], r.get("answer")) in from_b:
+            continue  # the same answer is asked about once, as pipeline B
         q = questions.get(r["id"])
         if q is None or r.get("error"):
             continue

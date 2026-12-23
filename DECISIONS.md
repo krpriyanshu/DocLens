@@ -176,8 +176,10 @@ Choices made where the spec was ambiguous or silent. Newest at the bottom.
 - **Fair comparison**: A and B are told not to calculate, so on multi-hop questions the agent is compared
   with a baseline that must refuse most of them. RESULTS.md says so.
 - **A and B in the benchmark stay without the verifier's retry**; "verifier off vs on" measures it separately.
+- **One grade per distinct answer**: on simple questions the agent returns pipeline B's answer, so a hand
+  grade given to B also counts for the agent when the answer text is identical.
 - **Phase 4 result**: on the 10 multi-hop questions the agent got 7 right, pipeline B 2, pipeline A 3. The
   agent won 5 questions B lost and lost none it won, which is still weak evidence with 10 questions
   (exact McNemar p = 0.06). Its 3 misses are confident wrong answers that the verifier passed, because
-  each used a real figure for the wrong thing: a tax charge read as profit (hul-m1), unrelated figures
-  read as turnover (hul-m2) and the standalone margin (inf-m1). B mostly said "not found" instead.
+  each used a real figure for the wrong thing: a tax charge read as profit (hul-m1), turnover
+  figures of the wrong years from scrambled chart labels (hul-m2) and the standalone margin (inf-m1). B mostly said "not found" instead.
