@@ -4,7 +4,7 @@ const OPTIONS: { value: Pipeline; label: string; hint: string; enabled: boolean 
   { value: "A", label: "A", hint: "Pipeline A: searches text blocks only", enabled: true },
   { value: "B", label: "B", hint: "Pipeline B: searches text, tables and chart descriptions", enabled: true },
   { value: "C", label: "C", hint: "Pipeline C: page images (stretch goal)", enabled: false },
-  { value: "agent", label: "Agent", hint: "Multi-step agent (Phase 4)", enabled: false },
+  { value: "agent", label: "Agent", hint: "Agent: searches in steps, calculates with Python and checks every number", enabled: true },
 ];
 
 interface Props {

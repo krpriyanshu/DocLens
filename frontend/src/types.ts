@@ -45,6 +45,8 @@ export interface Citation {
 export interface Computation {
   expr: string;
   result: number;
+  /** Citation numbers its inputs came from. */
+  evidence: number[];
 }
 
 export interface TraceStep {

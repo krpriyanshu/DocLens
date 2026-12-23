@@ -1,4 +1,5 @@
 import type { Citation, QueryResponse } from "../types";
+import { Calculations, StepList } from "./AgentSteps";
 import CitationChip from "./CitationChip";
 
 interface Props {
@@ -36,6 +37,8 @@ export default function AnswerCard({ response, activeEvidenceId, onCite }: Props
         {renderAnswer(response, activeEvidenceId, onCite)}
       </p>
 
+      {!response.not_found && <Calculations items={response.computations} />}
+
       {response.warnings.length > 0 && (
         <ul className="rounded border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-900">
           {response.warnings.map((w) => (
@@ -66,6 +69,8 @@ export default function AnswerCard({ response, activeEvidenceId, onCite }: Props
         </div>
       )}
 
+      <StepList trace={response.trace} />
+
       <p className="flex flex-wrap gap-x-3 text-[11px] text-slate-400">
         <span>{(usage.latency_ms / 1000).toFixed(1)} s</span>
         <span>
@@ -74,7 +79,7 @@ export default function AnswerCard({ response, activeEvidenceId, onCite }: Props
         <span>{usage.model}</span>
         {usage.cached && <span className="text-emerald-600">cached</span>}
         <span className={response.verified ? "text-emerald-600" : "text-amber-600"}>
-          {response.verified ? "citations checked" : "check warnings"}
+          {response.verified ? "numbers and citations checked" : "check warnings"}
         </span>
       </p>
     </div>

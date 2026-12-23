@@ -144,3 +144,32 @@ Choices made where the spec was ambiguous or silent. Newest at the bottom.
   and broke cache replay; it also missed 5-6 of 3,098 true top matches. Ties break by block id.
 - **Number words in grading**: a whole-number gold value from 0 to 12 also matches its English
   word ("met eight times" for 8). The digits-only rule had marked p1-03 wrong in both pipelines.
+
+## Phase 4
+
+- **Phase 3 reviewed with hand grading open**: the user approved Phase 3 on 2026-12-23 and will grade
+  the text answers and tag causes later (`python -m eval.grade`), before any final numbers are quoted.
+- **Router by rule, not LLM**: wording such as "how much ... change", "ratio", "and why" sends a
+  question to the agent; the rest go to pipeline B. It costs no quota. The rules were written from
+  general wording, but by someone who had seen the benchmark, so its routing accuracy there is optimistic.
+- **First search is automatic** (the question itself, same top 8 as pipeline B), which saves one LLM
+  call per question. Later searches add 4 new blocks each.
+- **Steps**: at most 6 LLM replies per question; a failed check allows 2 more (one tool step and the
+  answer), once. No answer by then returns "Not found" with a warning.
+- **`compute` checks provenance**: every input must appear in the evidence number it names, and a bare
+  number in an expression must be a common constant (100, 12, unit conversions). Bad calls return the
+  reason to the model. Its sources are always added to the answer's citations.
+- **Verifier and rounding**: evidence figures must match exactly; computed results may be shown rounded.
+  It checks that a number exists in the cited evidence, not that it is the right one: a true figure
+  from the wrong row, year or basis, or "rose" for "fell", still passes.
+- **Year spans are labels**: the 26 in "2025-26" is no longer counted as a figure. This removed two
+  false alarms from pipeline A's faithfulness (77 to 79 of 80).
+- **Evidence budget**: the agent sees at most 14,000 characters in full, because Groq's free tier allows
+  8K tokens per minute. Older blocks are shortened and `get_evidence` reopens them.
+- **Actions as JSON text**, not provider-native function calling, so every step goes through the same
+  cached client on any provider. JSON in the wrong shape is reported back to the model and costs a step.
+- **Groq `json_validate_failed`** (an occasional empty reply from gpt-oss in JSON mode) is retried like a
+  5xx. The rejected reply is discarded, not repaired.
+- **Fair comparison**: A and B are told not to calculate, so on multi-hop questions the agent is compared
+  with a baseline that must refuse most of them. RESULTS.md says so.
+- **A and B in the benchmark stay without the verifier's retry**; "verifier off vs on" measures it separately.

@@ -46,7 +46,7 @@ export default function Chat({ turns, ready, activeEvidenceId, onAsk, onCite }: 
           <div key={t.id} className="space-y-2">
             <div className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-sm bg-indigo-600 px-3.5 py-2 text-sm text-white">
               {t.question}
-              <span className="ml-2 text-[10px] text-indigo-200">pipeline {t.pipeline}</span>
+              <span className="ml-2 text-[10px] text-indigo-200">{t.pipeline === "agent" ? "agent" : `pipeline ${t.pipeline}`}</span>
             </div>
             <div className="rounded-2xl rounded-bl-sm border border-slate-200 bg-white px-4 py-3 text-sm shadow-sm">
               {t.state === "pending" && <p className="animate-pulse text-slate-400">Searching the document…</p>}

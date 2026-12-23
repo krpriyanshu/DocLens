@@ -3,9 +3,9 @@
 Multimodal, agentic RAG over long PDF reports. Every answer cites its evidence, and
 clicking a citation highlights the exact block on the PDF page.
 
-> Status: **Phase 3** (evaluation) in progress. Phases 1 (text RAG with highlighted
-> citations) and 2 (tables and chart descriptions) are done; the agent and deployment
-> follow in Phases 4–5.
+> Status: **Phase 4** (agent and verifier) built, benchmark run in progress. Phases 1 (text
+> RAG with highlighted citations), 2 (tables and chart descriptions) and 3 (evaluation) are
+> done, with hand grading of the text answers still open. Deployment follows in Phase 5.
 
 ## How it works
 
@@ -45,6 +45,16 @@ Query
 cd backend; .\.venv\Scripts\python.exe -m pytest -q
 cd frontend; npm run typecheck
 ```
+
+## Agent and verifier
+
+Multi-step questions ("by what percentage did profit grow?") can go to a LangGraph agent
+(`backend/app/agent/`). A rule decides whether a question needs it. The agent searches, then
+calculates through `compute`, a small arithmetic evaluator that only accepts numbers found in
+the evidence they cite. The AI model never does the arithmetic.
+
+Every answer then passes a rule-based verifier (`backend/app/verify/`): each number must appear in
+the cited evidence or be a `compute` result. A failed check gets one retry, then a visible warning.
 
 ## Evaluation
 
