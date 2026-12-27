@@ -15,7 +15,7 @@ from app.config import Settings, get_settings
 from app.db import DocStatus, Document, EvidenceBlock, Visual, VisualStatus, get_session
 from app.ingest.parse import PdfValidationError, check_signature, validate_pdf
 from app.ingest.pipeline import ingest_document
-from app.public import example_questions
+from app.public import ExampleQuestion, example_questions
 
 router = APIRouter(prefix="/api/documents", tags=["documents"])
 READ_CHUNK = 1024 * 1024
@@ -161,12 +161,12 @@ def document_status(document_id: str, session: Session = Depends(get_session)) -
     )
 
 
-@router.get("/{document_id}/examples", response_model=list[str])
+@router.get("/{document_id}/examples", response_model=list[ExampleQuestion])
 def document_examples(
     document_id: str,
     session: Session = Depends(get_session),
     settings: Settings = Depends(get_settings),
-) -> list[str]:
+) -> list[ExampleQuestion]:
     """Example questions with saved answers (demo reports only)."""
     return example_questions(settings, _get(session, document_id).id)
 

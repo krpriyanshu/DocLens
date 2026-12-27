@@ -13,7 +13,7 @@ const LABEL: Record<string, string> = {
 
 function describe(step: TraceStep): string {
   const d = step.detail;
-  if (step.step === "route") return d.to === "agent" ? "multi-step question: use the agent" : "simple question: use pipeline B";
+  if (step.step === "route") return d.to === "agent" ? "multi-step question: use the agent" : "simple question: use Text + charts & tables";
   if (step.step === "agent") return String(d.invalid ?? (d.plan || "final answer"));
   if (step.step === "verify" || step.step === "answer") {
     const problems = (d.problems as string[] | undefined) ?? [];

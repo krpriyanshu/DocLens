@@ -91,7 +91,9 @@ def example_answers(session: Session, settings: Settings, doc_ids: dict[str, str
                 if reply.answer != row["answer"] or (pipeline == "agent" and row["grade"] != "correct"):
                     raise SystemExit(f"{qid} {pipeline}: not the graded benchmark answer, or graded wrong")
             answers = {p: r.model_dump(mode="json") for p, r in replies.items()}
-            out.setdefault(doc_id, []).append({"question": question, "answers": answers})
+            out.setdefault(doc_id, []).append(
+                {"question": question, "kind": questions[qid]["type"], "answers": answers}
+            )
     assert llm.api_calls == 0
     return out
 

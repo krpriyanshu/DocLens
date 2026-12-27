@@ -5,15 +5,15 @@ clicking a citation highlights the exact block on the PDF page.
 
 **Live demo: [doclens-krpriyanshu.vercel.app](https://doclens-krpriyanshu.vercel.app)**
 
-Pick a report, click an example question, then switch between A, B and Agent to compare. The free
-server sleeps when idle, so the first visit can take a minute or two.
+Pick a report and click **Compare all** next to an example question to see how the three pipelines
+answer it. The free server sleeps when idle, so the first visit can take a minute or two.
 
 ## Results
 
 80 hand-checked questions over two annual reports and a prompt-injection test report.
 The same model answers in every pipeline, so only the evidence and the steps differ.
 
-| Correct answers | A: text only | B: + tables and charts | Agent: B + steps and `compute` |
+| Correct answers | A: Text only | B: Text + charts & tables | Agent: B + steps and `compute` |
 |---|---|---|---|
 | Text (15) | 13 | 14 | 14 |
 | Table (20) | 16 | 17 | 17 |

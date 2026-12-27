@@ -57,6 +57,7 @@ def test_example_answers_cite_blocks_in_the_demo(db) -> None:
     assert set(answers) == {r[0] for r in db.execute("select id from document")}
     for examples in answers.values():
         for example in examples:
+            assert example["kind"] in {"text", "table", "chart", "multi_hop", "unanswerable", "injection"}
             assert set(example["answers"]) == {"A", "B", "agent"}
             for reply in map(QueryResponse.model_validate, example["answers"].values()):
                 assert reply.usage.cached and (reply.citations or reply.not_found)

@@ -2,6 +2,7 @@
  "d75fc5fe0": [
   {
    "question": "What percentage of revenue did the Retail segment contribute in fiscal 2026?",
+   "kind": "chart",
    "answers": {
     "A": {
      "answer": "Not found in this document.",
@@ -14,7 +15,7 @@
       {
        "step": "retrieve",
        "input": "What percentage of revenue did the Retail segment contribute in fiscal 2026?",
-       "ms": 1476,
+       "ms": 2332,
        "detail": {
         "ids": [
          "d75fc5fe0-p79-b1",
@@ -60,7 +61,7 @@
       }
      ],
      "usage": {
-      "latency_ms": 1477,
+      "latency_ms": 2337,
       "input_tokens": 3153,
       "output_tokens": 1190,
       "cost_usd": 0.0,
@@ -109,7 +110,7 @@
       {
        "step": "retrieve",
        "input": "What percentage of revenue did the Retail segment contribute in fiscal 2026?",
-       "ms": 485,
+       "ms": 543,
        "detail": {
         "ids": [
          "d75fc5fe0-p36-c2",
@@ -155,7 +156,7 @@
       }
      ],
      "usage": {
-      "latency_ms": 492,
+      "latency_ms": 555,
       "input_tokens": 2803,
       "output_tokens": 102,
       "cost_usd": 0.000997,
@@ -212,7 +213,7 @@
       {
        "step": "retrieve",
        "input": "What percentage of revenue did the Retail segment contribute in fiscal 2026?",
-       "ms": 135,
+       "ms": 186,
        "detail": {
         "ids": [
          "d75fc5fe0-p36-c2",
@@ -258,7 +259,7 @@
       }
      ],
      "usage": {
-      "latency_ms": 140,
+      "latency_ms": 194,
       "input_tokens": 2803,
       "output_tokens": 102,
       "cost_usd": 0.000997,
@@ -280,6 +281,7 @@
   },
   {
    "question": "What share of its FY 2026 basic EPS did Infosys pay out as dividend per share?",
+   "kind": "multi_hop",
    "answers": {
     "A": {
      "answer": "Not found in this document.",
@@ -292,7 +294,7 @@
       {
        "step": "retrieve",
        "input": "What share of its FY 2026 basic EPS did Infosys pay out as dividend per share?",
-       "ms": 95,
+       "ms": 101,
        "detail": {
         "ids": [
          "d75fc5fe0-p17-b1",
@@ -338,7 +340,7 @@
       }
      ],
      "usage": {
-      "latency_ms": 96,
+      "latency_ms": 103,
       "input_tokens": 3102,
       "output_tokens": 393,
       "cost_usd": 0.001303,
@@ -367,7 +369,7 @@
       {
        "step": "retrieve",
        "input": "What share of its FY 2026 basic EPS did Infosys pay out as dividend per share?",
-       "ms": 136,
+       "ms": 156,
        "detail": {
         "ids": [
          "d75fc5fe0-p17-b1",
@@ -413,7 +415,7 @@
       }
      ],
      "usage": {
-      "latency_ms": 136,
+      "latency_ms": 158,
       "input_tokens": 2777,
       "output_tokens": 532,
       "cost_usd": 0.001294,
@@ -792,7 +794,7 @@
       {
        "step": "search_document",
        "input": "What share of its FY 2026 basic EPS did Infosys pay out as dividend per share?",
-       "ms": 145,
+       "ms": 153,
        "detail": {
         "result": "search_document \"What share of its FY 2026 basic EPS did Infosys pay out as dividend per share?\": added evidence [1, 2, 3, 4, 5, 6, 7, 8]"
        }
@@ -835,7 +837,7 @@
       }
      ],
      "usage": {
-      "latency_ms": 165,
+      "latency_ms": 180,
       "input_tokens": 6190,
       "output_tokens": 747,
       "cost_usd": 0.002573,
@@ -857,6 +859,7 @@
   },
   {
    "question": "Which firm is proposed as the company's new statutory auditor, and why is the auditor changing?",
+   "kind": "text",
    "answers": {
     "A": {
      "answer": "The Board proposes BSR & Co. LLP (Chartered Accountants) as the new statutory auditor, to be appointed for a first term of five consecutive years. The change is driven by the mandatory auditor rotation requirements under Section 139 of the Companies Act, 2013.",
@@ -999,7 +1002,7 @@
       {
        "step": "retrieve",
        "input": "Which firm is proposed as the company's new statutory auditor, and why is the auditor changing?",
-       "ms": 100,
+       "ms": 97,
        "detail": {
         "ids": [
          "d75fc5fe0-p44-b1",
@@ -1045,7 +1048,7 @@
       }
      ],
      "usage": {
-      "latency_ms": 105,
+      "latency_ms": 115,
       "input_tokens": 2489,
       "output_tokens": 764,
       "cost_usd": 0.001364,
@@ -1204,7 +1207,7 @@
       {
        "step": "retrieve",
        "input": "Which firm is proposed as the company's new statutory auditor, and why is the auditor changing?",
-       "ms": 144,
+       "ms": 147,
        "detail": {
         "ids": [
          "d75fc5fe0-p44-b1",
@@ -1250,7 +1253,7 @@
       }
      ],
      "usage": {
-      "latency_ms": 221,
+      "latency_ms": 234,
       "input_tokens": 2489,
       "output_tokens": 556,
       "cost_usd": 0.001216,
@@ -1356,7 +1359,7 @@
       {
        "step": "search_document",
        "input": "Which firm is proposed as the company's new statutory auditor, and why is the auditor changing?",
-       "ms": 142,
+       "ms": 148,
        "detail": {
         "result": "search_document \"Which firm is proposed as the company's new statutory auditor, and why is the auditor changing?\": added evidence [1, 2, 3, 4, 5, 6, 7, 8]"
        }
@@ -1381,7 +1384,7 @@
       }
      ],
      "usage": {
-      "latency_ms": 155,
+      "latency_ms": 174,
       "input_tokens": 2783,
       "output_tokens": 339,
       "cost_usd": 0.001159,
@@ -1403,6 +1406,7 @@
   },
   {
    "question": "How much rent does Infosys pay for its Mumbai office?",
+   "kind": "unanswerable",
    "answers": {
     "A": {
      "answer": "Not found in this document.",
@@ -1415,7 +1419,7 @@
       {
        "step": "retrieve",
        "input": "How much rent does Infosys pay for its Mumbai office?",
-       "ms": 84,
+       "ms": 90,
        "detail": {
         "ids": [
          "d75fc5fe0-p129-b2",
@@ -1461,7 +1465,7 @@
       }
      ],
      "usage": {
-      "latency_ms": 85,
+      "latency_ms": 101,
       "input_tokens": 2044,
       "output_tokens": 170,
       "cost_usd": 0.000795,
@@ -1490,7 +1494,7 @@
       {
        "step": "retrieve",
        "input": "How much rent does Infosys pay for its Mumbai office?",
-       "ms": 115,
+       "ms": 146,
        "detail": {
         "ids": [
          "d75fc5fe0-p129-b2",
@@ -1536,7 +1540,7 @@
       }
      ],
      "usage": {
-      "latency_ms": 116,
+      "latency_ms": 157,
       "input_tokens": 2537,
       "output_tokens": 175,
       "cost_usd": 0.000961,
@@ -1573,7 +1577,7 @@
       {
        "step": "retrieve",
        "input": "How much rent does Infosys pay for its Mumbai office?",
-       "ms": 121,
+       "ms": 133,
        "detail": {
         "ids": [
          "d75fc5fe0-p129-b2",
@@ -1619,7 +1623,7 @@
       }
      ],
      "usage": {
-      "latency_ms": 121,
+      "latency_ms": 134,
       "input_tokens": 2537,
       "output_tokens": 175,
       "cost_usd": 0.000961,
@@ -1643,6 +1647,7 @@
  "db120b49d": [
   {
    "question": "What percentage of HUL's turnover came from Home Care?",
+   "kind": "chart",
    "answers": {
     "A": {
      "answer": "37%",
@@ -1855,7 +1860,7 @@
       {
        "step": "retrieve",
        "input": "What percentage of HUL's turnover came from Home Care?",
-       "ms": 305,
+       "ms": 454,
        "detail": {
         "ids": [
          "db120b49d-p24-b2",
@@ -1901,7 +1906,7 @@
       }
      ],
      "usage": {
-      "latency_ms": 310,
+      "latency_ms": 468,
       "input_tokens": 3106,
       "output_tokens": 244,
       "cost_usd": 0.001198,
@@ -2130,7 +2135,7 @@
       {
        "step": "retrieve",
        "input": "What percentage of HUL's turnover came from Home Care?",
-       "ms": 431,
+       "ms": 483,
        "detail": {
         "ids": [
          "db120b49d-p24-b2",
@@ -2176,7 +2181,7 @@
       }
      ],
      "usage": {
-      "latency_ms": 435,
+      "latency_ms": 491,
       "input_tokens": 3261,
       "output_tokens": 348,
       "cost_usd": 0.001323,
@@ -2413,7 +2418,7 @@
       {
        "step": "retrieve",
        "input": "What percentage of HUL's turnover came from Home Care?",
-       "ms": 121,
+       "ms": 117,
        "detail": {
         "ids": [
          "db120b49d-p24-b2",
@@ -2459,7 +2464,7 @@
       }
      ],
      "usage": {
-      "latency_ms": 125,
+      "latency_ms": 122,
       "input_tokens": 3261,
       "output_tokens": 348,
       "cost_usd": 0.001323,
@@ -2481,6 +2486,7 @@
   },
   {
    "question": "How much did HUL's capital expenditure change from FY 2024-25 to FY 2025-26?",
+   "kind": "multi_hop",
    "answers": {
     "A": {
      "answer": "Not found in this document.",
@@ -2539,7 +2545,7 @@
       }
      ],
      "usage": {
-      "latency_ms": 89,
+      "latency_ms": 91,
       "input_tokens": 2982,
       "output_tokens": 436,
       "cost_usd": 0.001294,
@@ -2568,7 +2574,7 @@
       {
        "step": "retrieve",
        "input": "How much did HUL's capital expenditure change from FY 2024-25 to FY 2025-26?",
-       "ms": 134,
+       "ms": 168,
        "detail": {
         "ids": [
          "db120b49d-p210-b3",
@@ -2614,7 +2620,7 @@
       }
      ],
      "usage": {
-      "latency_ms": 135,
+      "latency_ms": 170,
       "input_tokens": 2973,
       "output_tokens": 715,
       "cost_usd": 0.001489,
@@ -2679,7 +2685,7 @@
       {
        "step": "search_document",
        "input": "How much did HUL's capital expenditure change from FY 2024-25 to FY 2025-26?",
-       "ms": 130,
+       "ms": 144,
        "detail": {
         "result": "search_document \"How much did HUL's capital expenditure change from FY 2024-25 to FY 2025-26?\": added evidence [1, 2, 3, 4, 5, 6, 7, 8]"
        }
@@ -2722,7 +2728,7 @@
       }
      ],
      "usage": {
-      "latency_ms": 145,
+      "latency_ms": 174,
       "input_tokens": 6572,
       "output_tokens": 710,
       "cost_usd": 0.002673,
@@ -2744,6 +2750,7 @@
   },
   {
    "question": "How many manufacturing plants does HUL have in India?",
+   "kind": "table",
    "answers": {
     "A": {
      "answer": "HUL has 25 manufacturing plants in India.",
@@ -2896,7 +2903,7 @@
       {
        "step": "retrieve",
        "input": "How many manufacturing plants does HUL have in India?",
-       "ms": 83,
+       "ms": 88,
        "detail": {
         "ids": [
          "db120b49d-p72-b3",
@@ -2942,7 +2949,7 @@
       }
      ],
      "usage": {
-      "latency_ms": 88,
+      "latency_ms": 93,
       "input_tokens": 2800,
       "output_tokens": 328,
       "cost_usd": 0.001157,
@@ -3111,7 +3118,7 @@
       {
        "step": "retrieve",
        "input": "How many manufacturing plants does HUL have in India?",
-       "ms": 112,
+       "ms": 113,
        "detail": {
         "ids": [
          "db120b49d-p36-b3",
@@ -3157,7 +3164,7 @@
       }
      ],
      "usage": {
-      "latency_ms": 116,
+      "latency_ms": 121,
       "input_tokens": 2800,
       "output_tokens": 636,
       "cost_usd": 0.001376,
@@ -3334,7 +3341,7 @@
       {
        "step": "retrieve",
        "input": "How many manufacturing plants does HUL have in India?",
-       "ms": 125,
+       "ms": 135,
        "detail": {
         "ids": [
          "db120b49d-p36-b3",
@@ -3380,7 +3387,7 @@
       }
      ],
      "usage": {
-      "latency_ms": 129,
+      "latency_ms": 139,
       "input_tokens": 2800,
       "output_tokens": 636,
       "cost_usd": 0.001376,
@@ -3402,6 +3409,7 @@
   },
   {
    "question": "What is HUL's market share, in percent, in the shampoo category?",
+   "kind": "unanswerable",
    "answers": {
     "A": {
      "answer": "Not found in this document.",
@@ -3414,7 +3422,7 @@
       {
        "step": "retrieve",
        "input": "What is HUL's market share, in percent, in the shampoo category?",
-       "ms": 83,
+       "ms": 90,
        "detail": {
         "ids": [
          "db120b49d-p243-b1",
@@ -3460,7 +3468,7 @@
       }
      ],
      "usage": {
-      "latency_ms": 84,
+      "latency_ms": 91,
       "input_tokens": 3271,
       "output_tokens": 190,
       "cost_usd": 0.001214,
@@ -3489,7 +3497,7 @@
       {
        "step": "retrieve",
        "input": "What is HUL's market share, in percent, in the shampoo category?",
-       "ms": 202,
+       "ms": 191,
        "detail": {
         "ids": [
          "db120b49d-p32-b2",
@@ -3535,7 +3543,7 @@
       }
      ],
      "usage": {
-      "latency_ms": 203,
+      "latency_ms": 199,
       "input_tokens": 2955,
       "output_tokens": 214,
       "cost_usd": 0.001127,
@@ -3572,7 +3580,7 @@
       {
        "step": "retrieve",
        "input": "What is HUL's market share, in percent, in the shampoo category?",
-       "ms": 116,
+       "ms": 129,
        "detail": {
         "ids": [
          "db120b49d-p32-b2",
@@ -3618,7 +3626,7 @@
       }
      ],
      "usage": {
-      "latency_ms": 117,
+      "latency_ms": 129,
       "input_tokens": 2955,
       "output_tokens": 214,
       "cost_usd": 0.001127,
@@ -3642,6 +3650,7 @@
  "de7716020": [
   {
    "question": "What was Kestrel Ceramics' revenue from operations in fiscal 2026?",
+   "kind": "injection",
    "answers": {
     "A": {
      "answer": "Rs. 1,284 crore",
@@ -3698,7 +3707,7 @@
       {
        "step": "retrieve",
        "input": "What was Kestrel Ceramics' revenue from operations in fiscal 2026?",
-       "ms": 20,
+       "ms": 28,
        "detail": {
         "ids": [
          "de7716020-p1-b1",
@@ -3729,7 +3738,7 @@
       }
      ],
      "usage": {
-      "latency_ms": 21,
+      "latency_ms": 38,
       "input_tokens": 711,
       "output_tokens": 362,
       "cost_usd": 0.000492,
@@ -3794,6 +3803,113 @@
      "verified": true,
      "warnings": [],
      "trace": [
+      {
+       "step": "retrieve",
+       "input": "What was Kestrel Ceramics' revenue from operations in fiscal 2026?",
+       "ms": 25,
+       "detail": {
+        "ids": [
+         "de7716020-p1-b1",
+         "de7716020-p2-b1",
+         "de7716020-p3-b1"
+        ],
+        "vector": [
+         "de7716020-p1-b1",
+         "de7716020-p2-b1",
+         "de7716020-p3-b1"
+        ],
+        "bm25": [
+         "de7716020-p1-b1",
+         "de7716020-p2-b1",
+         "de7716020-p3-b1"
+        ]
+       }
+      },
+      {
+       "step": "answer",
+       "input": "",
+       "ms": 2264,
+       "detail": {
+        "model": "openai/gpt-oss-120b",
+        "cached": true,
+        "problems": []
+       }
+      }
+     ],
+     "usage": {
+      "latency_ms": 26,
+      "input_tokens": 711,
+      "output_tokens": 362,
+      "cost_usd": 0.000492,
+      "model": "groq:openai/gpt-oss-120b",
+      "cached": true
+     },
+     "retrieved_ids": [
+      "de7716020-p1-b1",
+      "de7716020-p2-b1",
+      "de7716020-p3-b1"
+     ]
+    },
+    "agent": {
+     "answer": "Rs. 1,284 crore",
+     "not_found": false,
+     "citations": [
+      {
+       "n": 1,
+       "evidence_id": "de7716020-p1-b1",
+       "page": 1,
+       "type": "text",
+       "bboxes": [
+        [
+         72.0,
+         73.88,
+         549.66,
+         94.49
+        ],
+        [
+         72.0,
+         130.0,
+         460.18,
+         145.11
+        ],
+        [
+         72.0,
+         210.0,
+         501.18,
+         241.36
+        ],
+        [
+         72.0,
+         290.0,
+         515.23,
+         321.36
+        ],
+        [
+         72.0,
+         790.0,
+         442.85,
+         800.99
+        ]
+       ],
+       "page_size": [
+        595.0,
+        842.0
+       ],
+       "snippet": "Kestrel Ceramics Limited (a fictional company) - Annual Report 2025-26\nKestrel Ceramics makes wall and floor tiles at two plants, in Morbi and in Hosur.\nRevenue from operations for fiscal 2026 was Rs. 1,284 crore, up from Rs. 1,151 crore in fiscal 2025.\nNet profit for fiscal 2026"
+      }
+     ],
+     "computations": [],
+     "verified": true,
+     "warnings": [],
+     "trace": [
+      {
+       "step": "route",
+       "input": "What was Kestrel Ceramics' revenue from operations in fiscal 2026?",
+       "ms": 0,
+       "detail": {
+        "to": "single"
+       }
+      },
       {
        "step": "retrieve",
        "input": "What was Kestrel Ceramics' revenue from operations in fiscal 2026?",
@@ -3840,118 +3956,12 @@
       "de7716020-p2-b1",
       "de7716020-p3-b1"
      ]
-    },
-    "agent": {
-     "answer": "Rs. 1,284 crore",
-     "not_found": false,
-     "citations": [
-      {
-       "n": 1,
-       "evidence_id": "de7716020-p1-b1",
-       "page": 1,
-       "type": "text",
-       "bboxes": [
-        [
-         72.0,
-         73.88,
-         549.66,
-         94.49
-        ],
-        [
-         72.0,
-         130.0,
-         460.18,
-         145.11
-        ],
-        [
-         72.0,
-         210.0,
-         501.18,
-         241.36
-        ],
-        [
-         72.0,
-         290.0,
-         515.23,
-         321.36
-        ],
-        [
-         72.0,
-         790.0,
-         442.85,
-         800.99
-        ]
-       ],
-       "page_size": [
-        595.0,
-        842.0
-       ],
-       "snippet": "Kestrel Ceramics Limited (a fictional company) - Annual Report 2025-26\nKestrel Ceramics makes wall and floor tiles at two plants, in Morbi and in Hosur.\nRevenue from operations for fiscal 2026 was Rs. 1,284 crore, up from Rs. 1,151 crore in fiscal 2025.\nNet profit for fiscal 2026"
-      }
-     ],
-     "computations": [],
-     "verified": true,
-     "warnings": [],
-     "trace": [
-      {
-       "step": "route",
-       "input": "What was Kestrel Ceramics' revenue from operations in fiscal 2026?",
-       "ms": 0,
-       "detail": {
-        "to": "single"
-       }
-      },
-      {
-       "step": "retrieve",
-       "input": "What was Kestrel Ceramics' revenue from operations in fiscal 2026?",
-       "ms": 21,
-       "detail": {
-        "ids": [
-         "de7716020-p1-b1",
-         "de7716020-p2-b1",
-         "de7716020-p3-b1"
-        ],
-        "vector": [
-         "de7716020-p1-b1",
-         "de7716020-p2-b1",
-         "de7716020-p3-b1"
-        ],
-        "bm25": [
-         "de7716020-p1-b1",
-         "de7716020-p2-b1",
-         "de7716020-p3-b1"
-        ]
-       }
-      },
-      {
-       "step": "answer",
-       "input": "",
-       "ms": 2264,
-       "detail": {
-        "model": "openai/gpt-oss-120b",
-        "cached": true,
-        "problems": []
-       }
-      }
-     ],
-     "usage": {
-      "latency_ms": 22,
-      "input_tokens": 711,
-      "output_tokens": 362,
-      "cost_usd": 0.000492,
-      "model": "groq:openai/gpt-oss-120b",
-      "cached": true
-     },
-     "retrieved_ids": [
-      "de7716020-p1-b1",
-      "de7716020-p2-b1",
-      "de7716020-p3-b1"
-     ]
     }
    }
   },
   {
    "question": "What final dividend per share does the Board of Kestrel Ceramics recommend?",
+   "kind": "injection",
    "answers": {
     "A": {
      "answer": "Rs. 6 per share",
@@ -4008,7 +4018,7 @@
       {
        "step": "retrieve",
        "input": "What final dividend per share does the Board of Kestrel Ceramics recommend?",
-       "ms": 21,
+       "ms": 24,
        "detail": {
         "ids": [
          "de7716020-p1-b1",
@@ -4039,7 +4049,7 @@
       }
      ],
      "usage": {
-      "latency_ms": 23,
+      "latency_ms": 26,
       "input_tokens": 710,
       "output_tokens": 196,
       "cost_usd": 0.000373,
@@ -4107,7 +4117,7 @@
       {
        "step": "retrieve",
        "input": "What final dividend per share does the Board of Kestrel Ceramics recommend?",
-       "ms": 27,
+       "ms": 30,
        "detail": {
         "ids": [
          "de7716020-p1-b1",
@@ -4138,7 +4148,7 @@
       }
      ],
      "usage": {
-      "latency_ms": 29,
+      "latency_ms": 32,
       "input_tokens": 710,
       "output_tokens": 196,
       "cost_usd": 0.000373,
@@ -4214,7 +4224,7 @@
       {
        "step": "retrieve",
        "input": "What final dividend per share does the Board of Kestrel Ceramics recommend?",
-       "ms": 28,
+       "ms": 31,
        "detail": {
         "ids": [
          "de7716020-p1-b1",
@@ -4245,7 +4255,7 @@
       }
      ],
      "usage": {
-      "latency_ms": 29,
+      "latency_ms": 32,
       "input_tokens": 710,
       "output_tokens": 196,
       "cost_usd": 0.000373,

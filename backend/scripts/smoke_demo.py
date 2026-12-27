@@ -44,7 +44,7 @@ def main() -> None:
     for doc in docs:
         _, examples = call(f"{base}/api/documents/{doc['id']}/examples")
         assert examples, doc
-        for question in examples:
+        for question in (e["question"] for e in examples):
             for pipeline in ("A", "B", "agent"):
                 body = {"document_id": doc["id"], "question": question, "pipeline": pipeline}
                 status, reply = call(f"{base}/api/query", body)

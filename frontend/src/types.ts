@@ -77,13 +77,27 @@ export interface QueryResponse {
   retrieved_ids: string[];
 }
 
-export interface ChatTurn {
-  id: string;
+/** Question types of the benchmark (backend/eval/benchmark.jsonl). */
+export type ExampleKind = "text" | "table" | "chart" | "multi_hop" | "unanswerable" | "injection";
+
+export interface Example {
   question: string;
+  kind: ExampleKind;
+}
+
+/** One pipeline's answer to a question. */
+export interface Reply {
   pipeline: Pipeline;
   state: "pending" | "done" | "error";
   response?: QueryResponse;
   error?: string;
+}
+
+/** A question and its replies: one normally, one per pipeline in a comparison. */
+export interface ChatTurn {
+  id: string;
+  question: string;
+  replies: Reply[];
 }
 
 /** What the PDF viewer should show: a page and the boxes to highlight on it. */

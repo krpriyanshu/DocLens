@@ -79,9 +79,12 @@ def test_example_questions_use_saved_answers(public) -> None:
         "usage": {"latency_ms": 5, "cached": True},
     }  # fmt: skip
     (settings.data_path / "answers.json").write_text(
-        json.dumps({"d1": [{"question": "What was revenue?", "answers": {"B": saved}}]}), encoding="utf-8"
+        json.dumps({"d1": [{"question": "What was revenue?", "kind": "text", "answers": {"B": saved}}]}),
+        encoding="utf-8",
     )
-    assert client.get("/api/documents/d1/examples").json() == ["What was revenue?"]
+    assert client.get("/api/documents/d1/examples").json() == [
+        {"question": "What was revenue?", "kind": "text"}
+    ]
     for _ in range(5):
         assert _ask(client, " what was  Revenue? ").json()["answer"] == "100 crore [1]."
     assert provider.calls == []

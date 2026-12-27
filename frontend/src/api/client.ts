@@ -1,4 +1,4 @@
-import type { DocumentStatus, DocumentSummary, Pipeline, QueryResponse } from "../types";
+import type { DocumentStatus, DocumentSummary, Example, Pipeline, QueryResponse } from "../types";
 
 export const API_URL: string = (import.meta.env.VITE_API_URL as string | undefined) ?? "http://localhost:8000";
 
@@ -54,7 +54,7 @@ export const api = {
 
   documentStatus: (id: string) => request<DocumentStatus>(`/api/documents/${encodeURIComponent(id)}`),
 
-  examples: (id: string) => request<string[]>(`/api/documents/${encodeURIComponent(id)}/examples`),
+  examples: (id: string) => request<Example[]>(`/api/documents/${encodeURIComponent(id)}/examples`),
 
   uploadDocument: (file: File) => {
     const form = new FormData();

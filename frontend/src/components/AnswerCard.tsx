@@ -6,6 +6,8 @@ interface Props {
   response: QueryResponse;
   activeEvidenceId?: string;
   onCite: (citation: Citation) => void;
+  /** Answer, calculation and warnings only, for the comparison. */
+  compact?: boolean;
 }
 
 const TYPE_BADGE: Record<Citation["type"], string> = {
@@ -29,7 +31,7 @@ function renderAnswer(response: QueryResponse, activeId: string | undefined, onC
   });
 }
 
-export default function AnswerCard({ response, activeEvidenceId, onCite }: Props) {
+export default function AnswerCard({ response, activeEvidenceId, onCite, compact = false }: Props) {
   const { usage } = response;
   return (
     <div className="space-y-3">
@@ -47,7 +49,26 @@ export default function AnswerCard({ response, activeEvidenceId, onCite }: Props
         </ul>
       )}
 
-      {response.citations.length > 0 && (
+      {compact && response.citations.length > 0 && (
+        <p className="flex flex-wrap gap-1.5">
+          {response.citations.map((c) => (
+            <button
+              key={c.evidence_id}
+              type="button"
+              onClick={() => onCite(c)}
+              className={`rounded border px-1.5 py-0.5 text-xs transition ${
+                c.evidence_id === activeEvidenceId
+                  ? "border-amber-400 bg-amber-50 text-amber-900"
+                  : "border-slate-200 text-indigo-700 hover:border-indigo-300"
+              }`}
+            >
+              [{c.n}] p. {c.page}
+            </button>
+          ))}
+        </p>
+      )}
+
+      {!compact && response.citations.length > 0 && (
         <div className="space-y-1.5">
           <p className="text-xs font-medium uppercase tracking-wide text-slate-400">Sources</p>
           {response.citations.map((c) => (
@@ -69,19 +90,21 @@ export default function AnswerCard({ response, activeEvidenceId, onCite }: Props
         </div>
       )}
 
-      <StepList trace={response.trace} />
+      {!compact && <StepList trace={response.trace} />}
 
-      <p className="flex flex-wrap gap-x-3 text-[11px] text-slate-400">
-        <span>{(usage.latency_ms / 1000).toFixed(1)} s</span>
-        <span>
-          {usage.input_tokens} in / {usage.output_tokens} out tokens
-        </span>
-        <span>{usage.model}</span>
-        {usage.cached && <span className="text-emerald-600">cached</span>}
-        <span className={response.verified ? "text-emerald-600" : "text-amber-600"}>
-          {response.verified ? "numbers and citations checked" : "check warnings"}
-        </span>
-      </p>
+      {!compact && (
+        <p className="flex flex-wrap gap-x-3 text-[11px] text-slate-400">
+          <span>{(usage.latency_ms / 1000).toFixed(1)} s</span>
+          <span>
+            {usage.input_tokens} in / {usage.output_tokens} out tokens
+          </span>
+          <span>{usage.model}</span>
+          {usage.cached && <span className="text-emerald-600">cached</span>}
+          <span className={response.verified ? "text-emerald-600" : "text-amber-600"}>
+            {response.verified ? "numbers and citations checked" : "check warnings"}
+          </span>
+        </p>
+      )}
     </div>
   );
 }

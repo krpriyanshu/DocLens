@@ -8,7 +8,8 @@ import PdfViewer from "../components/PdfViewer";
 import PipelineSwitch from "../components/PipelineSwitch";
 import ServerNotice from "../components/ServerNotice";
 import Uploader from "../components/Uploader";
-import type { ChatTurn, Citation, DocumentStatus, DocumentSummary, Pipeline, ViewerTarget } from "../types";
+import { PIPELINES } from "../pipelines";
+import type { ChatTurn, Citation, DocumentStatus, DocumentSummary, Example, Pipeline, Reply, ViewerTarget } from "../types";
 
 const POLL_MS = 1500;
 
@@ -21,7 +22,7 @@ export default function Workspace() {
   const [turnsByDoc, setTurnsByDoc] = useState<Record<string, ChatTurn[]>>({});
   const [pipeline, setPipeline] = useState<Pipeline>("agent");
   const [target, setTarget] = useState<ViewerTarget>({ page: 1, nonce: 0 });
-  const [examples, setExamples] = useState<Record<string, string[]>>({});
+  const [examples, setExamples] = useState<Record<string, Example[]>>({});
   const [serverError, setServerError] = useState<string | null>(null);
 
   const refresh = useCallback(async () => {
@@ -65,29 +66,42 @@ export default function Workspace() {
 
   const selected = documents.find((d) => d.id === selectedId) ?? null;
   const turns = selectedId ? (turnsByDoc[selectedId] ?? []) : [];
+  const comparing = (turns.at(-1)?.replies.length ?? 0) > 1; // three columns need a wider chat
 
   function selectDocument(id: string) {
     setSelectedId(id);
     setTarget({ page: 1, nonce: Date.now() });
   }
 
-  async function ask(question: string) {
+  /** Ask one pipeline, or several at once to compare their answers. */
+  async function ask(question: string, pipelines: Pipeline[]) {
     if (!selectedId) return;
     const docId = selectedId;
-    const turn: ChatTurn = { id: crypto.randomUUID(), question, pipeline, state: "pending" };
-    const update = (patch: Partial<ChatTurn>) =>
+    const id = crypto.randomUUID();
+    const turn: ChatTurn = { id, question, replies: pipelines.map((p) => ({ pipeline: p, state: "pending" })) };
+    const update = (p: Pipeline, patch: Partial<Reply>) =>
       setTurnsByDoc((all) => ({
         ...all,
-        [docId]: (all[docId] ?? []).map((t) => (t.id === turn.id ? { ...t, ...patch } : t)),
+        [docId]: (all[docId] ?? []).map((t) =>
+          t.id === id ? { ...t, replies: t.replies.map((r) => (r.pipeline === p ? { ...r, ...patch } : r)) } : t,
+        ),
       }));
     setTurnsByDoc((all) => ({ ...all, [docId]: [...(all[docId] ?? []), turn] }));
-    try {
-      const response = await api.query(docId, question, pipeline);
-      update({ state: "done", response });
-      if (response.citations[0]) cite(response.citations[0]);
-    } catch (e) {
-      update({ state: "error", error: (e as Error).message });
-    }
+    const responses = await Promise.all(
+      pipelines.map(async (p) => {
+        try {
+          const response = await api.query(docId, question, p);
+          update(p, { state: "done", response });
+          return response;
+        } catch (e) {
+          update(p, { state: "error", error: (e as Error).message });
+          return null;
+        }
+      }),
+    );
+    // Show the evidence of the most capable pipeline that found some.
+    const best = responses.reverse().find((r) => r?.citations[0]);
+    if (best) cite(best.citations[0]);
   }
 
   function cite(citation: Citation) {
@@ -127,7 +141,7 @@ export default function Workspace() {
             </aside>
 
             <section className="flex h-[85dvh] shrink-0 flex-col border-y border-slate-200 bg-slate-50 lg:h-auto lg:min-w-[340px] lg:flex-1 lg:shrink lg:border-y-0 lg:border-r">
-              <div className="flex items-center justify-between gap-2 border-b border-slate-200 bg-white px-4 py-2">
+              <div className="space-y-2 border-b border-slate-200 bg-white px-4 py-2.5">
                 <p className="truncate text-sm font-medium">{selected?.title ?? "No document selected"}</p>
                 <PipelineSwitch value={pipeline} onChange={setPipeline} />
               </div>
@@ -138,7 +152,8 @@ export default function Workspace() {
                     ready={selected.status === "ready"}
                     examples={examples[selected.id] ?? []}
                     activeEvidenceId={target.citation?.evidence_id}
-                    onAsk={(q) => void ask(q)}
+                    onAsk={(q) => void ask(q, [pipeline])}
+                    onCompare={(q) => void ask(q, PIPELINES.map((p) => p.value))}
                     onCite={cite}
                   />
                 ) : (
@@ -147,7 +162,9 @@ export default function Workspace() {
               </div>
             </section>
 
-            <section className="h-[85dvh] min-w-0 shrink-0 lg:h-auto lg:flex-[0_1_46%]">
+            <section
+              className={`h-[85dvh] min-w-0 shrink-0 lg:h-auto ${comparing ? "lg:flex-[0_1_34%]" : "lg:flex-[0_1_46%]"}`}
+            >
               {selected ? (
                 <PdfViewer
                   key={selected.id}

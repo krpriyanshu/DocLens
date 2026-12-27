@@ -1,34 +1,35 @@
+import { PIPELINES, pipelineInfo } from "../pipelines";
 import type { Pipeline } from "../types";
-
-const OPTIONS: { value: Pipeline; label: string; hint: string; enabled: boolean }[] = [
-  { value: "A", label: "A", hint: "Pipeline A: searches text blocks only", enabled: true },
-  { value: "B", label: "B", hint: "Pipeline B: searches text, tables and chart descriptions", enabled: true },
-  { value: "C", label: "C", hint: "Pipeline C: page images (stretch goal)", enabled: false },
-  { value: "agent", label: "Agent", hint: "Agent: searches in steps, calculates with Python and checks every number", enabled: true },
-];
 
 interface Props {
   value: Pipeline;
   onChange: (p: Pipeline) => void;
 }
 
+/** Choose how the report is searched, with one line saying what the choice does. */
 export default function PipelineSwitch({ value, onChange }: Props) {
   return (
-    <div className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-slate-200 bg-slate-100 p-0.5 text-xs">
-      <span className="px-1.5 text-slate-500">Pipeline</span>
-      {OPTIONS.map((o) => (
-        <button
-          key={o.value}
-          title={o.hint}
-          disabled={!o.enabled}
-          onClick={() => onChange(o.value)}
-          className={`rounded-md px-2.5 py-1 font-medium transition disabled:cursor-not-allowed disabled:opacity-40 ${
-            value === o.value ? "bg-white text-indigo-700 shadow-sm" : "text-slate-600 hover:text-slate-900"
-          }`}
-        >
-          {o.label}
-        </button>
-      ))}
+    <div className="space-y-1">
+      <div
+        role="group"
+        aria-label="How to search"
+        className="inline-flex flex-wrap gap-1 rounded-lg border border-slate-200 bg-slate-100 p-0.5 text-xs"
+      >
+        {PIPELINES.map((p) => (
+          <button
+            key={p.value}
+            type="button"
+            aria-pressed={value === p.value}
+            onClick={() => onChange(p.value)}
+            className={`rounded-md px-2.5 py-1 font-medium transition ${
+              value === p.value ? "bg-white text-indigo-700 shadow-sm" : "text-slate-600 hover:text-slate-900"
+            }`}
+          >
+            {p.name}
+          </button>
+        ))}
+      </div>
+      <p className="text-xs text-slate-500">{pipelineInfo(value).explains}</p>
     </div>
   );
 }

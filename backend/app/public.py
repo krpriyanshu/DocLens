@@ -11,11 +11,17 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from fastapi import Request
+from pydantic import BaseModel
 
 from app.answer.schema import QueryResponse
 from app.config import Settings, get_settings
 
 ANSWERS_FILE = "answers.json"
+
+
+class ExampleQuestion(BaseModel):
+    question: str
+    kind: str  # the benchmark's question type, e.g. "chart"
 
 
 class LiveLimitError(Exception):
@@ -92,8 +98,8 @@ def _examples(settings: Settings, document_id: str) -> list[dict]:
     return _load_answers(settings.data_path / ANSWERS_FILE).get(document_id, [])
 
 
-def example_questions(settings: Settings, document_id: str) -> list[str]:
-    return [e["question"] for e in _examples(settings, document_id)]
+def example_questions(settings: Settings, document_id: str) -> list[ExampleQuestion]:
+    return [ExampleQuestion(question=e["question"], kind=e["kind"]) for e in _examples(settings, document_id)]
 
 
 def _normal(question: str) -> str:
