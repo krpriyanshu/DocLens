@@ -3,6 +3,11 @@
 Multimodal, agentic RAG over long PDF reports. Every answer cites its evidence, and
 clicking a citation highlights the exact block on the PDF page.
 
+**Live demo: [doclens-krpriyanshu.vercel.app](https://doclens-krpriyanshu.vercel.app)**
+
+Pick a report, click an example question, then switch between A, B and Agent to compare. The free
+server sleeps when idle, so the first visit can take a minute or two.
+
 ## Results
 
 80 hand-checked questions over two annual reports and a prompt-injection test report.
