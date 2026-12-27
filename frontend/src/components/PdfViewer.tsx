@@ -78,6 +78,7 @@ export default function PdfViewer({ fileUrl, target, onPageChange }: Props) {
         ) : (
           <Document
             file={fileUrl}
+            suspense={false} // otherwise the whole page waits for the PDF
             onLoadSuccess={({ numPages: n }) => {
               setNumPages(n);
               setLoadError(null);
