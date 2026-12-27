@@ -1,0 +1,9 @@
+# Only what the Dockerfile copies; in particular never .env or data/
+*
+!app
+!demo
+!eval/results/results.json
+!requirements-server.txt
+**/__pycache__
+demo/*.db-*
+demo/llm_cache

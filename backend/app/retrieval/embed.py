@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import os
 import threading
-from typing import Protocol
+from typing import Any, Protocol
 
 import numpy as np
 
@@ -24,11 +24,12 @@ def _normalize(vectors: np.ndarray) -> np.ndarray:
 
 
 class FastEmbedder:
-    def __init__(self, model_name: str, query_prefix: str, cache_dir: str) -> None:
+    def __init__(self, model_name: str, query_prefix: str, cache_dir: str, low_memory: bool = False) -> None:
         os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
         from fastembed import TextEmbedding  # imported lazily: loads ONNX runtime
 
-        self._model = TextEmbedding(model_name=model_name, cache_dir=cache_dir)
+        options: dict[str, Any] = {"threads": 1, "enable_cpu_mem_arena": False} if low_memory else {}
+        self._model = TextEmbedding(model_name=model_name, cache_dir=cache_dir, **options)
         self._prefix = query_prefix
         self._lock = threading.Lock()
 
@@ -57,7 +58,10 @@ def get_embedder() -> Embedder:
             settings = get_settings()
             settings.model_dir.mkdir(parents=True, exist_ok=True)
             _embedder = FastEmbedder(
-                settings.embed_model, settings.embed_query_prefix, str(settings.model_dir)
+                settings.embed_model,
+                settings.embed_query_prefix,
+                str(settings.model_dir),
+                settings.embed_low_memory,
             )
     return _embedder
 

@@ -1,0 +1,21 @@
+# Render Blueprint for the demo backend. The free plan needs no payment method.
+services:
+  - type: web
+    name: doclens-api
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /api/health
+    buildFilter:
+      paths: [backend/app/**, backend/demo/**, backend/Dockerfile, backend/requirements-server.txt, render.yaml]
+    envVars:
+      - key: CLIENT_IP_HEADER
+        value: cf-connecting-ip
+      - key: ALLOWED_ORIGINS
+        sync: false # the Vercel address, e.g. https://doclens.vercel.app
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false

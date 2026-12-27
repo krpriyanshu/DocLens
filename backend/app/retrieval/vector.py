@@ -8,6 +8,7 @@ from typing import Any
 import numpy as np
 
 from app.config import get_settings
+from app.retrieval import static_vectors
 
 COLLECTION = "evidence"
 
@@ -46,20 +47,30 @@ def delete_document(document_id: str) -> None:
     _collection().delete(where={"document_id": document_id})
 
 
+def get_blocks(document_id: str, types: list[str]) -> tuple[list[str], Any]:
+    """Ids and stored embeddings of one document's blocks of the given types."""
+    found = _collection().get(
+        where={"$and": [{"document_id": document_id}, {"type": {"$in": types}}]},
+        include=["embeddings"],
+    )
+    return found["ids"], found["embeddings"]
+
+
 def search(document_id: str, query_embedding: list[float], types: list[str], k: int) -> list[str]:
     """Return block ids ranked by exact vector similarity, ties broken by id.
 
     Chroma's own query is approximate (HNSW) and can return different blocks in different
     processes. A document has a few thousand blocks at most, so every one is scored instead.
     """
-    found = _collection().get(
-        where={"$and": [{"document_id": document_id}, {"type": {"$in": types}}]},
-        include=["embeddings"],
-    )
-    ids = found["ids"]
+    settings = get_settings()
+    if settings.static_vectors:
+        path = settings.data_path / static_vectors.VECTORS_FILE
+        ids, vectors = static_vectors.select(path, document_id, types)
+    else:
+        ids, vectors = get_blocks(document_id, types)
     if not ids:
         return []
-    diff = np.asarray(found["embeddings"], dtype=np.float32) - np.asarray(query_embedding, dtype=np.float32)
+    diff = np.asarray(vectors, dtype=np.float32) - np.asarray(query_embedding, dtype=np.float32)
     distances = np.round((diff**2).sum(axis=1), 6)
     ranked = sorted(range(len(ids)), key=lambda i: (distances[i], ids[i]))
     return [ids[i] for i in ranked[:k]]

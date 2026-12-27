@@ -72,6 +72,8 @@ class Settings(BaseSettings):
     # Embeddings and retrieval
     embed_model: str = "BAAI/bge-small-en-v1.5"
     embed_query_prefix: str = "Represent this sentence for searching relevant passages: "
+    embed_low_memory: bool = False  # one thread and no memory arena, for small servers
+    static_vectors: bool = False  # read DATA_DIR/vectors.npz instead of Chroma (public demo)
     retrieve_k: int = 20
     final_k: int = 8
     rrf_k: int = 60
@@ -101,6 +103,8 @@ class Settings(BaseSettings):
     # Public deployment
     public_mode: bool = False
     public_live_questions_per_day: int = 30
+    public_live_questions_per_ip: int = 10
+    client_ip_header: str = ""  # header the host's proxy puts the visitor's address in
     public_uploads: bool = False
     allowed_origins: str = "http://localhost:5173"
 

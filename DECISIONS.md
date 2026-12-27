@@ -185,3 +185,21 @@ Choices made where the spec was ambiguous or silent. Newest at the bottom.
   figures of the wrong years from scrambled chart labels (hul-m2) and the standalone margin (inf-m1). B mostly said "not found" instead.
 - **Hand grading finished on 2026-12-23** by the user, with the coding agent looking up the evidence behind
   answers on request and suggesting causes and some grades. The user entered every grade.
+
+## Phase 5: deployment
+
+- **Render instead of Hugging Face Spaces.** Since the spec was written, Hugging Face made Docker
+  Spaces a paid feature (checked 2026-12-27). Render's free plan is the spec's named alternative:
+  512 MB, 0.1 CPU, sleeps after 15 idle minutes.
+- **No Chroma on the server.** Search already scored every vector exactly, so the demo reads the
+  same vectors from one file. With a smaller embedding setup this cut peak memory from 451 to
+  387 MB (measured on Windows with both reports loaded). A test checks the ranking is identical.
+- **Example questions have saved answers**, stored whole for pipelines A, B and agent. They are cached
+  benchmark replies whose agent answer was graded correct, so they show the system at its best;
+  RESULTS.md has the full picture. A wrong or missing answer from A or B is kept, for comparison.
+- **Public limits are kept in memory**: 10 live questions per visitor and 30 in total per day. Visitor
+  addresses are never stored. A restart, including waking from sleep, clears the counts; the daily
+  limits per model reset with it, so the providers' own free quotas are the final limit. No billing
+  account exists, so nothing can be charged.
+- **PDFs are served by Vercel**, not Render, whose free bandwidth is small.
+- **The in-app Evaluation page was cut** (the spec allows it); the app links to RESULTS.md.

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Request
 from sqlmodel import Session
 
 from app.agent.graph import run_agent
@@ -19,6 +19,7 @@ from app.llm.client import (
     TruncatedResponseError,
     get_llm,
 )
+from app.public import LiveLimitError, get_limiter, saved_answer, visitor_of
 
 router = APIRouter(prefix="/api", tags=["query"])
 
@@ -26,6 +27,7 @@ router = APIRouter(prefix="/api", tags=["query"])
 @router.post("/query", response_model=QueryResponse)
 def query(
     req: QueryRequest,
+    request: Request,
     session: Session = Depends(get_session),
     settings: Settings = Depends(get_settings),
     llm: LLMClient = Depends(get_llm),
@@ -35,10 +37,33 @@ def query(
         raise HTTPException(404, "Document not found.")
     if doc.status != DocStatus.READY:
         raise HTTPException(409, f"The document is not ready yet (status: {doc.status}).")
+    if not settings.public_mode:
+        return _answer(req, session, settings, llm)
+
+    if saved := saved_answer(settings, doc.id, req.question, req.pipeline):
+        return saved
+    limiter, visitor = get_limiter(), visitor_of(request, settings)
+    try:
+        day = limiter.reserve(visitor)
+    except LiveLimitError as exc:
+        raise HTTPException(429, str(exc)) from exc
+    try:
+        response = _answer(req, session, settings, llm)
+    except HTTPException as exc:
+        if exc.status_code in (400, 503):  # no live answer was possible
+            limiter.release(visitor, day)
+        raise
+    if response.usage.cached:
+        limiter.release(visitor, day)
+    return response
+
+
+def _answer(req: QueryRequest, session: Session, settings: Settings, llm: LLMClient) -> QueryResponse:
+    """Run the chosen pipeline and turn its errors into HTTP errors."""
     try:
         if req.pipeline == "agent":
-            return run_agent(session, settings, llm, doc.id, req.question)
-        return run_single_shot(session, settings, llm, doc.id, req.question, req.pipeline)
+            return run_agent(session, settings, llm, req.document_id, req.question)
+        return run_single_shot(session, settings, llm, req.document_id, req.question, req.pipeline)
     except PipelineNotAvailable as exc:
         raise HTTPException(400, str(exc)) from exc
     except (QuotaExhaustedError, OfflineCacheMissError) as exc:

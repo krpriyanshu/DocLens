@@ -1,0 +1,17 @@
+# What the public demo server needs. Pinned, so every build gets the versions that were tested.
+fastapi==0.168.3
+uvicorn==0.58.0
+pydantic==2.14.4
+pydantic-settings==2.16.4
+python-multipart==0.0.37
+sqlmodel==0.0.51
+tzdata==2026.6
+pymupdf==2.3
+fastembed==0.10.0
+onnxruntime==1.32.0
+rank-bm25==0.2.2
+numpy==2.4.6
+langgraph==1.3.6
+google-genai==3.12.0
+httpx==0.29.0
+pyyaml==6.0.5

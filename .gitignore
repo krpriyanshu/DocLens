@@ -17,6 +17,16 @@ frontend/node_modules/
 frontend/dist/
 frontend/.env.local
 
+# coding-agent files
+CLAUDE.md
+.claude/
+
+# demo server leftovers
+backend/demo/*
+!backend/demo/doclens.db
+!backend/demo/vectors.npz
+!backend/demo/answers.json
+
 # editors / OS
 .vscode/
 .idea/

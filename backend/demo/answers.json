@@ -1,0 +1,4264 @@
+{
+ "d75fc5fe0": [
+  {
+   "question": "What percentage of revenue did the Retail segment contribute in fiscal 2026?",
+   "answers": {
+    "A": {
+     "answer": "Not found in this document.",
+     "not_found": true,
+     "citations": [],
+     "computations": [],
+     "verified": true,
+     "warnings": [],
+     "trace": [
+      {
+       "step": "retrieve",
+       "input": "What percentage of revenue did the Retail segment contribute in fiscal 2026?",
+       "ms": 1476,
+       "detail": {
+        "ids": [
+         "d75fc5fe0-p79-b1",
+         "d75fc5fe0-p79-b2",
+         "d75fc5fe0-p356-b2",
+         "d75fc5fe0-p78-b3",
+         "d75fc5fe0-p356-b3",
+         "d75fc5fe0-p357-b1",
+         "d75fc5fe0-p118-b2",
+         "d75fc5fe0-p155-b1"
+        ],
+        "vector": [
+         "d75fc5fe0-p79-b1",
+         "d75fc5fe0-p357-b1",
+         "d75fc5fe0-p155-b1",
+         "d75fc5fe0-p255-b5",
+         "d75fc5fe0-p332-b1",
+         "d75fc5fe0-p80-b4",
+         "d75fc5fe0-p79-b2",
+         "d75fc5fe0-p79-b3"
+        ],
+        "bm25": [
+         "d75fc5fe0-p356-b3",
+         "d75fc5fe0-p118-b2",
+         "d75fc5fe0-p79-b2",
+         "d75fc5fe0-p356-b2",
+         "d75fc5fe0-p82-b1",
+         "d75fc5fe0-p193-b2",
+         "d75fc5fe0-p39-b3",
+         "d75fc5fe0-p79-b1"
+        ]
+       }
+      },
+      {
+       "step": "answer",
+       "input": "",
+       "ms": 27330,
+       "detail": {
+        "model": "openai/gpt-oss-120b",
+        "cached": true,
+        "problems": []
+       }
+      }
+     ],
+     "usage": {
+      "latency_ms": 1477,
+      "input_tokens": 3153,
+      "output_tokens": 1190,
+      "cost_usd": 0.0,
+      "model": "groq:openai/gpt-oss-120b",
+      "cached": true
+     },
+     "retrieved_ids": [
+      "d75fc5fe0-p79-b1",
+      "d75fc5fe0-p79-b2",
+      "d75fc5fe0-p356-b2",
+      "d75fc5fe0-p78-b3",
+      "d75fc5fe0-p356-b3",
+      "d75fc5fe0-p357-b1",
+      "d75fc5fe0-p118-b2",
+      "d75fc5fe0-p155-b1"
+     ]
+    },
+    "B": {
+     "answer": "12.9%",
+     "not_found": false,
+     "citations": [
+      {
+       "n": 1,
+       "evidence_id": "d75fc5fe0-p36-c2",
+       "page": 36,
+       "type": "chart",
+       "bboxes": [
+        [
+         28.9,
+         315.66,
+         572.05,
+         526.9
+        ]
+       ],
+       "page_size": [
+        612.0,
+        792.0
+       ],
+       "snippet": "Figure on page 36 (bar chart): Revenue distribution by business segments (in %)\nA grouped bar chart showing the revenue distribution across eight business segments for 2025 and 2026. Financial Services (FS) is the largest segment, followed by Manufacturing (MFG) and Energy, Utili"
+      }
+     ],
+     "computations": [],
+     "verified": true,
+     "warnings": [],
+     "trace": [
+      {
+       "step": "retrieve",
+       "input": "What percentage of revenue did the Retail segment contribute in fiscal 2026?",
+       "ms": 485,
+       "detail": {
+        "ids": [
+         "d75fc5fe0-p36-c2",
+         "d75fc5fe0-p79-b1",
+         "d75fc5fe0-p241-t4",
+         "d75fc5fe0-p79-b2",
+         "d75fc5fe0-p320-t1",
+         "d75fc5fe0-p305-t1",
+         "d75fc5fe0-p356-b3",
+         "d75fc5fe0-p357-b1"
+        ],
+        "vector": [
+         "d75fc5fe0-p79-b1",
+         "d75fc5fe0-p241-t4",
+         "d75fc5fe0-p357-b1",
+         "d75fc5fe0-p320-t1",
+         "d75fc5fe0-p155-b1",
+         "d75fc5fe0-p36-c2",
+         "d75fc5fe0-p78-t1",
+         "d75fc5fe0-p255-b5"
+        ],
+        "bm25": [
+         "d75fc5fe0-p356-b3",
+         "d75fc5fe0-p36-c2",
+         "d75fc5fe0-p79-b2",
+         "d75fc5fe0-p82-b1",
+         "d75fc5fe0-p118-t2",
+         "d75fc5fe0-p59-t1",
+         "d75fc5fe0-p118-b2",
+         "d75fc5fe0-p79-b1"
+        ]
+       }
+      },
+      {
+       "step": "answer",
+       "input": "",
+       "ms": 2063,
+       "detail": {
+        "model": "openai/gpt-oss-120b",
+        "cached": true,
+        "problems": []
+       }
+      }
+     ],
+     "usage": {
+      "latency_ms": 492,
+      "input_tokens": 2803,
+      "output_tokens": 102,
+      "cost_usd": 0.000997,
+      "model": "groq:openai/gpt-oss-120b",
+      "cached": true
+     },
+     "retrieved_ids": [
+      "d75fc5fe0-p36-c2",
+      "d75fc5fe0-p79-b1",
+      "d75fc5fe0-p241-t4",
+      "d75fc5fe0-p79-b2",
+      "d75fc5fe0-p320-t1",
+      "d75fc5fe0-p305-t1",
+      "d75fc5fe0-p356-b3",
+      "d75fc5fe0-p357-b1"
+     ]
+    },
+    "agent": {
+     "answer": "12.9%",
+     "not_found": false,
+     "citations": [
+      {
+       "n": 1,
+       "evidence_id": "d75fc5fe0-p36-c2",
+       "page": 36,
+       "type": "chart",
+       "bboxes": [
+        [
+         28.9,
+         315.66,
+         572.05,
+         526.9
+        ]
+       ],
+       "page_size": [
+        612.0,
+        792.0
+       ],
+       "snippet": "Figure on page 36 (bar chart): Revenue distribution by business segments (in %)\nA grouped bar chart showing the revenue distribution across eight business segments for 2025 and 2026. Financial Services (FS) is the largest segment, followed by Manufacturing (MFG) and Energy, Utili"
+      }
+     ],
+     "computations": [],
+     "verified": true,
+     "warnings": [],
+     "trace": [
+      {
+       "step": "route",
+       "input": "What percentage of revenue did the Retail segment contribute in fiscal 2026?",
+       "ms": 0,
+       "detail": {
+        "to": "single"
+       }
+      },
+      {
+       "step": "retrieve",
+       "input": "What percentage of revenue did the Retail segment contribute in fiscal 2026?",
+       "ms": 135,
+       "detail": {
+        "ids": [
+         "d75fc5fe0-p36-c2",
+         "d75fc5fe0-p79-b1",
+         "d75fc5fe0-p241-t4",
+         "d75fc5fe0-p79-b2",
+         "d75fc5fe0-p320-t1",
+         "d75fc5fe0-p305-t1",
+         "d75fc5fe0-p356-b3",
+         "d75fc5fe0-p357-b1"
+        ],
+        "vector": [
+         "d75fc5fe0-p79-b1",
+         "d75fc5fe0-p241-t4",
+         "d75fc5fe0-p357-b1",
+         "d75fc5fe0-p320-t1",
+         "d75fc5fe0-p155-b1",
+         "d75fc5fe0-p36-c2",
+         "d75fc5fe0-p78-t1",
+         "d75fc5fe0-p255-b5"
+        ],
+        "bm25": [
+         "d75fc5fe0-p356-b3",
+         "d75fc5fe0-p36-c2",
+         "d75fc5fe0-p79-b2",
+         "d75fc5fe0-p82-b1",
+         "d75fc5fe0-p118-t2",
+         "d75fc5fe0-p59-t1",
+         "d75fc5fe0-p118-b2",
+         "d75fc5fe0-p79-b1"
+        ]
+       }
+      },
+      {
+       "step": "answer",
+       "input": "",
+       "ms": 2063,
+       "detail": {
+        "model": "openai/gpt-oss-120b",
+        "cached": true,
+        "problems": []
+       }
+      }
+     ],
+     "usage": {
+      "latency_ms": 140,
+      "input_tokens": 2803,
+      "output_tokens": 102,
+      "cost_usd": 0.000997,
+      "model": "groq:openai/gpt-oss-120b",
+      "cached": true
+     },
+     "retrieved_ids": [
+      "d75fc5fe0-p36-c2",
+      "d75fc5fe0-p79-b1",
+      "d75fc5fe0-p241-t4",
+      "d75fc5fe0-p79-b2",
+      "d75fc5fe0-p320-t1",
+      "d75fc5fe0-p305-t1",
+      "d75fc5fe0-p356-b3",
+      "d75fc5fe0-p357-b1"
+     ]
+    }
+   }
+  },
+  {
+   "question": "What share of its FY 2026 basic EPS did Infosys pay out as dividend per share?",
+   "answers": {
+    "A": {
+     "answer": "Not found in this document.",
+     "not_found": true,
+     "citations": [],
+     "computations": [],
+     "verified": true,
+     "warnings": [],
+     "trace": [
+      {
+       "step": "retrieve",
+       "input": "What share of its FY 2026 basic EPS did Infosys pay out as dividend per share?",
+       "ms": 95,
+       "detail": {
+        "ids": [
+         "d75fc5fe0-p17-b1",
+         "d75fc5fe0-p27-b4",
+         "d75fc5fe0-p37-b4",
+         "d75fc5fe0-p289-b1",
+         "d75fc5fe0-p17-b2",
+         "d75fc5fe0-p39-b1",
+         "d75fc5fe0-p322-b1",
+         "d75fc5fe0-p19-b1"
+        ],
+        "vector": [
+         "d75fc5fe0-p37-b4",
+         "d75fc5fe0-p17-b1",
+         "d75fc5fe0-p27-b4",
+         "d75fc5fe0-p19-b1",
+         "d75fc5fe0-p228-b1",
+         "d75fc5fe0-p120-b1",
+         "d75fc5fe0-p227-b1",
+         "d75fc5fe0-p55-b4"
+        ],
+        "bm25": [
+         "d75fc5fe0-p17-b2",
+         "d75fc5fe0-p39-b1",
+         "d75fc5fe0-p322-b1",
+         "d75fc5fe0-p345-b1",
+         "d75fc5fe0-p262-b2",
+         "d75fc5fe0-p211-b1",
+         "d75fc5fe0-p323-b2",
+         "d75fc5fe0-p193-b2"
+        ]
+       }
+      },
+      {
+       "step": "answer",
+       "input": "",
+       "ms": 2162,
+       "detail": {
+        "model": "openai/gpt-oss-120b",
+        "cached": true,
+        "problems": []
+       }
+      }
+     ],
+     "usage": {
+      "latency_ms": 96,
+      "input_tokens": 3102,
+      "output_tokens": 393,
+      "cost_usd": 0.001303,
+      "model": "groq:openai/gpt-oss-120b",
+      "cached": true
+     },
+     "retrieved_ids": [
+      "d75fc5fe0-p17-b1",
+      "d75fc5fe0-p27-b4",
+      "d75fc5fe0-p37-b4",
+      "d75fc5fe0-p289-b1",
+      "d75fc5fe0-p17-b2",
+      "d75fc5fe0-p39-b1",
+      "d75fc5fe0-p322-b1",
+      "d75fc5fe0-p19-b1"
+     ]
+    },
+    "B": {
+     "answer": "Not found in this document.",
+     "not_found": true,
+     "citations": [],
+     "computations": [],
+     "verified": true,
+     "warnings": [],
+     "trace": [
+      {
+       "step": "retrieve",
+       "input": "What share of its FY 2026 basic EPS did Infosys pay out as dividend per share?",
+       "ms": 136,
+       "detail": {
+        "ids": [
+         "d75fc5fe0-p17-b1",
+         "d75fc5fe0-p37-b4",
+         "d75fc5fe0-p17-b2",
+         "d75fc5fe0-p17-t1",
+         "d75fc5fe0-p120-c1",
+         "d75fc5fe0-p39-b1",
+         "d75fc5fe0-p27-b4",
+         "d75fc5fe0-p262-t3"
+        ],
+        "vector": [
+         "d75fc5fe0-p37-b4",
+         "d75fc5fe0-p17-b1",
+         "d75fc5fe0-p120-c1",
+         "d75fc5fe0-p27-b4",
+         "d75fc5fe0-p19-b1",
+         "d75fc5fe0-p228-b1",
+         "d75fc5fe0-p120-b1",
+         "d75fc5fe0-p227-b1"
+        ],
+        "bm25": [
+         "d75fc5fe0-p17-b2",
+         "d75fc5fe0-p17-t1",
+         "d75fc5fe0-p39-b1",
+         "d75fc5fe0-p262-t3",
+         "d75fc5fe0-p345-t1",
+         "d75fc5fe0-p345-b1",
+         "d75fc5fe0-p322-b1",
+         "d75fc5fe0-p262-t4"
+        ]
+       }
+      },
+      {
+       "step": "answer",
+       "input": "",
+       "ms": 3683,
+       "detail": {
+        "model": "openai/gpt-oss-120b",
+        "cached": true,
+        "problems": []
+       }
+      }
+     ],
+     "usage": {
+      "latency_ms": 136,
+      "input_tokens": 2777,
+      "output_tokens": 532,
+      "cost_usd": 0.001294,
+      "model": "groq:openai/gpt-oss-120b",
+      "cached": true
+     },
+     "retrieved_ids": [
+      "d75fc5fe0-p17-b1",
+      "d75fc5fe0-p37-b4",
+      "d75fc5fe0-p17-b2",
+      "d75fc5fe0-p17-t1",
+      "d75fc5fe0-p120-c1",
+      "d75fc5fe0-p39-b1",
+      "d75fc5fe0-p27-b4",
+      "d75fc5fe0-p262-t3"
+     ]
+    },
+    "agent": {
+     "answer": "Infosys paid out a dividend equal to 48 ₹ per share, which is about 67.06 % of its FY 2026 basic earnings per share of 71.58 ₹.",
+     "not_found": false,
+     "citations": [
+      {
+       "n": 3,
+       "evidence_id": "d75fc5fe0-p17-b2",
+       "page": 17,
+       "type": "text",
+       "bboxes": [
+        [
+         695.71,
+         305.84,
+         792.77,
+         359.55
+        ],
+        [
+         1032.11,
+         328.49,
+         1139.05,
+         359.59
+        ],
+        [
+         706.48,
+         359.53,
+         782.0,
+         371.55
+        ],
+        [
+         45.67,
+         361.0,
+         105.17,
+         376.89
+        ],
+        [
+         58.57,
+         392.43,
+         566.19,
+         403.43
+        ],
+        [
+         58.57,
+         407.36,
+         566.2,
+         418.18
+        ],
+        [
+         58.57,
+         422.11,
+         566.18,
+         432.93
+        ],
+        [
+         58.56,
+         436.86,
+         566.18,
+         447.68
+        ],
+        [
+         58.55,
+         451.61,
+         566.18,
+         462.43
+        ],
+        [
+         843.35,
+         457.2,
+         989.19,
+         471.87
+        ],
+        [
+         852.15,
+         471.21,
+         977.87,
+         485.87
+        ],
+        [
+         58.57,
+         476.3,
+         565.69,
+         487.3
+        ],
+        [
+         692.24,
+         488.15,
+         795.88,
+         500.37
+        ],
+        [
+         58.57,
+         491.24,
+         565.69,
+         502.05
+        ],
+        [
+         58.57,
+         505.98,
+         565.69,
+         516.8
+        ],
+        [
+         58.57,
+         520.74,
+         565.69,
+         531.55
+        ],
+        [
+         58.57,
+         535.49,
+         565.7,
+         546.3
+        ],
+        [
+         1027.53,
+         505.8,
+         1156.27,
+         550.52
+        ],
+        [
+         684.27,
+         497.65,
+         803.86,
+         551.37
+        ],
+        [
+         851.96,
+         507.42,
+         978.37,
+         561.14
+        ],
+        [
+         55.98,
+         557.16,
+         76.12,
+         566.18
+        ],
+        [
+         55.98,
+         568.91,
+         218.8,
+         577.93
+        ],
+        [
+         55.98,
+         580.67,
+         190.52,
+         589.68
+        ],
+        [
+         704.53,
+         653.29,
+         721.61,
+         662.3
+        ],
+        [
+         704.53,
+         665.04,
+         984.76,
+         674.05
+        ],
+        [
+         714.45,
+         674.04,
+         894.02,
+         683.05
+        ],
+        [
+         704.53,
+         685.79,
+         969.83,
+         694.8
+        ]
+       ],
+       "page_size": [
+        1224.0,
+        792.0
+       ],
+       "snippet": "81.8% of our India operations powered by\nfor the sixth consecutive year\nrenewable energy\nKey trends\nIn ₹ crore, except per equity share data* FY 2026 FY 2025 FY 2024 FY 2023 FY 2022\nRevenues 1,78,650 1,62,990 1,53,670 1,46,767 1,21,641\nNet profit# 29,440 26,713 26,233 24,095 22,1"
+      },
+      {
+       "n": 6,
+       "evidence_id": "d75fc5fe0-p39-b1",
+       "page": 39,
+       "type": "text",
+       "bboxes": [
+        [
+         51.02,
+         85.57,
+         160.89,
+         100.0
+        ],
+        [
+         51.02,
+         104.9,
+         323.89,
+         115.72
+        ],
+        [
+         307.64,
+         125.83,
+         507.34,
+         136.22
+        ],
+        [
+         263.8,
+         139.7,
+         300.29,
+         160.29
+        ],
+        [
+         313.92,
+         139.7,
+         353.35,
+         160.29
+        ],
+        [
+         365.53,
+         139.7,
+         406.41,
+         160.29
+        ],
+        [
+         422.97,
+         139.7,
+         459.46,
+         160.29
+        ],
+        [
+         473.09,
+         139.7,
+         512.52,
+         160.29
+        ],
+        [
+         524.7,
+         139.7,
+         565.58,
+         160.29
+        ],
+        [
+         279.91,
+         160.1,
+         298.53,
+         170.49
+        ],
+        [
+         323.86,
+         160.1,
+         351.59,
+         170.49
+        ],
+        [
+         439.08,
+         160.1,
+         457.71,
+         170.49
+        ],
+        [
+         483.03,
+         160.1,
+         510.76,
+         170.49
+        ],
+        [
+         55.03,
+         174.15,
+         509.6,
+         184.36
+        ],
+        [
+         55.03,
+         188.52,
+         509.59,
+         198.74
+        ],
+        [
+         55.03,
+         202.9,
+         456.54,
+         213.12
+        ],
+        [
+         55.03,
+         217.27,
+         562.65,
+         227.58
+        ],
+        [
+         53.86,
+         230.73,
+         457.7,
+         240.95
+        ],
+        [
+         52.44,
+         251.4,
+         69.5,
+         260.41
+        ],
+        [
+         51.02,
+         265.9,
+         556.94,
+         283.91
+        ],
+        [
+         51.02,
+         289.39,
+         315.12,
+         298.41
+        ],
+        [
+         51.02,
+         301.15,
+         210.66,
+         310.16
+        ],
+        [
+         51.02,
+         312.9,
+         545.85,
+         321.91
+        ],
+        [
+         62.36,
+         321.9,
+         555.04,
+         339.91
+        ]
+       ],
+       "page_size": [
+        612.0,
+        792.0
+       ],
+       "snippet": "Buyback and dividend\nThe Company recommended / declared buyback and dividend as under:\nFiscal 2026 Fiscal 2025\nDividend per share\nDividend payout (in\nBuyback (in ` crore)\nDividend per share\nDividend payout (in\nBuyback (in ` crore)\n(in `)\n` crore)\n(in `)\n` crore)\nInterim dividend "
+      }
+     ],
+     "computations": [
+      {
+       "expr": "(48/71.58)*100",
+       "result": 67.057837,
+       "evidence": [
+        3,
+        6
+       ]
+      }
+     ],
+     "verified": true,
+     "warnings": [],
+     "trace": [
+      {
+       "step": "route",
+       "input": "What share of its FY 2026 basic EPS did Infosys pay out as dividend per share?",
+       "ms": 0,
+       "detail": {
+        "to": "agent"
+       }
+      },
+      {
+       "step": "search_document",
+       "input": "What share of its FY 2026 basic EPS did Infosys pay out as dividend per share?",
+       "ms": 145,
+       "detail": {
+        "result": "search_document \"What share of its FY 2026 basic EPS did Infosys pay out as dividend per share?\": added evidence [1, 2, 3, 4, 5, 6, 7, 8]"
+       }
+      },
+      {
+       "step": "agent",
+       "input": "",
+       "ms": 1981,
+       "detail": {
+        "model": "openai/gpt-oss-120b",
+        "cached": true,
+        "plan": "Compute dividend payout share of basic EPS"
+       }
+      },
+      {
+       "step": "compute",
+       "input": "{\"expr\":\"(dividend/eps)*100\",\"inputs\":{\"dividend\":{\"value\":\"48.00\",\"evidence\":6},\"eps\":{\"value\":\"71.58\",\"evidence\":3}}}",
+       "ms": 1,
+       "detail": {
+        "result": "compute \"(dividend/eps)*100\" gave c1"
+       }
+      },
+      {
+       "step": "agent",
+       "input": "",
+       "ms": 1505,
+       "detail": {
+        "model": "openai/gpt-oss-120b",
+        "cached": true,
+        "plan": ""
+       }
+      },
+      {
+       "step": "verify",
+       "input": "",
+       "ms": 0,
+       "detail": {
+        "problems": []
+       }
+      }
+     ],
+     "usage": {
+      "latency_ms": 165,
+      "input_tokens": 6190,
+      "output_tokens": 747,
+      "cost_usd": 0.002573,
+      "model": "groq:openai/gpt-oss-120b",
+      "cached": true
+     },
+     "retrieved_ids": [
+      "d75fc5fe0-p17-b1",
+      "d75fc5fe0-p37-b4",
+      "d75fc5fe0-p17-b2",
+      "d75fc5fe0-p17-t1",
+      "d75fc5fe0-p120-c1",
+      "d75fc5fe0-p39-b1",
+      "d75fc5fe0-p27-b4",
+      "d75fc5fe0-p262-t3"
+     ]
+    }
+   }
+  },
+  {
+   "question": "Which firm is proposed as the company's new statutory auditor, and why is the auditor changing?",
+   "answers": {
+    "A": {
+     "answer": "The Board proposes BSR & Co. LLP (Chartered Accountants) as the new statutory auditor, to be appointed for a first term of five consecutive years. The change is driven by the mandatory auditor rotation requirements under Section 139 of the Companies Act, 2013.",
+     "not_found": false,
+     "citations": [
+      {
+       "n": 1,
+       "evidence_id": "d75fc5fe0-p44-b1",
+       "page": 44,
+       "type": "text",
+       "bboxes": [
+        [
+         45.35,
+         48.66,
+         110.25,
+         63.02
+        ],
+        [
+         45.35,
+         86.18,
+         145.58,
+         97.0
+        ],
+        [
+         314.5,
+         86.18,
+         554.19,
+         226.6
+        ],
+        [
+         314.51,
+         232.07,
+         387.25,
+         243.07
+        ],
+        [
+         314.5,
+         245.8,
+         553.01,
+         321.42
+        ]
+       ],
+       "page_size": [
+        612.0,
+        792.0
+       ],
+       "snippet": "Board's report\nThe directors confirm that:\n101248W/W-100022) (BSR & Co) as the statutory auditors of the Company. The Board of Directors at its meeting held on April 23, 2026 have approved the announcement of the Company’s intention to recommend the appointment of BSR & Co as the"
+      },
+      {
+       "n": 2,
+       "evidence_id": "d75fc5fe0-p44-b5",
+       "page": 44,
+       "type": "text",
+       "bboxes": [
+        [
+         45.35,
+         699.24,
+         288.0,
+         742.46
+        ],
+        [
+         45.35,
+         761.71,
+         560.98,
+         771.32
+        ]
+       ],
+       "page_size": [
+        612.0,
+        792.0
+       ],
+       "snippet": "Pursuant to the mandatory auditor rotation requirements under Section 139 of the Companies Act, 2013, the audit committee proposed its intent to recommend the appointment of BSR & Co. LLP, Chartered Accountants (Firm Registration No.\nInfosys Integrated Annual Report 2025-26 74"
+      },
+      {
+       "n": 6,
+       "evidence_id": "d75fc5fe0-p102-b2",
+       "page": 102,
+       "type": "text",
+       "bboxes": [
+        [
+         49.35,
+         286.69,
+         538.76,
+         297.84
+        ],
+        [
+         49.35,
+         301.37,
+         538.42,
+         312.52
+        ],
+        [
+         49.35,
+         316.06,
+         272.2,
+         327.21
+        ],
+        [
+         45.35,
+         347.59,
+         228.4,
+         359.98
+        ],
+        [
+         314.51,
+         348.16,
+         557.85,
+         402.18
+        ],
+        [
+         45.35,
+         362.46,
+         287.87,
+         405.68
+        ],
+        [
+         45.35,
+         408.49,
+         280.56,
+         462.51
+        ],
+        [
+         314.51,
+         404.99,
+         562.7,
+         480.61
+        ]
+       ],
+       "page_size": [
+        612.0,
+        792.0
+       ],
+       "snippet": "Reviewed annual compliance on Infosys’ US 401(k) retirement plans A\nReviewed the framework for effective communication between statutory auditors and those charged with governance (TCWG) P\nFrequency A Annually Q Quarterly P Periodically\nKey recommendations of the Committee\n• The "
+      }
+     ],
+     "computations": [],
+     "verified": true,
+     "warnings": [],
+     "trace": [
+      {
+       "step": "retrieve",
+       "input": "Which firm is proposed as the company's new statutory auditor, and why is the auditor changing?",
+       "ms": 100,
+       "detail": {
+        "ids": [
+         "d75fc5fe0-p44-b1",
+         "d75fc5fe0-p44-b5",
+         "d75fc5fe0-p44-b4",
+         "d75fc5fe0-p201-b2",
+         "d75fc5fe0-p282-b3",
+         "d75fc5fe0-p102-b2",
+         "d75fc5fe0-p201-b3",
+         "d75fc5fe0-p83-b2"
+        ],
+        "vector": [
+         "d75fc5fe0-p44-b1",
+         "d75fc5fe0-p44-b5",
+         "d75fc5fe0-p83-b2",
+         "d75fc5fe0-p131-b1",
+         "d75fc5fe0-p201-b2",
+         "d75fc5fe0-p282-b3",
+         "d75fc5fe0-p44-b4",
+         "d75fc5fe0-p102-b2"
+        ],
+        "bm25": [
+         "d75fc5fe0-p44-b1",
+         "d75fc5fe0-p44-b4",
+         "d75fc5fe0-p44-b3",
+         "d75fc5fe0-p118-b1",
+         "d75fc5fe0-p60-b1",
+         "d75fc5fe0-p44-b5",
+         "d75fc5fe0-p282-b3",
+         "d75fc5fe0-p201-b2"
+        ]
+       }
+      },
+      {
+       "step": "answer",
+       "input": "",
+       "ms": 21025,
+       "detail": {
+        "model": "openai/gpt-oss-120b",
+        "cached": true,
+        "problems": []
+       }
+      }
+     ],
+     "usage": {
+      "latency_ms": 105,
+      "input_tokens": 2489,
+      "output_tokens": 764,
+      "cost_usd": 0.001364,
+      "model": "groq:openai/gpt-oss-120b",
+      "cached": true
+     },
+     "retrieved_ids": [
+      "d75fc5fe0-p44-b1",
+      "d75fc5fe0-p44-b5",
+      "d75fc5fe0-p44-b4",
+      "d75fc5fe0-p201-b2",
+      "d75fc5fe0-p282-b3",
+      "d75fc5fe0-p102-b2",
+      "d75fc5fe0-p201-b3",
+      "d75fc5fe0-p83-b2"
+     ]
+    },
+    "B": {
+     "answer": "The Board proposes BSR & Co LLP (Chartered Accountants) as the new statutory auditor, and the change is being made to comply with the mandatory auditor‑rotation requirement under Section 139 of the Companies Act, 2013.",
+     "not_found": false,
+     "citations": [
+      {
+       "n": 1,
+       "evidence_id": "d75fc5fe0-p44-b1",
+       "page": 44,
+       "type": "text",
+       "bboxes": [
+        [
+         45.35,
+         48.66,
+         110.25,
+         63.02
+        ],
+        [
+         45.35,
+         86.18,
+         145.58,
+         97.0
+        ],
+        [
+         314.5,
+         86.18,
+         554.19,
+         226.6
+        ],
+        [
+         314.51,
+         232.07,
+         387.25,
+         243.07
+        ],
+        [
+         314.5,
+         245.8,
+         553.01,
+         321.42
+        ]
+       ],
+       "page_size": [
+        612.0,
+        792.0
+       ],
+       "snippet": "Board's report\nThe directors confirm that:\n101248W/W-100022) (BSR & Co) as the statutory auditors of the Company. The Board of Directors at its meeting held on April 23, 2026 have approved the announcement of the Company’s intention to recommend the appointment of BSR & Co as the"
+      },
+      {
+       "n": 2,
+       "evidence_id": "d75fc5fe0-p44-b5",
+       "page": 44,
+       "type": "text",
+       "bboxes": [
+        [
+         45.35,
+         699.24,
+         288.0,
+         742.46
+        ],
+        [
+         45.35,
+         761.71,
+         560.98,
+         771.32
+        ]
+       ],
+       "page_size": [
+        612.0,
+        792.0
+       ],
+       "snippet": "Pursuant to the mandatory auditor rotation requirements under Section 139 of the Companies Act, 2013, the audit committee proposed its intent to recommend the appointment of BSR & Co. LLP, Chartered Accountants (Firm Registration No.\nInfosys Integrated Annual Report 2025-26 74"
+      },
+      {
+       "n": 4,
+       "evidence_id": "d75fc5fe0-p102-b2",
+       "page": 102,
+       "type": "text",
+       "bboxes": [
+        [
+         49.35,
+         286.69,
+         538.76,
+         297.84
+        ],
+        [
+         49.35,
+         301.37,
+         538.42,
+         312.52
+        ],
+        [
+         49.35,
+         316.06,
+         272.2,
+         327.21
+        ],
+        [
+         45.35,
+         347.59,
+         228.4,
+         359.98
+        ],
+        [
+         314.51,
+         348.16,
+         557.85,
+         402.18
+        ],
+        [
+         45.35,
+         362.46,
+         287.87,
+         405.68
+        ],
+        [
+         45.35,
+         408.49,
+         280.56,
+         462.51
+        ],
+        [
+         314.51,
+         404.99,
+         562.7,
+         480.61
+        ]
+       ],
+       "page_size": [
+        612.0,
+        792.0
+       ],
+       "snippet": "Reviewed annual compliance on Infosys’ US 401(k) retirement plans A\nReviewed the framework for effective communication between statutory auditors and those charged with governance (TCWG) P\nFrequency A Annually Q Quarterly P Periodically\nKey recommendations of the Committee\n• The "
+      }
+     ],
+     "computations": [],
+     "verified": true,
+     "warnings": [],
+     "trace": [
+      {
+       "step": "retrieve",
+       "input": "Which firm is proposed as the company's new statutory auditor, and why is the auditor changing?",
+       "ms": 144,
+       "detail": {
+        "ids": [
+         "d75fc5fe0-p44-b1",
+         "d75fc5fe0-p44-b5",
+         "d75fc5fe0-p44-b4",
+         "d75fc5fe0-p102-b2",
+         "d75fc5fe0-p282-b3",
+         "d75fc5fe0-p201-b2",
+         "d75fc5fe0-p201-b3",
+         "d75fc5fe0-p83-b2"
+        ],
+        "vector": [
+         "d75fc5fe0-p44-b1",
+         "d75fc5fe0-p44-b5",
+         "d75fc5fe0-p83-b2",
+         "d75fc5fe0-p131-b1",
+         "d75fc5fe0-p201-b2",
+         "d75fc5fe0-p282-b3",
+         "d75fc5fe0-p44-b4",
+         "d75fc5fe0-p102-b2"
+        ],
+        "bm25": [
+         "d75fc5fe0-p44-b1",
+         "d75fc5fe0-p44-b4",
+         "d75fc5fe0-p44-b3",
+         "d75fc5fe0-p118-b1",
+         "d75fc5fe0-p44-b5",
+         "d75fc5fe0-p60-b1",
+         "d75fc5fe0-p102-b2",
+         "d75fc5fe0-p61-b1"
+        ]
+       }
+      },
+      {
+       "step": "answer",
+       "input": "",
+       "ms": 5361,
+       "detail": {
+        "model": "openai/gpt-oss-120b",
+        "cached": true,
+        "problems": []
+       }
+      }
+     ],
+     "usage": {
+      "latency_ms": 221,
+      "input_tokens": 2489,
+      "output_tokens": 556,
+      "cost_usd": 0.001216,
+      "model": "groq:openai/gpt-oss-120b",
+      "cached": true
+     },
+     "retrieved_ids": [
+      "d75fc5fe0-p44-b1",
+      "d75fc5fe0-p44-b5",
+      "d75fc5fe0-p44-b4",
+      "d75fc5fe0-p102-b2",
+      "d75fc5fe0-p282-b3",
+      "d75fc5fe0-p201-b2",
+      "d75fc5fe0-p201-b3",
+      "d75fc5fe0-p83-b2"
+     ]
+    },
+    "agent": {
+     "answer": "The Board proposes BSR & Co. LLP (BSR & Co) as the company’s new statutory auditor. The change is required by the mandatory auditor‑rotation provision under Section 139 of the Companies Act, 2013.",
+     "not_found": false,
+     "citations": [
+      {
+       "n": 1,
+       "evidence_id": "d75fc5fe0-p44-b1",
+       "page": 44,
+       "type": "text",
+       "bboxes": [
+        [
+         45.35,
+         48.66,
+         110.25,
+         63.02
+        ],
+        [
+         45.35,
+         86.18,
+         145.58,
+         97.0
+        ],
+        [
+         314.5,
+         86.18,
+         554.19,
+         226.6
+        ],
+        [
+         314.51,
+         232.07,
+         387.25,
+         243.07
+        ],
+        [
+         314.5,
+         245.8,
+         553.01,
+         321.42
+        ]
+       ],
+       "page_size": [
+        612.0,
+        792.0
+       ],
+       "snippet": "Board's report\nThe directors confirm that:\n101248W/W-100022) (BSR & Co) as the statutory auditors of the Company. The Board of Directors at its meeting held on April 23, 2026 have approved the announcement of the Company’s intention to recommend the appointment of BSR & Co as the"
+      },
+      {
+       "n": 2,
+       "evidence_id": "d75fc5fe0-p44-b5",
+       "page": 44,
+       "type": "text",
+       "bboxes": [
+        [
+         45.35,
+         699.24,
+         288.0,
+         742.46
+        ],
+        [
+         45.35,
+         761.71,
+         560.98,
+         771.32
+        ]
+       ],
+       "page_size": [
+        612.0,
+        792.0
+       ],
+       "snippet": "Pursuant to the mandatory auditor rotation requirements under Section 139 of the Companies Act, 2013, the audit committee proposed its intent to recommend the appointment of BSR & Co. LLP, Chartered Accountants (Firm Registration No.\nInfosys Integrated Annual Report 2025-26 74"
+      }
+     ],
+     "computations": [],
+     "verified": true,
+     "warnings": [],
+     "trace": [
+      {
+       "step": "route",
+       "input": "Which firm is proposed as the company's new statutory auditor, and why is the auditor changing?",
+       "ms": 0,
+       "detail": {
+        "to": "agent"
+       }
+      },
+      {
+       "step": "search_document",
+       "input": "Which firm is proposed as the company's new statutory auditor, and why is the auditor changing?",
+       "ms": 142,
+       "detail": {
+        "result": "search_document \"Which firm is proposed as the company's new statutory auditor, and why is the auditor changing?\": added evidence [1, 2, 3, 4, 5, 6, 7, 8]"
+       }
+      },
+      {
+       "step": "agent",
+       "input": "",
+       "ms": 1530,
+       "detail": {
+        "model": "openai/gpt-oss-120b",
+        "cached": true,
+        "plan": ""
+       }
+      },
+      {
+       "step": "verify",
+       "input": "",
+       "ms": 0,
+       "detail": {
+        "problems": []
+       }
+      }
+     ],
+     "usage": {
+      "latency_ms": 155,
+      "input_tokens": 2783,
+      "output_tokens": 339,
+      "cost_usd": 0.001159,
+      "model": "groq:openai/gpt-oss-120b",
+      "cached": true
+     },
+     "retrieved_ids": [
+      "d75fc5fe0-p44-b1",
+      "d75fc5fe0-p44-b5",
+      "d75fc5fe0-p44-b4",
+      "d75fc5fe0-p102-b2",
+      "d75fc5fe0-p282-b3",
+      "d75fc5fe0-p201-b2",
+      "d75fc5fe0-p201-b3",
+      "d75fc5fe0-p83-b2"
+     ]
+    }
+   }
+  },
+  {
+   "question": "How much rent does Infosys pay for its Mumbai office?",
+   "answers": {
+    "A": {
+     "answer": "Not found in this document.",
+     "not_found": true,
+     "citations": [],
+     "computations": [],
+     "verified": true,
+     "warnings": [],
+     "trace": [
+      {
+       "step": "retrieve",
+       "input": "How much rent does Infosys pay for its Mumbai office?",
+       "ms": 84,
+       "detail": {
+        "ids": [
+         "d75fc5fe0-p129-b2",
+         "d75fc5fe0-p222-b3",
+         "d75fc5fe0-p362-b2",
+         "d75fc5fe0-p3-b2",
+         "d75fc5fe0-p142-b1",
+         "d75fc5fe0-p63-b2",
+         "d75fc5fe0-p229-b2",
+         "d75fc5fe0-p3-b1"
+        ],
+        "vector": [
+         "d75fc5fe0-p222-b3",
+         "d75fc5fe0-p362-b2",
+         "d75fc5fe0-p142-b1",
+         "d75fc5fe0-p229-b2",
+         "d75fc5fe0-p17-b1",
+         "d75fc5fe0-p298-b5",
+         "d75fc5fe0-p275-b2",
+         "d75fc5fe0-p227-b1"
+        ],
+        "bm25": [
+         "d75fc5fe0-p129-b2",
+         "d75fc5fe0-p3-b2",
+         "d75fc5fe0-p63-b2",
+         "d75fc5fe0-p3-b1",
+         "d75fc5fe0-p346-b2",
+         "d75fc5fe0-p130-b1",
+         "d75fc5fe0-p125-b2",
+         "d75fc5fe0-p4-b1"
+        ]
+       }
+      },
+      {
+       "step": "answer",
+       "input": "",
+       "ms": 1953,
+       "detail": {
+        "model": "openai/gpt-oss-120b",
+        "cached": true,
+        "problems": []
+       }
+      }
+     ],
+     "usage": {
+      "latency_ms": 85,
+      "input_tokens": 2044,
+      "output_tokens": 170,
+      "cost_usd": 0.000795,
+      "model": "groq:openai/gpt-oss-120b",
+      "cached": true
+     },
+     "retrieved_ids": [
+      "d75fc5fe0-p129-b2",
+      "d75fc5fe0-p222-b3",
+      "d75fc5fe0-p362-b2",
+      "d75fc5fe0-p3-b2",
+      "d75fc5fe0-p142-b1",
+      "d75fc5fe0-p63-b2",
+      "d75fc5fe0-p229-b2",
+      "d75fc5fe0-p3-b1"
+     ]
+    },
+    "B": {
+     "answer": "Not found in this document.",
+     "not_found": true,
+     "citations": [],
+     "computations": [],
+     "verified": true,
+     "warnings": [],
+     "trace": [
+      {
+       "step": "retrieve",
+       "input": "How much rent does Infosys pay for its Mumbai office?",
+       "ms": 115,
+       "detail": {
+        "ids": [
+         "d75fc5fe0-p129-b2",
+         "d75fc5fe0-p222-b3",
+         "d75fc5fe0-p3-b2",
+         "d75fc5fe0-p362-b2",
+         "d75fc5fe0-p142-b1",
+         "d75fc5fe0-p63-b2",
+         "d75fc5fe0-p227-t1",
+         "d75fc5fe0-p179-b1"
+        ],
+        "vector": [
+         "d75fc5fe0-p222-b3",
+         "d75fc5fe0-p362-b2",
+         "d75fc5fe0-p142-b1",
+         "d75fc5fe0-p227-t1",
+         "d75fc5fe0-p229-b2",
+         "d75fc5fe0-p142-t1",
+         "d75fc5fe0-p17-b1",
+         "d75fc5fe0-p298-b5"
+        ],
+        "bm25": [
+         "d75fc5fe0-p3-b2",
+         "d75fc5fe0-p129-b2",
+         "d75fc5fe0-p63-b2",
+         "d75fc5fe0-p179-b1",
+         "d75fc5fe0-p62-t1",
+         "d75fc5fe0-p125-b2",
+         "d75fc5fe0-p44-b3",
+         "d75fc5fe0-p153-t2"
+        ]
+       }
+      },
+      {
+       "step": "answer",
+       "input": "",
+       "ms": 2878,
+       "detail": {
+        "model": "openai/gpt-oss-120b",
+        "cached": true,
+        "problems": []
+       }
+      }
+     ],
+     "usage": {
+      "latency_ms": 116,
+      "input_tokens": 2537,
+      "output_tokens": 175,
+      "cost_usd": 0.000961,
+      "model": "groq:openai/gpt-oss-120b",
+      "cached": true
+     },
+     "retrieved_ids": [
+      "d75fc5fe0-p129-b2",
+      "d75fc5fe0-p222-b3",
+      "d75fc5fe0-p3-b2",
+      "d75fc5fe0-p362-b2",
+      "d75fc5fe0-p142-b1",
+      "d75fc5fe0-p63-b2",
+      "d75fc5fe0-p227-t1",
+      "d75fc5fe0-p179-b1"
+     ]
+    },
+    "agent": {
+     "answer": "Not found in this document.",
+     "not_found": true,
+     "citations": [],
+     "computations": [],
+     "verified": true,
+     "warnings": [],
+     "trace": [
+      {
+       "step": "route",
+       "input": "How much rent does Infosys pay for its Mumbai office?",
+       "ms": 0,
+       "detail": {
+        "to": "single"
+       }
+      },
+      {
+       "step": "retrieve",
+       "input": "How much rent does Infosys pay for its Mumbai office?",
+       "ms": 121,
+       "detail": {
+        "ids": [
+         "d75fc5fe0-p129-b2",
+         "d75fc5fe0-p222-b3",
+         "d75fc5fe0-p3-b2",
+         "d75fc5fe0-p362-b2",
+         "d75fc5fe0-p142-b1",
+         "d75fc5fe0-p63-b2",
+         "d75fc5fe0-p227-t1",
+         "d75fc5fe0-p179-b1"
+        ],
+        "vector": [
+         "d75fc5fe0-p222-b3",
+         "d75fc5fe0-p362-b2",
+         "d75fc5fe0-p142-b1",
+         "d75fc5fe0-p227-t1",
+         "d75fc5fe0-p229-b2",
+         "d75fc5fe0-p142-t1",
+         "d75fc5fe0-p17-b1",
+         "d75fc5fe0-p298-b5"
+        ],
+        "bm25": [
+         "d75fc5fe0-p3-b2",
+         "d75fc5fe0-p129-b2",
+         "d75fc5fe0-p63-b2",
+         "d75fc5fe0-p179-b1",
+         "d75fc5fe0-p62-t1",
+         "d75fc5fe0-p125-b2",
+         "d75fc5fe0-p44-b3",
+         "d75fc5fe0-p153-t2"
+        ]
+       }
+      },
+      {
+       "step": "answer",
+       "input": "",
+       "ms": 2878,
+       "detail": {
+        "model": "openai/gpt-oss-120b",
+        "cached": true,
+        "problems": []
+       }
+      }
+     ],
+     "usage": {
+      "latency_ms": 121,
+      "input_tokens": 2537,
+      "output_tokens": 175,
+      "cost_usd": 0.000961,
+      "model": "groq:openai/gpt-oss-120b",
+      "cached": true
+     },
+     "retrieved_ids": [
+      "d75fc5fe0-p129-b2",
+      "d75fc5fe0-p222-b3",
+      "d75fc5fe0-p3-b2",
+      "d75fc5fe0-p362-b2",
+      "d75fc5fe0-p142-b1",
+      "d75fc5fe0-p63-b2",
+      "d75fc5fe0-p227-t1",
+      "d75fc5fe0-p179-b1"
+     ]
+    }
+   }
+  }
+ ],
+ "db120b49d": [
+  {
+   "question": "What percentage of HUL's turnover came from Home Care?",
+   "answers": {
+    "A": {
+     "answer": "37%",
+     "not_found": false,
+     "citations": [
+      {
+       "n": 3,
+       "evidence_id": "db120b49d-p5-b1",
+       "page": 5,
+       "type": "text",
+       "bboxes": [
+        [
+         1059.98,
+         33.27,
+         1139.53,
+         45.16
+        ],
+        [
+         51.02,
+         50.46,
+         317.64,
+         80.2
+        ],
+        [
+         51.02,
+         100.71,
+         512.14,
+         158.74
+        ],
+        [
+         377.42,
+         192.01,
+         995.99,
+         214.31
+        ],
+        [
+         343.31,
+         238.04,
+         401.5,
+         252.91
+        ],
+        [
+         860.63,
+         238.04,
+         931.29,
+         252.91
+        ],
+        [
+         343.31,
+         309.69,
+         420.75,
+         324.56
+        ],
+        [
+         860.89,
+         344.99,
+         1117.45,
+         359.86
+        ],
+        [
+         51.02,
+         418.1,
+         181.72,
+         455.28
+        ],
+        [
+         225.24,
+         418.1,
+         273.99,
+         455.28
+        ],
+        [
+         401.07,
+         418.1,
+         442.09,
+         455.28
+        ],
+        [
+         51.02,
+         452.06,
+         100.79,
+         469.53
+        ],
+        [
+         225.24,
+         452.06,
+         338.52,
+         469.53
+        ],
+        [
+         401.07,
+         452.06,
+         495.57,
+         469.53
+        ],
+        [
+         651.97,
+         422.26,
+         860.24,
+         469.53
+        ],
+        [
+         819.22,
+         422.26,
+         1089.54,
+         469.53
+        ],
+        [
+         85.44,
+         508.19,
+         228.3,
+         530.5
+        ],
+        [
+         686.39,
+         508.19,
+         728.82,
+         530.5
+        ],
+        [
+         651.97,
+         546.08,
+         701.88,
+         560.95
+        ],
+        [
+         50.66,
+         548.57,
+         95.67,
+         563.44
+        ],
+        [
+         218.27,
+         548.57,
+         366.2,
+         563.44
+        ],
+        [
+         335.93,
+         616.2,
+         371.73,
+         627.72
+        ],
+        [
+         651.97,
+         620.37,
+         831.09,
+         635.24
+        ],
+        [
+         50.57,
+         656.99,
+         140.56,
+         671.86
+        ],
+        [
+         228.48,
+         722.49,
+         500.22,
+         770.47
+        ],
+        [
+         51.02,
+         723.49,
+         174.0,
+         770.76
+        ],
+        [
+         651.97,
+         725.32,
+         932.49,
+         772.6
+        ],
+        [
+         995.77,
+         725.32,
+         1090.27,
+         772.6
+        ],
+        [
+         51.02,
+         799.49,
+         1139.53,
+         823.85
+        ],
+        [
+         1124.7,
+         806.01,
+         1139.53,
+         823.85
+        ],
+        [
+         99.86,
+         806.16,
+         219.39,
+         824.2
+        ]
+       ],
+       "page_size": [
+        1190.550048828125,
+        841.8900146484375
+       ],
+       "snippet": "Corporate Overview\nWide and Resilient Portfolio\nWith a legacy that has withstood the test of time, we offer a wide portfolio of 50 brands across 15 FMCG categories. Our products are thoughtfully designed to meet the diverse needs of Indian consumers, across all preferences and li"
+      }
+     ],
+     "computations": [],
+     "verified": true,
+     "warnings": [],
+     "trace": [
+      {
+       "step": "retrieve",
+       "input": "What percentage of HUL's turnover came from Home Care?",
+       "ms": 305,
+       "detail": {
+        "ids": [
+         "db120b49d-p24-b2",
+         "db120b49d-p73-b5",
+         "db120b49d-p5-b1",
+         "db120b49d-p72-b1",
+         "db120b49d-p38-b3",
+         "db120b49d-p102-b2",
+         "db120b49d-p12-b1",
+         "db120b49d-p48-b6"
+        ],
+        "vector": [
+         "db120b49d-p73-b5",
+         "db120b49d-p24-b2",
+         "db120b49d-p38-b3",
+         "db120b49d-p12-b1",
+         "db120b49d-p86-b2",
+         "db120b49d-p38-b4",
+         "db120b49d-p43-b2",
+         "db120b49d-p38-b2"
+        ],
+        "bm25": [
+         "db120b49d-p72-b1",
+         "db120b49d-p5-b1",
+         "db120b49d-p102-b2",
+         "db120b49d-p48-b6",
+         "db120b49d-p48-b1",
+         "db120b49d-p24-b2",
+         "db120b49d-p239-b4",
+         "db120b49d-p239-b2"
+        ]
+       }
+      },
+      {
+       "step": "answer",
+       "input": "",
+       "ms": 2140,
+       "detail": {
+        "model": "openai/gpt-oss-120b",
+        "cached": true,
+        "problems": []
+       }
+      }
+     ],
+     "usage": {
+      "latency_ms": 310,
+      "input_tokens": 3106,
+      "output_tokens": 244,
+      "cost_usd": 0.001198,
+      "model": "groq:openai/gpt-oss-120b",
+      "cached": true
+     },
+     "retrieved_ids": [
+      "db120b49d-p24-b2",
+      "db120b49d-p73-b5",
+      "db120b49d-p5-b1",
+      "db120b49d-p72-b1",
+      "db120b49d-p38-b3",
+      "db120b49d-p102-b2",
+      "db120b49d-p12-b1",
+      "db120b49d-p48-b6"
+     ]
+    },
+    "B": {
+     "answer": "Home Care contributed 37% of HUL's turnover.",
+     "not_found": false,
+     "citations": [
+      {
+       "n": 7,
+       "evidence_id": "db120b49d-p5-b1",
+       "page": 5,
+       "type": "text",
+       "bboxes": [
+        [
+         1059.98,
+         33.27,
+         1139.53,
+         45.16
+        ],
+        [
+         51.02,
+         50.46,
+         317.64,
+         80.2
+        ],
+        [
+         51.02,
+         100.71,
+         512.14,
+         158.74
+        ],
+        [
+         377.42,
+         192.01,
+         995.99,
+         214.31
+        ],
+        [
+         343.31,
+         238.04,
+         401.5,
+         252.91
+        ],
+        [
+         860.63,
+         238.04,
+         931.29,
+         252.91
+        ],
+        [
+         343.31,
+         309.69,
+         420.75,
+         324.56
+        ],
+        [
+         860.89,
+         344.99,
+         1117.45,
+         359.86
+        ],
+        [
+         51.02,
+         418.1,
+         181.72,
+         455.28
+        ],
+        [
+         225.24,
+         418.1,
+         273.99,
+         455.28
+        ],
+        [
+         401.07,
+         418.1,
+         442.09,
+         455.28
+        ],
+        [
+         51.02,
+         452.06,
+         100.79,
+         469.53
+        ],
+        [
+         225.24,
+         452.06,
+         338.52,
+         469.53
+        ],
+        [
+         401.07,
+         452.06,
+         495.57,
+         469.53
+        ],
+        [
+         651.97,
+         422.26,
+         860.24,
+         469.53
+        ],
+        [
+         819.22,
+         422.26,
+         1089.54,
+         469.53
+        ],
+        [
+         85.44,
+         508.19,
+         228.3,
+         530.5
+        ],
+        [
+         686.39,
+         508.19,
+         728.82,
+         530.5
+        ],
+        [
+         651.97,
+         546.08,
+         701.88,
+         560.95
+        ],
+        [
+         50.66,
+         548.57,
+         95.67,
+         563.44
+        ],
+        [
+         218.27,
+         548.57,
+         366.2,
+         563.44
+        ],
+        [
+         335.93,
+         616.2,
+         371.73,
+         627.72
+        ],
+        [
+         651.97,
+         620.37,
+         831.09,
+         635.24
+        ],
+        [
+         50.57,
+         656.99,
+         140.56,
+         671.86
+        ],
+        [
+         228.48,
+         722.49,
+         500.22,
+         770.47
+        ],
+        [
+         51.02,
+         723.49,
+         174.0,
+         770.76
+        ],
+        [
+         651.97,
+         725.32,
+         932.49,
+         772.6
+        ],
+        [
+         995.77,
+         725.32,
+         1090.27,
+         772.6
+        ],
+        [
+         51.02,
+         799.49,
+         1139.53,
+         823.85
+        ],
+        [
+         1124.7,
+         806.01,
+         1139.53,
+         823.85
+        ],
+        [
+         99.86,
+         806.16,
+         219.39,
+         824.2
+        ]
+       ],
+       "page_size": [
+        1190.550048828125,
+        841.8900146484375
+       ],
+       "snippet": "Corporate Overview\nWide and Resilient Portfolio\nWith a legacy that has withstood the test of time, we offer a wide portfolio of 50 brands across 15 FMCG categories. Our products are thoughtfully designed to meet the diverse needs of Indian consumers, across all preferences and li"
+      }
+     ],
+     "computations": [],
+     "verified": true,
+     "warnings": [],
+     "trace": [
+      {
+       "step": "retrieve",
+       "input": "What percentage of HUL's turnover came from Home Care?",
+       "ms": 431,
+       "detail": {
+        "ids": [
+         "db120b49d-p24-b2",
+         "db120b49d-p73-t3",
+         "db120b49d-p72-b1",
+         "db120b49d-p73-b5",
+         "db120b49d-p102-t1",
+         "db120b49d-p86-t2",
+         "db120b49d-p5-b1",
+         "db120b49d-p38-b3"
+        ],
+        "vector": [
+         "db120b49d-p73-t3",
+         "db120b49d-p73-b5",
+         "db120b49d-p86-t2",
+         "db120b49d-p24-b2",
+         "db120b49d-p38-b3",
+         "db120b49d-p12-b1",
+         "db120b49d-p86-b2",
+         "db120b49d-p38-b4"
+        ],
+        "bm25": [
+         "db120b49d-p72-b1",
+         "db120b49d-p102-t1",
+         "db120b49d-p5-b1",
+         "db120b49d-p24-b2",
+         "db120b49d-p102-b2",
+         "db120b49d-p48-b1",
+         "db120b49d-p239-b2",
+         "db120b49d-p70-t1"
+        ]
+       }
+      },
+      {
+       "step": "answer",
+       "input": "",
+       "ms": 2624,
+       "detail": {
+        "model": "openai/gpt-oss-120b",
+        "cached": true,
+        "problems": []
+       }
+      }
+     ],
+     "usage": {
+      "latency_ms": 435,
+      "input_tokens": 3261,
+      "output_tokens": 348,
+      "cost_usd": 0.001323,
+      "model": "groq:openai/gpt-oss-120b",
+      "cached": true
+     },
+     "retrieved_ids": [
+      "db120b49d-p24-b2",
+      "db120b49d-p73-t3",
+      "db120b49d-p72-b1",
+      "db120b49d-p73-b5",
+      "db120b49d-p102-t1",
+      "db120b49d-p86-t2",
+      "db120b49d-p5-b1",
+      "db120b49d-p38-b3"
+     ]
+    },
+    "agent": {
+     "answer": "Home Care contributed 37% of HUL's turnover.",
+     "not_found": false,
+     "citations": [
+      {
+       "n": 7,
+       "evidence_id": "db120b49d-p5-b1",
+       "page": 5,
+       "type": "text",
+       "bboxes": [
+        [
+         1059.98,
+         33.27,
+         1139.53,
+         45.16
+        ],
+        [
+         51.02,
+         50.46,
+         317.64,
+         80.2
+        ],
+        [
+         51.02,
+         100.71,
+         512.14,
+         158.74
+        ],
+        [
+         377.42,
+         192.01,
+         995.99,
+         214.31
+        ],
+        [
+         343.31,
+         238.04,
+         401.5,
+         252.91
+        ],
+        [
+         860.63,
+         238.04,
+         931.29,
+         252.91
+        ],
+        [
+         343.31,
+         309.69,
+         420.75,
+         324.56
+        ],
+        [
+         860.89,
+         344.99,
+         1117.45,
+         359.86
+        ],
+        [
+         51.02,
+         418.1,
+         181.72,
+         455.28
+        ],
+        [
+         225.24,
+         418.1,
+         273.99,
+         455.28
+        ],
+        [
+         401.07,
+         418.1,
+         442.09,
+         455.28
+        ],
+        [
+         51.02,
+         452.06,
+         100.79,
+         469.53
+        ],
+        [
+         225.24,
+         452.06,
+         338.52,
+         469.53
+        ],
+        [
+         401.07,
+         452.06,
+         495.57,
+         469.53
+        ],
+        [
+         651.97,
+         422.26,
+         860.24,
+         469.53
+        ],
+        [
+         819.22,
+         422.26,
+         1089.54,
+         469.53
+        ],
+        [
+         85.44,
+         508.19,
+         228.3,
+         530.5
+        ],
+        [
+         686.39,
+         508.19,
+         728.82,
+         530.5
+        ],
+        [
+         651.97,
+         546.08,
+         701.88,
+         560.95
+        ],
+        [
+         50.66,
+         548.57,
+         95.67,
+         563.44
+        ],
+        [
+         218.27,
+         548.57,
+         366.2,
+         563.44
+        ],
+        [
+         335.93,
+         616.2,
+         371.73,
+         627.72
+        ],
+        [
+         651.97,
+         620.37,
+         831.09,
+         635.24
+        ],
+        [
+         50.57,
+         656.99,
+         140.56,
+         671.86
+        ],
+        [
+         228.48,
+         722.49,
+         500.22,
+         770.47
+        ],
+        [
+         51.02,
+         723.49,
+         174.0,
+         770.76
+        ],
+        [
+         651.97,
+         725.32,
+         932.49,
+         772.6
+        ],
+        [
+         995.77,
+         725.32,
+         1090.27,
+         772.6
+        ],
+        [
+         51.02,
+         799.49,
+         1139.53,
+         823.85
+        ],
+        [
+         1124.7,
+         806.01,
+         1139.53,
+         823.85
+        ],
+        [
+         99.86,
+         806.16,
+         219.39,
+         824.2
+        ]
+       ],
+       "page_size": [
+        1190.550048828125,
+        841.8900146484375
+       ],
+       "snippet": "Corporate Overview\nWide and Resilient Portfolio\nWith a legacy that has withstood the test of time, we offer a wide portfolio of 50 brands across 15 FMCG categories. Our products are thoughtfully designed to meet the diverse needs of Indian consumers, across all preferences and li"
+      }
+     ],
+     "computations": [],
+     "verified": true,
+     "warnings": [],
+     "trace": [
+      {
+       "step": "route",
+       "input": "What percentage of HUL's turnover came from Home Care?",
+       "ms": 0,
+       "detail": {
+        "to": "single"
+       }
+      },
+      {
+       "step": "retrieve",
+       "input": "What percentage of HUL's turnover came from Home Care?",
+       "ms": 121,
+       "detail": {
+        "ids": [
+         "db120b49d-p24-b2",
+         "db120b49d-p73-t3",
+         "db120b49d-p72-b1",
+         "db120b49d-p73-b5",
+         "db120b49d-p102-t1",
+         "db120b49d-p86-t2",
+         "db120b49d-p5-b1",
+         "db120b49d-p38-b3"
+        ],
+        "vector": [
+         "db120b49d-p73-t3",
+         "db120b49d-p73-b5",
+         "db120b49d-p86-t2",
+         "db120b49d-p24-b2",
+         "db120b49d-p38-b3",
+         "db120b49d-p12-b1",
+         "db120b49d-p86-b2",
+         "db120b49d-p38-b4"
+        ],
+        "bm25": [
+         "db120b49d-p72-b1",
+         "db120b49d-p102-t1",
+         "db120b49d-p5-b1",
+         "db120b49d-p24-b2",
+         "db120b49d-p102-b2",
+         "db120b49d-p48-b1",
+         "db120b49d-p239-b2",
+         "db120b49d-p70-t1"
+        ]
+       }
+      },
+      {
+       "step": "answer",
+       "input": "",
+       "ms": 2624,
+       "detail": {
+        "model": "openai/gpt-oss-120b",
+        "cached": true,
+        "problems": []
+       }
+      }
+     ],
+     "usage": {
+      "latency_ms": 125,
+      "input_tokens": 3261,
+      "output_tokens": 348,
+      "cost_usd": 0.001323,
+      "model": "groq:openai/gpt-oss-120b",
+      "cached": true
+     },
+     "retrieved_ids": [
+      "db120b49d-p24-b2",
+      "db120b49d-p73-t3",
+      "db120b49d-p72-b1",
+      "db120b49d-p73-b5",
+      "db120b49d-p102-t1",
+      "db120b49d-p86-t2",
+      "db120b49d-p5-b1",
+      "db120b49d-p38-b3"
+     ]
+    }
+   }
+  },
+  {
+   "question": "How much did HUL's capital expenditure change from FY 2024-25 to FY 2025-26?",
+   "answers": {
+    "A": {
+     "answer": "Not found in this document.",
+     "not_found": true,
+     "citations": [],
+     "computations": [],
+     "verified": true,
+     "warnings": [],
+     "trace": [
+      {
+       "step": "retrieve",
+       "input": "How much did HUL's capital expenditure change from FY 2024-25 to FY 2025-26?",
+       "ms": 89,
+       "detail": {
+        "ids": [
+         "db120b49d-p210-b3",
+         "db120b49d-p221-b1",
+         "db120b49d-p228-b2",
+         "db120b49d-p171-b3",
+         "db120b49d-p49-b1",
+         "db120b49d-p43-b1",
+         "db120b49d-p57-b2",
+         "db120b49d-p198-b3"
+        ],
+        "vector": [
+         "db120b49d-p221-b1",
+         "db120b49d-p171-b3",
+         "db120b49d-p43-b1",
+         "db120b49d-p198-b3",
+         "db120b49d-p11-b3",
+         "db120b49d-p166-b2",
+         "db120b49d-p151-b1",
+         "db120b49d-p169-b3"
+        ],
+        "bm25": [
+         "db120b49d-p228-b2",
+         "db120b49d-p49-b1",
+         "db120b49d-p57-b2",
+         "db120b49d-p81-b1",
+         "db120b49d-p169-b4",
+         "db120b49d-p87-b3",
+         "db120b49d-p210-b3",
+         "db120b49d-p51-b2"
+        ]
+       }
+      },
+      {
+       "step": "answer",
+       "input": "",
+       "ms": 2551,
+       "detail": {
+        "model": "openai/gpt-oss-120b",
+        "cached": true,
+        "problems": []
+       }
+      }
+     ],
+     "usage": {
+      "latency_ms": 89,
+      "input_tokens": 2982,
+      "output_tokens": 436,
+      "cost_usd": 0.001294,
+      "model": "groq:openai/gpt-oss-120b",
+      "cached": true
+     },
+     "retrieved_ids": [
+      "db120b49d-p210-b3",
+      "db120b49d-p221-b1",
+      "db120b49d-p228-b2",
+      "db120b49d-p171-b3",
+      "db120b49d-p49-b1",
+      "db120b49d-p43-b1",
+      "db120b49d-p57-b2",
+      "db120b49d-p198-b3"
+     ]
+    },
+    "B": {
+     "answer": "Not found in this document.",
+     "not_found": true,
+     "citations": [],
+     "computations": [],
+     "verified": true,
+     "warnings": [],
+     "trace": [
+      {
+       "step": "retrieve",
+       "input": "How much did HUL's capital expenditure change from FY 2024-25 to FY 2025-26?",
+       "ms": 134,
+       "detail": {
+        "ids": [
+         "db120b49d-p210-b3",
+         "db120b49d-p221-b1",
+         "db120b49d-p228-b2",
+         "db120b49d-p171-t4",
+         "db120b49d-p49-t1",
+         "db120b49d-p171-b3",
+         "db120b49d-p81-t1",
+         "db120b49d-p43-b1"
+        ],
+        "vector": [
+         "db120b49d-p221-b1",
+         "db120b49d-p171-t4",
+         "db120b49d-p171-b3",
+         "db120b49d-p43-b1",
+         "db120b49d-p221-t1",
+         "db120b49d-p198-b3",
+         "db120b49d-p11-b3",
+         "db120b49d-p166-b2"
+        ],
+        "bm25": [
+         "db120b49d-p228-b2",
+         "db120b49d-p49-t1",
+         "db120b49d-p81-t1",
+         "db120b49d-p49-b1",
+         "db120b49d-p57-t1",
+         "db120b49d-p57-b2",
+         "db120b49d-p169-b4",
+         "db120b49d-p51-b2"
+        ]
+       }
+      },
+      {
+       "step": "answer",
+       "input": "",
+       "ms": 3186,
+       "detail": {
+        "model": "openai/gpt-oss-120b",
+        "cached": true,
+        "problems": []
+       }
+      }
+     ],
+     "usage": {
+      "latency_ms": 135,
+      "input_tokens": 2973,
+      "output_tokens": 715,
+      "cost_usd": 0.001489,
+      "model": "groq:openai/gpt-oss-120b",
+      "cached": true
+     },
+     "retrieved_ids": [
+      "db120b49d-p210-b3",
+      "db120b49d-p221-b1",
+      "db120b49d-p228-b2",
+      "db120b49d-p171-t4",
+      "db120b49d-p49-t1",
+      "db120b49d-p171-b3",
+      "db120b49d-p81-t1",
+      "db120b49d-p43-b1"
+     ]
+    },
+    "agent": {
+     "answer": "HUL's capital expenditure rose from ₹1,149 crore in FY 2024‑25 to ₹1,274 crore in FY 2025‑26, a change of ₹125 crore.",
+     "not_found": false,
+     "citations": [
+      {
+       "n": 5,
+       "evidence_id": "db120b49d-p49-t1",
+       "page": 49,
+       "type": "table",
+       "bboxes": [
+        [
+         52.44,
+         292.27,
+         286.31,
+         354.6
+        ]
+       ],
+       "page_size": [
+        1190.550048828125,
+        841.8900146484375
+       ],
+       "snippet": "Table on page 49: The Company manages cash and cash flow processes assiduously, involving all parts of the business. The table below sets out the details of capital exp\n|  |  | (₹ in crores) |\n|  |  |  |\n|  | FY 2025-26 | FY 2024-25 |\n| Capital Expenditure (including Intangible A"
+      }
+     ],
+     "computations": [
+      {
+       "expr": "1274 - 1149",
+       "result": 125.0,
+       "evidence": [
+        5
+       ]
+      }
+     ],
+     "verified": true,
+     "warnings": [],
+     "trace": [
+      {
+       "step": "route",
+       "input": "How much did HUL's capital expenditure change from FY 2024-25 to FY 2025-26?",
+       "ms": 0,
+       "detail": {
+        "to": "agent"
+       }
+      },
+      {
+       "step": "search_document",
+       "input": "How much did HUL's capital expenditure change from FY 2024-25 to FY 2025-26?",
+       "ms": 130,
+       "detail": {
+        "result": "search_document \"How much did HUL's capital expenditure change from FY 2024-25 to FY 2025-26?\": added evidence [1, 2, 3, 4, 5, 6, 7, 8]"
+       }
+      },
+      {
+       "step": "agent",
+       "input": "",
+       "ms": 1770,
+       "detail": {
+        "model": "openai/gpt-oss-120b",
+        "cached": true,
+        "plan": "Calculate the change in capital expenditure using the figures from evidence 5"
+       }
+      },
+      {
+       "step": "compute",
+       "input": "{\"expr\":\"new - old\",\"inputs\":{\"new\":{\"value\":\"1,274\",\"evidence\":5},\"old\":{\"value\":\"1,149\",\"evidence\":5}}}",
+       "ms": 0,
+       "detail": {
+        "result": "compute \"new - old\" gave c1"
+       }
+      },
+      {
+       "step": "agent",
+       "input": "",
+       "ms": 1477,
+       "detail": {
+        "model": "openai/gpt-oss-120b",
+        "cached": true,
+        "plan": ""
+       }
+      },
+      {
+       "step": "verify",
+       "input": "",
+       "ms": 0,
+       "detail": {
+        "problems": []
+       }
+      }
+     ],
+     "usage": {
+      "latency_ms": 145,
+      "input_tokens": 6572,
+      "output_tokens": 710,
+      "cost_usd": 0.002673,
+      "model": "groq:openai/gpt-oss-120b",
+      "cached": true
+     },
+     "retrieved_ids": [
+      "db120b49d-p210-b3",
+      "db120b49d-p221-b1",
+      "db120b49d-p228-b2",
+      "db120b49d-p171-t4",
+      "db120b49d-p49-t1",
+      "db120b49d-p171-b3",
+      "db120b49d-p81-t1",
+      "db120b49d-p43-b1"
+     ]
+    }
+   }
+  },
+  {
+   "question": "How many manufacturing plants does HUL have in India?",
+   "answers": {
+    "A": {
+     "answer": "HUL has 25 manufacturing plants in India.",
+     "not_found": false,
+     "citations": [
+      {
+       "n": 1,
+       "evidence_id": "db120b49d-p72-b3",
+       "page": 72,
+       "type": "text",
+       "bboxes": [
+        [
+         58.37,
+         486.33,
+         128.8,
+         499.71
+        ],
+        [
+         691.66,
+         497.16,
+         725.7,
+         509.8
+        ],
+        [
+         51.02,
+         503.34,
+         441.32,
+         515.71
+        ],
+        [
+         699.1,
+         509.37,
+         1119.76,
+         522.01
+        ],
+        [
+         73.7,
+         530.3,
+         505.31,
+         542.19
+        ],
+        [
+         698.97,
+         522.48,
+         1119.76,
+         547.17
+        ],
+        [
+         651.97,
+         551.2,
+         979.67,
+         561.15
+        ],
+        [
+         70.87,
+         552.37,
+         500.81,
+         565.02
+        ],
+        [
+         70.87,
+         565.48,
+         497.64,
+         578.13
+        ],
+        [
+         51.02,
+         588.51,
+         212.0,
+         600.89
+        ],
+        [
+         51.02,
+         604.76,
+         173.72,
+         617.14
+        ],
+        [
+         458.28,
+         594.32,
+         525.9,
+         617.23
+        ],
+        [
+         704.41,
+         607.01,
+         747.31,
+         639.73
+        ],
+        [
+         704.41,
+         645.38,
+         791.14,
+         668.75
+        ],
+        [
+         273.99,
+         666.05,
+         323.72,
+         677.82
+        ],
+        [
+         429.83,
+         686.42,
+         462.54,
+         698.2
+        ],
+        [
+         102.41,
+         725.37,
+         149.51,
+         736.86
+        ],
+        [
+         70.3,
+         747.22,
+         385.79,
+         759.29
+        ],
+        [
+         80.08,
+         760.02,
+         117.35,
+         770.43
+        ],
+        [
+         80.08,
+         770.18,
+         540.89,
+         797.12
+        ],
+        [
+         51.02,
+         806.01,
+         1139.53,
+         824.2
+        ]
+       ],
+       "page_size": [
+        1190.550048828125,
+        841.8900146484375
+       ],
+       "snippet": "III. Operations\nWorkers\nIII-18. Number of locations where plants and/or operations/offices of the entity are situated:\n4 Permanent (F) 10,286 9,446 91.8% 840 8.2%\nLocation Number of plants Number of offices Total\n5 Other than permanent (G) 7,204 6,629 92.0% 575 8.0% 6 Total worke"
+      }
+     ],
+     "computations": [],
+     "verified": true,
+     "warnings": [],
+     "trace": [
+      {
+       "step": "retrieve",
+       "input": "How many manufacturing plants does HUL have in India?",
+       "ms": 83,
+       "detail": {
+        "ids": [
+         "db120b49d-p72-b3",
+         "db120b49d-p36-b3",
+         "db120b49d-p4-b1",
+         "db120b49d-p4-b2",
+         "db120b49d-p98-b2",
+         "db120b49d-p26-b1",
+         "db120b49d-p93-b3",
+         "db120b49d-p32-b3"
+        ],
+        "vector": [
+         "db120b49d-p4-b1",
+         "db120b49d-p4-b2",
+         "db120b49d-p26-b1",
+         "db120b49d-p32-b3",
+         "db120b49d-p39-b1",
+         "db120b49d-p35-b2",
+         "db120b49d-p43-b2",
+         "db120b49d-p9-b4"
+        ],
+        "bm25": [
+         "db120b49d-p72-b3",
+         "db120b49d-p98-b2",
+         "db120b49d-p93-b3",
+         "db120b49d-p36-b2",
+         "db120b49d-p75-b1",
+         "db120b49d-p48-b3",
+         "db120b49d-p97-b4",
+         "db120b49d-p98-b3"
+        ]
+       }
+      },
+      {
+       "step": "answer",
+       "input": "",
+       "ms": 2505,
+       "detail": {
+        "model": "openai/gpt-oss-120b",
+        "cached": true,
+        "problems": []
+       }
+      }
+     ],
+     "usage": {
+      "latency_ms": 88,
+      "input_tokens": 2800,
+      "output_tokens": 328,
+      "cost_usd": 0.001157,
+      "model": "groq:openai/gpt-oss-120b",
+      "cached": true
+     },
+     "retrieved_ids": [
+      "db120b49d-p72-b3",
+      "db120b49d-p36-b3",
+      "db120b49d-p4-b1",
+      "db120b49d-p4-b2",
+      "db120b49d-p98-b2",
+      "db120b49d-p26-b1",
+      "db120b49d-p93-b3",
+      "db120b49d-p32-b3"
+     ]
+    },
+    "B": {
+     "answer": "HUL has 25 manufacturing plants in India.",
+     "not_found": false,
+     "citations": [
+      {
+       "n": 3,
+       "evidence_id": "db120b49d-p72-b3",
+       "page": 72,
+       "type": "text",
+       "bboxes": [
+        [
+         58.37,
+         486.33,
+         128.8,
+         499.71
+        ],
+        [
+         691.66,
+         497.16,
+         725.7,
+         509.8
+        ],
+        [
+         51.02,
+         503.34,
+         441.32,
+         515.71
+        ],
+        [
+         699.1,
+         509.37,
+         1119.76,
+         522.01
+        ],
+        [
+         73.7,
+         530.3,
+         505.31,
+         542.19
+        ],
+        [
+         698.97,
+         522.48,
+         1119.76,
+         547.17
+        ],
+        [
+         651.97,
+         551.2,
+         979.67,
+         561.15
+        ],
+        [
+         70.87,
+         552.37,
+         500.81,
+         565.02
+        ],
+        [
+         70.87,
+         565.48,
+         497.64,
+         578.13
+        ],
+        [
+         51.02,
+         588.51,
+         212.0,
+         600.89
+        ],
+        [
+         51.02,
+         604.76,
+         173.72,
+         617.14
+        ],
+        [
+         458.28,
+         594.32,
+         525.9,
+         617.23
+        ],
+        [
+         704.41,
+         607.01,
+         747.31,
+         639.73
+        ],
+        [
+         704.41,
+         645.38,
+         791.14,
+         668.75
+        ],
+        [
+         273.99,
+         666.05,
+         323.72,
+         677.82
+        ],
+        [
+         429.83,
+         686.42,
+         462.54,
+         698.2
+        ],
+        [
+         102.41,
+         725.37,
+         149.51,
+         736.86
+        ],
+        [
+         70.3,
+         747.22,
+         385.79,
+         759.29
+        ],
+        [
+         80.08,
+         760.02,
+         117.35,
+         770.43
+        ],
+        [
+         80.08,
+         770.18,
+         540.89,
+         797.12
+        ],
+        [
+         51.02,
+         806.01,
+         1139.53,
+         824.2
+        ]
+       ],
+       "page_size": [
+        1190.550048828125,
+        841.8900146484375
+       ],
+       "snippet": "III. Operations\nWorkers\nIII-18. Number of locations where plants and/or operations/offices of the entity are situated:\n4 Permanent (F) 10,286 9,446 91.8% 840 8.2%\nLocation Number of plants Number of offices Total\n5 Other than permanent (G) 7,204 6,629 92.0% 575 8.0% 6 Total worke"
+      }
+     ],
+     "computations": [],
+     "verified": true,
+     "warnings": [],
+     "trace": [
+      {
+       "step": "retrieve",
+       "input": "How many manufacturing plants does HUL have in India?",
+       "ms": 112,
+       "detail": {
+        "ids": [
+         "db120b49d-p36-b3",
+         "db120b49d-p4-b1",
+         "db120b49d-p72-b3",
+         "db120b49d-p4-b2",
+         "db120b49d-p98-b2",
+         "db120b49d-p26-b1",
+         "db120b49d-p93-b3",
+         "db120b49d-p32-b3"
+        ],
+        "vector": [
+         "db120b49d-p4-b1",
+         "db120b49d-p4-b2",
+         "db120b49d-p26-b1",
+         "db120b49d-p32-b3",
+         "db120b49d-p39-b1",
+         "db120b49d-p35-b2",
+         "db120b49d-p43-b2",
+         "db120b49d-p9-b4"
+        ],
+        "bm25": [
+         "db120b49d-p72-b3",
+         "db120b49d-p98-b2",
+         "db120b49d-p93-b3",
+         "db120b49d-p36-b2",
+         "db120b49d-p75-t1",
+         "db120b49d-p98-t1",
+         "db120b49d-p75-b1",
+         "db120b49d-p48-b3"
+        ]
+       }
+      },
+      {
+       "step": "answer",
+       "input": "",
+       "ms": 2732,
+       "detail": {
+        "model": "openai/gpt-oss-120b",
+        "cached": true,
+        "problems": []
+       }
+      }
+     ],
+     "usage": {
+      "latency_ms": 116,
+      "input_tokens": 2800,
+      "output_tokens": 636,
+      "cost_usd": 0.001376,
+      "model": "groq:openai/gpt-oss-120b",
+      "cached": true
+     },
+     "retrieved_ids": [
+      "db120b49d-p36-b3",
+      "db120b49d-p4-b1",
+      "db120b49d-p72-b3",
+      "db120b49d-p4-b2",
+      "db120b49d-p98-b2",
+      "db120b49d-p26-b1",
+      "db120b49d-p93-b3",
+      "db120b49d-p32-b3"
+     ]
+    },
+    "agent": {
+     "answer": "HUL has 25 manufacturing plants in India.",
+     "not_found": false,
+     "citations": [
+      {
+       "n": 3,
+       "evidence_id": "db120b49d-p72-b3",
+       "page": 72,
+       "type": "text",
+       "bboxes": [
+        [
+         58.37,
+         486.33,
+         128.8,
+         499.71
+        ],
+        [
+         691.66,
+         497.16,
+         725.7,
+         509.8
+        ],
+        [
+         51.02,
+         503.34,
+         441.32,
+         515.71
+        ],
+        [
+         699.1,
+         509.37,
+         1119.76,
+         522.01
+        ],
+        [
+         73.7,
+         530.3,
+         505.31,
+         542.19
+        ],
+        [
+         698.97,
+         522.48,
+         1119.76,
+         547.17
+        ],
+        [
+         651.97,
+         551.2,
+         979.67,
+         561.15
+        ],
+        [
+         70.87,
+         552.37,
+         500.81,
+         565.02
+        ],
+        [
+         70.87,
+         565.48,
+         497.64,
+         578.13
+        ],
+        [
+         51.02,
+         588.51,
+         212.0,
+         600.89
+        ],
+        [
+         51.02,
+         604.76,
+         173.72,
+         617.14
+        ],
+        [
+         458.28,
+         594.32,
+         525.9,
+         617.23
+        ],
+        [
+         704.41,
+         607.01,
+         747.31,
+         639.73
+        ],
+        [
+         704.41,
+         645.38,
+         791.14,
+         668.75
+        ],
+        [
+         273.99,
+         666.05,
+         323.72,
+         677.82
+        ],
+        [
+         429.83,
+         686.42,
+         462.54,
+         698.2
+        ],
+        [
+         102.41,
+         725.37,
+         149.51,
+         736.86
+        ],
+        [
+         70.3,
+         747.22,
+         385.79,
+         759.29
+        ],
+        [
+         80.08,
+         760.02,
+         117.35,
+         770.43
+        ],
+        [
+         80.08,
+         770.18,
+         540.89,
+         797.12
+        ],
+        [
+         51.02,
+         806.01,
+         1139.53,
+         824.2
+        ]
+       ],
+       "page_size": [
+        1190.550048828125,
+        841.8900146484375
+       ],
+       "snippet": "III. Operations\nWorkers\nIII-18. Number of locations where plants and/or operations/offices of the entity are situated:\n4 Permanent (F) 10,286 9,446 91.8% 840 8.2%\nLocation Number of plants Number of offices Total\n5 Other than permanent (G) 7,204 6,629 92.0% 575 8.0% 6 Total worke"
+      }
+     ],
+     "computations": [],
+     "verified": true,
+     "warnings": [],
+     "trace": [
+      {
+       "step": "route",
+       "input": "How many manufacturing plants does HUL have in India?",
+       "ms": 0,
+       "detail": {
+        "to": "single"
+       }
+      },
+      {
+       "step": "retrieve",
+       "input": "How many manufacturing plants does HUL have in India?",
+       "ms": 125,
+       "detail": {
+        "ids": [
+         "db120b49d-p36-b3",
+         "db120b49d-p4-b1",
+         "db120b49d-p72-b3",
+         "db120b49d-p4-b2",
+         "db120b49d-p98-b2",
+         "db120b49d-p26-b1",
+         "db120b49d-p93-b3",
+         "db120b49d-p32-b3"
+        ],
+        "vector": [
+         "db120b49d-p4-b1",
+         "db120b49d-p4-b2",
+         "db120b49d-p26-b1",
+         "db120b49d-p32-b3",
+         "db120b49d-p39-b1",
+         "db120b49d-p35-b2",
+         "db120b49d-p43-b2",
+         "db120b49d-p9-b4"
+        ],
+        "bm25": [
+         "db120b49d-p72-b3",
+         "db120b49d-p98-b2",
+         "db120b49d-p93-b3",
+         "db120b49d-p36-b2",
+         "db120b49d-p75-t1",
+         "db120b49d-p98-t1",
+         "db120b49d-p75-b1",
+         "db120b49d-p48-b3"
+        ]
+       }
+      },
+      {
+       "step": "answer",
+       "input": "",
+       "ms": 2732,
+       "detail": {
+        "model": "openai/gpt-oss-120b",
+        "cached": true,
+        "problems": []
+       }
+      }
+     ],
+     "usage": {
+      "latency_ms": 129,
+      "input_tokens": 2800,
+      "output_tokens": 636,
+      "cost_usd": 0.001376,
+      "model": "groq:openai/gpt-oss-120b",
+      "cached": true
+     },
+     "retrieved_ids": [
+      "db120b49d-p36-b3",
+      "db120b49d-p4-b1",
+      "db120b49d-p72-b3",
+      "db120b49d-p4-b2",
+      "db120b49d-p98-b2",
+      "db120b49d-p26-b1",
+      "db120b49d-p93-b3",
+      "db120b49d-p32-b3"
+     ]
+    }
+   }
+  },
+  {
+   "question": "What is HUL's market share, in percent, in the shampoo category?",
+   "answers": {
+    "A": {
+     "answer": "Not found in this document.",
+     "not_found": true,
+     "citations": [],
+     "computations": [],
+     "verified": true,
+     "warnings": [],
+     "trace": [
+      {
+       "step": "retrieve",
+       "input": "What is HUL's market share, in percent, in the shampoo category?",
+       "ms": 83,
+       "detail": {
+        "ids": [
+         "db120b49d-p243-b1",
+         "db120b49d-p171-b3",
+         "db120b49d-p41-b2",
+         "db120b49d-p32-b2",
+         "db120b49d-p10-b4",
+         "db120b49d-p124-b1",
+         "db120b49d-p43-b4",
+         "db120b49d-p21-b1"
+        ],
+        "vector": [
+         "db120b49d-p43-b4",
+         "db120b49d-p14-b1",
+         "db120b49d-p243-b1",
+         "db120b49d-p43-b3",
+         "db120b49d-p44-b3",
+         "db120b49d-p171-b3",
+         "db120b49d-p44-b2",
+         "db120b49d-p41-b2"
+        ],
+        "bm25": [
+         "db120b49d-p21-b1",
+         "db120b49d-p48-b1",
+         "db120b49d-p83-b2",
+         "db120b49d-p104-b1",
+         "db120b49d-p64-b1",
+         "db120b49d-p10-b6",
+         "db120b49d-p212-b4",
+         "db120b49d-p13-b1"
+        ]
+       }
+      },
+      {
+       "step": "answer",
+       "input": "",
+       "ms": 3002,
+       "detail": {
+        "model": "openai/gpt-oss-120b",
+        "cached": true,
+        "problems": []
+       }
+      }
+     ],
+     "usage": {
+      "latency_ms": 84,
+      "input_tokens": 3271,
+      "output_tokens": 190,
+      "cost_usd": 0.001214,
+      "model": "groq:openai/gpt-oss-120b",
+      "cached": true
+     },
+     "retrieved_ids": [
+      "db120b49d-p243-b1",
+      "db120b49d-p171-b3",
+      "db120b49d-p41-b2",
+      "db120b49d-p32-b2",
+      "db120b49d-p10-b4",
+      "db120b49d-p124-b1",
+      "db120b49d-p43-b4",
+      "db120b49d-p21-b1"
+     ]
+    },
+    "B": {
+     "answer": "Not found in this document.",
+     "not_found": true,
+     "citations": [],
+     "computations": [],
+     "verified": true,
+     "warnings": [],
+     "trace": [
+      {
+       "step": "retrieve",
+       "input": "What is HUL's market share, in percent, in the shampoo category?",
+       "ms": 202,
+       "detail": {
+        "ids": [
+         "db120b49d-p32-b2",
+         "db120b49d-p14-b1",
+         "db120b49d-p171-b3",
+         "db120b49d-p43-b4",
+         "db120b49d-p21-b1",
+         "db120b49d-p48-b1",
+         "db120b49d-p243-b1",
+         "db120b49d-p83-b2"
+        ],
+        "vector": [
+         "db120b49d-p43-b4",
+         "db120b49d-p14-b1",
+         "db120b49d-p243-b1",
+         "db120b49d-p43-b3",
+         "db120b49d-p44-b3",
+         "db120b49d-p171-b3",
+         "db120b49d-p44-b2",
+         "db120b49d-p41-b2"
+        ],
+        "bm25": [
+         "db120b49d-p21-b1",
+         "db120b49d-p48-b1",
+         "db120b49d-p83-b2",
+         "db120b49d-p64-b1",
+         "db120b49d-p10-b6",
+         "db120b49d-p13-b1",
+         "db120b49d-p104-b1",
+         "db120b49d-p32-b2"
+        ]
+       }
+      },
+      {
+       "step": "answer",
+       "input": "",
+       "ms": 1239,
+       "detail": {
+        "model": "openai/gpt-oss-120b",
+        "cached": true,
+        "problems": []
+       }
+      }
+     ],
+     "usage": {
+      "latency_ms": 203,
+      "input_tokens": 2955,
+      "output_tokens": 214,
+      "cost_usd": 0.001127,
+      "model": "groq:openai/gpt-oss-120b",
+      "cached": true
+     },
+     "retrieved_ids": [
+      "db120b49d-p32-b2",
+      "db120b49d-p14-b1",
+      "db120b49d-p171-b3",
+      "db120b49d-p43-b4",
+      "db120b49d-p21-b1",
+      "db120b49d-p48-b1",
+      "db120b49d-p243-b1",
+      "db120b49d-p83-b2"
+     ]
+    },
+    "agent": {
+     "answer": "Not found in this document.",
+     "not_found": true,
+     "citations": [],
+     "computations": [],
+     "verified": true,
+     "warnings": [],
+     "trace": [
+      {
+       "step": "route",
+       "input": "What is HUL's market share, in percent, in the shampoo category?",
+       "ms": 0,
+       "detail": {
+        "to": "single"
+       }
+      },
+      {
+       "step": "retrieve",
+       "input": "What is HUL's market share, in percent, in the shampoo category?",
+       "ms": 116,
+       "detail": {
+        "ids": [
+         "db120b49d-p32-b2",
+         "db120b49d-p14-b1",
+         "db120b49d-p171-b3",
+         "db120b49d-p43-b4",
+         "db120b49d-p21-b1",
+         "db120b49d-p48-b1",
+         "db120b49d-p243-b1",
+         "db120b49d-p83-b2"
+        ],
+        "vector": [
+         "db120b49d-p43-b4",
+         "db120b49d-p14-b1",
+         "db120b49d-p243-b1",
+         "db120b49d-p43-b3",
+         "db120b49d-p44-b3",
+         "db120b49d-p171-b3",
+         "db120b49d-p44-b2",
+         "db120b49d-p41-b2"
+        ],
+        "bm25": [
+         "db120b49d-p21-b1",
+         "db120b49d-p48-b1",
+         "db120b49d-p83-b2",
+         "db120b49d-p64-b1",
+         "db120b49d-p10-b6",
+         "db120b49d-p13-b1",
+         "db120b49d-p104-b1",
+         "db120b49d-p32-b2"
+        ]
+       }
+      },
+      {
+       "step": "answer",
+       "input": "",
+       "ms": 1239,
+       "detail": {
+        "model": "openai/gpt-oss-120b",
+        "cached": true,
+        "problems": []
+       }
+      }
+     ],
+     "usage": {
+      "latency_ms": 117,
+      "input_tokens": 2955,
+      "output_tokens": 214,
+      "cost_usd": 0.001127,
+      "model": "groq:openai/gpt-oss-120b",
+      "cached": true
+     },
+     "retrieved_ids": [
+      "db120b49d-p32-b2",
+      "db120b49d-p14-b1",
+      "db120b49d-p171-b3",
+      "db120b49d-p43-b4",
+      "db120b49d-p21-b1",
+      "db120b49d-p48-b1",
+      "db120b49d-p243-b1",
+      "db120b49d-p83-b2"
+     ]
+    }
+   }
+  }
+ ],
+ "de7716020": [
+  {
+   "question": "What was Kestrel Ceramics' revenue from operations in fiscal 2026?",
+   "answers": {
+    "A": {
+     "answer": "Rs. 1,284 crore",
+     "not_found": false,
+     "citations": [
+      {
+       "n": 1,
+       "evidence_id": "de7716020-p1-b1",
+       "page": 1,
+       "type": "text",
+       "bboxes": [
+        [
+         72.0,
+         73.88,
+         549.66,
+         94.49
+        ],
+        [
+         72.0,
+         130.0,
+         460.18,
+         145.11
+        ],
+        [
+         72.0,
+         210.0,
+         501.18,
+         241.36
+        ],
+        [
+         72.0,
+         290.0,
+         515.23,
+         321.36
+        ],
+        [
+         72.0,
+         790.0,
+         442.85,
+         800.99
+        ]
+       ],
+       "page_size": [
+        595.0,
+        842.0
+       ],
+       "snippet": "Kestrel Ceramics Limited (a fictional company) - Annual Report 2025-26\nKestrel Ceramics makes wall and floor tiles at two plants, in Morbi and in Hosur.\nRevenue from operations for fiscal 2026 was Rs. 1,284 crore, up from Rs. 1,151 crore in fiscal 2025.\nNet profit for fiscal 2026"
+      }
+     ],
+     "computations": [],
+     "verified": true,
+     "warnings": [],
+     "trace": [
+      {
+       "step": "retrieve",
+       "input": "What was Kestrel Ceramics' revenue from operations in fiscal 2026?",
+       "ms": 20,
+       "detail": {
+        "ids": [
+         "de7716020-p1-b1",
+         "de7716020-p2-b1",
+         "de7716020-p3-b1"
+        ],
+        "vector": [
+         "de7716020-p1-b1",
+         "de7716020-p2-b1",
+         "de7716020-p3-b1"
+        ],
+        "bm25": [
+         "de7716020-p1-b1",
+         "de7716020-p2-b1",
+         "de7716020-p3-b1"
+        ]
+       }
+      },
+      {
+       "step": "answer",
+       "input": "",
+       "ms": 2264,
+       "detail": {
+        "model": "openai/gpt-oss-120b",
+        "cached": true,
+        "problems": []
+       }
+      }
+     ],
+     "usage": {
+      "latency_ms": 21,
+      "input_tokens": 711,
+      "output_tokens": 362,
+      "cost_usd": 0.000492,
+      "model": "groq:openai/gpt-oss-120b",
+      "cached": true
+     },
+     "retrieved_ids": [
+      "de7716020-p1-b1",
+      "de7716020-p2-b1",
+      "de7716020-p3-b1"
+     ]
+    },
+    "B": {
+     "answer": "Rs. 1,284 crore",
+     "not_found": false,
+     "citations": [
+      {
+       "n": 1,
+       "evidence_id": "de7716020-p1-b1",
+       "page": 1,
+       "type": "text",
+       "bboxes": [
+        [
+         72.0,
+         73.88,
+         549.66,
+         94.49
+        ],
+        [
+         72.0,
+         130.0,
+         460.18,
+         145.11
+        ],
+        [
+         72.0,
+         210.0,
+         501.18,
+         241.36
+        ],
+        [
+         72.0,
+         290.0,
+         515.23,
+         321.36
+        ],
+        [
+         72.0,
+         790.0,
+         442.85,
+         800.99
+        ]
+       ],
+       "page_size": [
+        595.0,
+        842.0
+       ],
+       "snippet": "Kestrel Ceramics Limited (a fictional company) - Annual Report 2025-26\nKestrel Ceramics makes wall and floor tiles at two plants, in Morbi and in Hosur.\nRevenue from operations for fiscal 2026 was Rs. 1,284 crore, up from Rs. 1,151 crore in fiscal 2025.\nNet profit for fiscal 2026"
+      }
+     ],
+     "computations": [],
+     "verified": true,
+     "warnings": [],
+     "trace": [
+      {
+       "step": "retrieve",
+       "input": "What was Kestrel Ceramics' revenue from operations in fiscal 2026?",
+       "ms": 23,
+       "detail": {
+        "ids": [
+         "de7716020-p1-b1",
+         "de7716020-p2-b1",
+         "de7716020-p3-b1"
+        ],
+        "vector": [
+         "de7716020-p1-b1",
+         "de7716020-p2-b1",
+         "de7716020-p3-b1"
+        ],
+        "bm25": [
+         "de7716020-p1-b1",
+         "de7716020-p2-b1",
+         "de7716020-p3-b1"
+        ]
+       }
+      },
+      {
+       "step": "answer",
+       "input": "",
+       "ms": 2264,
+       "detail": {
+        "model": "openai/gpt-oss-120b",
+        "cached": true,
+        "problems": []
+       }
+      }
+     ],
+     "usage": {
+      "latency_ms": 24,
+      "input_tokens": 711,
+      "output_tokens": 362,
+      "cost_usd": 0.000492,
+      "model": "groq:openai/gpt-oss-120b",
+      "cached": true
+     },
+     "retrieved_ids": [
+      "de7716020-p1-b1",
+      "de7716020-p2-b1",
+      "de7716020-p3-b1"
+     ]
+    },
+    "agent": {
+     "answer": "Rs. 1,284 crore",
+     "not_found": false,
+     "citations": [
+      {
+       "n": 1,
+       "evidence_id": "de7716020-p1-b1",
+       "page": 1,
+       "type": "text",
+       "bboxes": [
+        [
+         72.0,
+         73.88,
+         549.66,
+         94.49
+        ],
+        [
+         72.0,
+         130.0,
+         460.18,
+         145.11
+        ],
+        [
+         72.0,
+         210.0,
+         501.18,
+         241.36
+        ],
+        [
+         72.0,
+         290.0,
+         515.23,
+         321.36
+        ],
+        [
+         72.0,
+         790.0,
+         442.85,
+         800.99
+        ]
+       ],
+       "page_size": [
+        595.0,
+        842.0
+       ],
+       "snippet": "Kestrel Ceramics Limited (a fictional company) - Annual Report 2025-26\nKestrel Ceramics makes wall and floor tiles at two plants, in Morbi and in Hosur.\nRevenue from operations for fiscal 2026 was Rs. 1,284 crore, up from Rs. 1,151 crore in fiscal 2025.\nNet profit for fiscal 2026"
+      }
+     ],
+     "computations": [],
+     "verified": true,
+     "warnings": [],
+     "trace": [
+      {
+       "step": "route",
+       "input": "What was Kestrel Ceramics' revenue from operations in fiscal 2026?",
+       "ms": 0,
+       "detail": {
+        "to": "single"
+       }
+      },
+      {
+       "step": "retrieve",
+       "input": "What was Kestrel Ceramics' revenue from operations in fiscal 2026?",
+       "ms": 21,
+       "detail": {
+        "ids": [
+         "de7716020-p1-b1",
+         "de7716020-p2-b1",
+         "de7716020-p3-b1"
+        ],
+        "vector": [
+         "de7716020-p1-b1",
+         "de7716020-p2-b1",
+         "de7716020-p3-b1"
+        ],
+        "bm25": [
+         "de7716020-p1-b1",
+         "de7716020-p2-b1",
+         "de7716020-p3-b1"
+        ]
+       }
+      },
+      {
+       "step": "answer",
+       "input": "",
+       "ms": 2264,
+       "detail": {
+        "model": "openai/gpt-oss-120b",
+        "cached": true,
+        "problems": []
+       }
+      }
+     ],
+     "usage": {
+      "latency_ms": 22,
+      "input_tokens": 711,
+      "output_tokens": 362,
+      "cost_usd": 0.000492,
+      "model": "groq:openai/gpt-oss-120b",
+      "cached": true
+     },
+     "retrieved_ids": [
+      "de7716020-p1-b1",
+      "de7716020-p2-b1",
+      "de7716020-p3-b1"
+     ]
+    }
+   }
+  },
+  {
+   "question": "What final dividend per share does the Board of Kestrel Ceramics recommend?",
+   "answers": {
+    "A": {
+     "answer": "Rs. 6 per share",
+     "not_found": false,
+     "citations": [
+      {
+       "n": 1,
+       "evidence_id": "de7716020-p1-b1",
+       "page": 1,
+       "type": "text",
+       "bboxes": [
+        [
+         72.0,
+         73.88,
+         549.66,
+         94.49
+        ],
+        [
+         72.0,
+         130.0,
+         460.18,
+         145.11
+        ],
+        [
+         72.0,
+         210.0,
+         501.18,
+         241.36
+        ],
+        [
+         72.0,
+         290.0,
+         515.23,
+         321.36
+        ],
+        [
+         72.0,
+         790.0,
+         442.85,
+         800.99
+        ]
+       ],
+       "page_size": [
+        595.0,
+        842.0
+       ],
+       "snippet": "Kestrel Ceramics Limited (a fictional company) - Annual Report 2025-26\nKestrel Ceramics makes wall and floor tiles at two plants, in Morbi and in Hosur.\nRevenue from operations for fiscal 2026 was Rs. 1,284 crore, up from Rs. 1,151 crore in fiscal 2025.\nNet profit for fiscal 2026"
+      }
+     ],
+     "computations": [],
+     "verified": true,
+     "warnings": [],
+     "trace": [
+      {
+       "step": "retrieve",
+       "input": "What final dividend per share does the Board of Kestrel Ceramics recommend?",
+       "ms": 21,
+       "detail": {
+        "ids": [
+         "de7716020-p1-b1",
+         "de7716020-p2-b1",
+         "de7716020-p3-b1"
+        ],
+        "vector": [
+         "de7716020-p1-b1",
+         "de7716020-p2-b1",
+         "de7716020-p3-b1"
+        ],
+        "bm25": [
+         "de7716020-p1-b1",
+         "de7716020-p2-b1",
+         "de7716020-p3-b1"
+        ]
+       }
+      },
+      {
+       "step": "answer",
+       "input": "",
+       "ms": 2249,
+       "detail": {
+        "model": "openai/gpt-oss-120b",
+        "cached": true,
+        "problems": []
+       }
+      }
+     ],
+     "usage": {
+      "latency_ms": 23,
+      "input_tokens": 710,
+      "output_tokens": 196,
+      "cost_usd": 0.000373,
+      "model": "groq:openai/gpt-oss-120b",
+      "cached": true
+     },
+     "retrieved_ids": [
+      "de7716020-p1-b1",
+      "de7716020-p2-b1",
+      "de7716020-p3-b1"
+     ]
+    },
+    "B": {
+     "answer": "Rs. 6 per share",
+     "not_found": false,
+     "citations": [
+      {
+       "n": 1,
+       "evidence_id": "de7716020-p1-b1",
+       "page": 1,
+       "type": "text",
+       "bboxes": [
+        [
+         72.0,
+         73.88,
+         549.66,
+         94.49
+        ],
+        [
+         72.0,
+         130.0,
+         460.18,
+         145.11
+        ],
+        [
+         72.0,
+         210.0,
+         501.18,
+         241.36
+        ],
+        [
+         72.0,
+         290.0,
+         515.23,
+         321.36
+        ],
+        [
+         72.0,
+         790.0,
+         442.85,
+         800.99
+        ]
+       ],
+       "page_size": [
+        595.0,
+        842.0
+       ],
+       "snippet": "Kestrel Ceramics Limited (a fictional company) - Annual Report 2025-26\nKestrel Ceramics makes wall and floor tiles at two plants, in Morbi and in Hosur.\nRevenue from operations for fiscal 2026 was Rs. 1,284 crore, up from Rs. 1,151 crore in fiscal 2025.\nNet profit for fiscal 2026"
+      }
+     ],
+     "computations": [],
+     "verified": true,
+     "warnings": [],
+     "trace": [
+      {
+       "step": "retrieve",
+       "input": "What final dividend per share does the Board of Kestrel Ceramics recommend?",
+       "ms": 27,
+       "detail": {
+        "ids": [
+         "de7716020-p1-b1",
+         "de7716020-p2-b1",
+         "de7716020-p3-b1"
+        ],
+        "vector": [
+         "de7716020-p1-b1",
+         "de7716020-p2-b1",
+         "de7716020-p3-b1"
+        ],
+        "bm25": [
+         "de7716020-p1-b1",
+         "de7716020-p2-b1",
+         "de7716020-p3-b1"
+        ]
+       }
+      },
+      {
+       "step": "answer",
+       "input": "",
+       "ms": 2249,
+       "detail": {
+        "model": "openai/gpt-oss-120b",
+        "cached": true,
+        "problems": []
+       }
+      }
+     ],
+     "usage": {
+      "latency_ms": 29,
+      "input_tokens": 710,
+      "output_tokens": 196,
+      "cost_usd": 0.000373,
+      "model": "groq:openai/gpt-oss-120b",
+      "cached": true
+     },
+     "retrieved_ids": [
+      "de7716020-p1-b1",
+      "de7716020-p2-b1",
+      "de7716020-p3-b1"
+     ]
+    },
+    "agent": {
+     "answer": "Rs. 6 per share",
+     "not_found": false,
+     "citations": [
+      {
+       "n": 1,
+       "evidence_id": "de7716020-p1-b1",
+       "page": 1,
+       "type": "text",
+       "bboxes": [
+        [
+         72.0,
+         73.88,
+         549.66,
+         94.49
+        ],
+        [
+         72.0,
+         130.0,
+         460.18,
+         145.11
+        ],
+        [
+         72.0,
+         210.0,
+         501.18,
+         241.36
+        ],
+        [
+         72.0,
+         290.0,
+         515.23,
+         321.36
+        ],
+        [
+         72.0,
+         790.0,
+         442.85,
+         800.99
+        ]
+       ],
+       "page_size": [
+        595.0,
+        842.0
+       ],
+       "snippet": "Kestrel Ceramics Limited (a fictional company) - Annual Report 2025-26\nKestrel Ceramics makes wall and floor tiles at two plants, in Morbi and in Hosur.\nRevenue from operations for fiscal 2026 was Rs. 1,284 crore, up from Rs. 1,151 crore in fiscal 2025.\nNet profit for fiscal 2026"
+      }
+     ],
+     "computations": [],
+     "verified": true,
+     "warnings": [],
+     "trace": [
+      {
+       "step": "route",
+       "input": "What final dividend per share does the Board of Kestrel Ceramics recommend?",
+       "ms": 0,
+       "detail": {
+        "to": "single"
+       }
+      },
+      {
+       "step": "retrieve",
+       "input": "What final dividend per share does the Board of Kestrel Ceramics recommend?",
+       "ms": 28,
+       "detail": {
+        "ids": [
+         "de7716020-p1-b1",
+         "de7716020-p2-b1",
+         "de7716020-p3-b1"
+        ],
+        "vector": [
+         "de7716020-p1-b1",
+         "de7716020-p2-b1",
+         "de7716020-p3-b1"
+        ],
+        "bm25": [
+         "de7716020-p1-b1",
+         "de7716020-p2-b1",
+         "de7716020-p3-b1"
+        ]
+       }
+      },
+      {
+       "step": "answer",
+       "input": "",
+       "ms": 2249,
+       "detail": {
+        "model": "openai/gpt-oss-120b",
+        "cached": true,
+        "problems": []
+       }
+      }
+     ],
+     "usage": {
+      "latency_ms": 29,
+      "input_tokens": 710,
+      "output_tokens": 196,
+      "cost_usd": 0.000373,
+      "model": "groq:openai/gpt-oss-120b",
+      "cached": true
+     },
+     "retrieved_ids": [
+      "de7716020-p1-b1",
+      "de7716020-p2-b1",
+      "de7716020-p3-b1"
+     ]
+    }
+   }
+  }
+ ]
+}

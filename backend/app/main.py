@@ -5,8 +5,9 @@ from __future__ import annotations
 import logging
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
 from app import __version__
 from app.api import documents, eval, health, query
@@ -26,7 +27,17 @@ async def lifespan(_: FastAPI):
 def create_app() -> FastAPI:
     settings = get_settings()
     app = FastAPI(title="DocLens", version=__version__, lifespan=lifespan)
-    app.add_middleware(
+
+    if settings.public_mode and not settings.public_uploads:
+
+        @app.middleware("http")
+        async def refuse_uploads(request: Request, call_next):
+            """Answer before the body is read, so nobody can fill the server's disk."""
+            if request.method == "POST" and request.url.path.startswith("/api/documents"):
+                return JSONResponse({"detail": "Uploads are disabled on the public demo."}, 403)
+            return await call_next(request)
+
+    app.add_middleware(  # added last, so it also puts CORS headers on refused requests
         CORSMiddleware,
         allow_origins=settings.origins,
         allow_methods=["GET", "POST"],

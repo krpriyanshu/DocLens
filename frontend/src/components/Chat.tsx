@@ -5,18 +5,19 @@ import AnswerCard from "./AnswerCard";
 interface Props {
   turns: ChatTurn[];
   ready: boolean;
+  examples: string[];
   activeEvidenceId?: string;
   onAsk: (question: string) => void;
   onCite: (citation: Citation) => void;
 }
 
-export default function Chat({ turns, ready, activeEvidenceId, onAsk, onCite }: Props) {
+export default function Chat({ turns, ready, examples, activeEvidenceId, onAsk, onCite }: Props) {
   const [draft, setDraft] = useState("");
   const bottom = useRef<HTMLDivElement>(null);
   const pending = turns.some((t) => t.state === "pending");
 
   useEffect(() => {
-    bottom.current?.scrollIntoView({ behavior: "smooth" });
+    if (turns.length > 0) bottom.current?.scrollIntoView({ behavior: "smooth" });
   }, [turns.length, pending]);
 
   function submit() {
@@ -59,6 +60,25 @@ export default function Chat({ turns, ready, activeEvidenceId, onAsk, onCite }: 
         ))}
         <div ref={bottom} />
       </div>
+
+      {ready && examples.length > 0 && (
+        <div className="space-y-1.5 border-t border-slate-200 bg-white px-3 pt-2.5">
+          <p className="text-xs text-slate-500">Example questions (try one with A, B and Agent to compare)</p>
+          <div className="flex flex-wrap gap-1.5">
+            {examples.map((q) => (
+              <button
+                key={q}
+                type="button"
+                disabled={pending}
+                onClick={() => onAsk(q)}
+                className="rounded-lg border border-slate-200 px-2.5 py-1 text-left text-xs text-slate-700 transition hover:border-indigo-300 hover:text-indigo-700 disabled:opacity-40"
+              >
+                {q}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
 
       <form
         className="border-t border-slate-200 bg-white p-3"

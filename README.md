@@ -3,9 +3,25 @@
 Multimodal, agentic RAG over long PDF reports. Every answer cites its evidence, and
 clicking a citation highlights the exact block on the PDF page.
 
-> Status: Phases 1–4 are done: text RAG with highlighted citations, tables and chart
-> descriptions, the evaluation, and the agent with its verifier. Results are in
-> [RESULTS.md](RESULTS.md). Deployment follows in Phase 5.
+## Results
+
+80 hand-checked questions over two annual reports and a prompt-injection test report.
+The same model answers in every pipeline, so only the evidence and the steps differ.
+
+| Correct answers | A: text only | B: + tables and charts | Agent: B + steps and `compute` |
+|---|---|---|---|
+| Text (15) | 13 | 14 | 14 |
+| Table (20) | 16 | 17 | 17 |
+| Chart (20) | 7 | 13 | 13 |
+| Multi-step (10) | 3 | 2 | 7 |
+| Unanswerable (12) | 11 | 11 | 11 |
+| Prompt injection (3) | 3 | 3 | 3 |
+| **All (80)** | **53 (66%)** | **60 (75%)** | **65 (81%)** |
+
+The agent's gain over A is statistically solid (exact McNemar p = 0.008). The steps in between,
+A to B (p = 0.09) and B to agent (p = 0.06), are not proven at this sample size. A and B are told
+not to calculate, so multi-step questions favour the agent by design. Confidence intervals, error
+causes and ablations are in [RESULTS.md](RESULTS.md).
 
 ## How it works
 
@@ -71,6 +87,22 @@ cd backend
 
 Results go to `backend/eval/results/results.json` and `RESULTS.md` (byte-identical on rerun).
 
+## Public demo
+
+The web app is on Vercel and the API is a Docker container on Render, both on free plans.
+
+- `python -m scripts.ingest_demo` builds the demo set on the laptop: three reports, their search
+  vectors and saved answers to example questions. The server never ingests anything.
+- Visitors can ask 10 live questions each and 30 in total per day. Uploads are off.
+- Render's free server sleeps after 15 idle minutes, so the first visit waits for it to wake.
+- CI runs the container with 0.1 CPU and 512 MB, the limits of the free plan.
+- `backend/scripts/smoke_demo.py <url> --no-live` checks a running server.
+
+The annual reports belong to Infosys Limited and Hindustan Unilever Limited. This is a student
+project with no link to either company.
+
 ## Project layout
 
-See `CLAUDE.md` for the working rules and `DECISIONS.md` for choices made along the way.
+`backend/app/` holds the server, one folder per job (`ingest`, `retrieval`, `answer`, `agent`,
+`verify`, `llm`); `backend/eval/` the benchmark; `frontend/src/` the web app. Choices made along
+the way are in [DECISIONS.md](DECISIONS.md).
